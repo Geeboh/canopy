@@ -28,7 +28,7 @@ try {
   const service = await startServer({ journal, port: requestedPort });
   console.log('\nCanopy starter — FIXTURE MODE. No live OMP or package lifecycle provider.');
   console.log('Open this one-use local owner link to complete setup in the dashboard:');
-  console.log(service.bootstrapUrl);
+  console.log(await service.ownerLink());
   console.log('The link grants access to local directory browsing inside folders you approve.');
   console.log('No project files are changed. Press Ctrl+C to stop the demo.\n');
   let stopping = false;

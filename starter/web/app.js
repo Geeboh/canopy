@@ -46,7 +46,7 @@ function go(next, id = null) {
   history.pushState({}, '', next === 'project' ? '/project/' + encodeURIComponent(id) : '/');
   notify(''); render().catch(error => notify(error.message));
 }
-function heading(title, subtitle) { main.append(el('div', { class: 'eyebrow' }, 'Canopy / local fixture starter'), el('h1', {}, title), el('p', { class: 'muted' }, subtitle)); }
+function heading(title, subtitle) { main.append(el('div', { class: 'eyebrow' }, snapshot.mode === 'fixture' ? 'Canopy / fixture starter' : 'Canopy / global installation'), el('h1', {}, title), el('p', { class: 'muted' }, subtitle)); }
 function review(title, details, label, action) {
   dialog.replaceChildren(el('h2', { id: 'review-title' }, title), el('p', {}, 'Review the captured scope and effect before applying.'), el('pre', {}, JSON.stringify(details, null, 2)),
     el('div', { class: 'row' }, button('Cancel', () => dialog.close()), button(label, async () => { await action(); dialog.close(); await refresh(); }, 'primary')));
@@ -62,7 +62,9 @@ function progress(project) {
 }
 function metric(label, value) { return el('div', { class: 'metric' }, el('strong', {}, value ?? 'Unknown'), el('span', {}, label)); }
 function portfolio() {
-  heading('Every project. One place.', 'Open a project for its work breakdown, observations and local history. Sample data is labeled throughout.');
+  heading('Every project. One place.', snapshot.mode === 'fixture' ? 'Open a project for its work breakdown, observations and local history. Sample data is labeled throughout.' : 'Every registered project remains here, including projects with no current source observation.');
+  main.append(button('Import project', () => go('setup'), 'primary'));
+  if (!snapshot.projects.length && snapshot.setup.state === 'ready') main.append(el('p', { class: 'empty' }, 'Your portfolio is ready. Import your first project when you choose.'));
   if (snapshot.setup.state !== 'ready') main.append(el('section', { class: 'panel' }, el('h2', {}, 'Finish local setup'),
     el('p', {}, 'Approve a base folder, then import a project or choose to skip. Project records survive a global configuration reset.'), button('Continue setup', () => go('setup'), 'primary')));
   const cards = el('div', { class: 'cards' });
@@ -110,8 +112,8 @@ async function command(name, input = {}) {
 }
 async function setup() {
   heading('Set up once. Use every project.', `Setup status: ${snapshot.setup.state}. Base folders grant this local service read-only directory access.`);
-  main.append(el('p', { class: 'muted' }, 'Production should use an operating-system folder picker. This starter accepts a local absolute folder path in the dashboard. No repository configuration files are written.'));
-  const pathInput = el('input', { type: 'text', id: 'root-path', value: snapshot.demo.suggestedRootPath });
+  main.append(el('p', { class: 'muted' }, 'Choose folders on the connected OMP host. This browser does not upload local folders or write repository configuration.'));
+  const pathInput = el('input', { type: 'text', id: 'root-path', value: snapshot.demo?.suggestedRootPath ?? '' });
   const labelInput = el('input', { type: 'text', id: 'root-label', value: 'My projects' });
   main.append(el('section', { class: 'panel' }, el('h2', {}, '1. Approve base folders'),
     el('label', { class: 'form-row', htmlFor: 'root-path' }, 'Absolute local folder', pathInput),
@@ -120,7 +122,7 @@ async function setup() {
   for (const root of snapshot.roots) main.append(el('div', { class: 'panel row' }, el('strong', {}, root.label), el('code', {}, root.displayPath), el('span', { class: 'badge' }, root.enabled ? 'APPROVED' : 'REAPPROVAL REQUIRED'),
     button(root.enabled ? 'Disable folder' : 'Reapprove folder', async () => { await api(`/setup/roots/${root.id}/${root.enabled ? 'disable' : 'approve'}`, { expectedRevision: root.revision }); await refresh(); })));
   const enabled = snapshot.roots.filter(r => r.enabled);
-  if (!enabled.length) { main.append(el('p', {}, 'Approve at least one folder to continue. The suggested path contains a safe bundled example.')); return; }
+  if (!enabled.length) { main.append(el('p', {}, snapshot.mode === 'fixture' ? 'Approve at least one folder to continue. The suggested path contains a safe bundled example.' : 'Choose and approve an absolute folder on the connected host. No folders are authorized yet.')); return; }
   if (!enabled.some(r => r.id === selectedRoot)) { selectedRoot = enabled[0].id; relativePath = '.'; }
   const rootSelect = el('select', { id: 'browse-root' }, ...enabled.map(root => el('option', { value: root.id, selected: root.id === selectedRoot }, root.label)));
   const browseArea = el('div', { class: 'stack' });
@@ -210,6 +212,11 @@ async function doctor() {
 }
 function lifecycle() {
   const status = snapshot.lifecycle;
+  if (!status.simulated) {
+    heading('One global installation', `Installed version: ${status.installedVersion}. Projects share this service.`);
+    main.append(el('section', { class: 'panel' }, el('h2', {}, 'Installation capabilities'), el('p', {}, status.realProvider.reason)));
+    return;
+  }
   heading('One global installation', 'All lifecycle actions below are simulations. They never download packages, register extensions, launch commands, or remove files.');
   main.append(el('section', { class: 'panel' }, el('h2', {}, status.updateAvailable ? 'Sample update available' : status.installAvailable ? 'Sample installation absent' : 'Sample installation is current'),
     el('p', {}, `Simulated installed version: ${status.installedVersion ?? 'none'} · bundled candidate: ${status.availableVersion}`),
@@ -226,6 +233,11 @@ function lifecycle() {
 }
 async function render() {
   if (!snapshot) return;
+  const fixture = snapshot.mode === 'fixture';
+  document.querySelector('#mode-label').textContent = fixture ? 'FIXTURE STARTER' : 'GLOBAL INSTALLATION';
+  document.querySelector('#mode-notice').textContent = fixture ? 'Sample work and workers. Settings, registration and events are real.' : 'Local owner access. Work and usage stay unknown until an authoritative source reports them.';
+  document.querySelector('#mode-footer').textContent = fixture ? 'Fixture mode. No OMP or package lifecycle operation is simulated as real.' : 'One global Canopy service. Importing projects never installs project-local packages.';
+  if (!fixture && snapshot.setup.state !== 'ready' && view === 'portfolio') view = 'setup';
   rendering++;
   main.replaceChildren();
   for (const node of document.querySelectorAll('nav button')) node.setAttribute('aria-current', node.dataset.view === view ? 'page' : 'false');
@@ -242,7 +254,7 @@ async function render() {
 function connect() {
   stream?.close();
   stream = new EventSource('/api/v1/events?after=' + encodeURIComponent(snapshot.cursor));
-  stream.onopen = () => { connection.textContent = 'Local event stream connected · OMP offline'; };
+  stream.onopen = () => { connection.textContent = 'Local event stream connected · source observations separate'; };
   stream.onerror = () => { connection.textContent = 'Local stream reconnecting · data may be stale'; };
   let scheduled = false;
   stream.addEventListener('canopy-event', () => {

@@ -11,10 +11,10 @@
   <a class="skip" href="#main">Skip to dashboard</a>
   <header>
     <button id="home" class="brand" aria-label="Canopy project index">◈ Canopy</button>
-    <span class="badge">FIXTURE STARTER</span>
+    <span id="mode-label" class="badge">CANOPY</span>
     <span id="connection" role="status">Connecting to local service…</span>
   </header>
-  <div class="notice-banner">Sample work and workers · Live OMP adapter unavailable · Local settings, registration, SQLite events and replay are real.</div>
+  <div id="mode-notice" class="notice-banner">Connecting to the Canopy service.</div>
   <nav aria-label="Dashboard">
     <button data-view="portfolio">Projects</button>
     <button data-view="setup">Setup & folders</button>
@@ -26,7 +26,7 @@
   </nav>
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
   <main id="main" tabindex="-1"><p>Loading the local service…</p></main>
-  <footer>One service for all projects. This developer starter does not install, update, uninstall or connect to Oh My Pi.</footer>
+  <footer id="mode-footer">One service for all projects.</footer>
   <dialog id="review" aria-labelledby="review-title"></dialog>
 </body>
 </html>

@@ -1,12 +1,12 @@
 # Canopy integration compatibility
 
-## Phase 0 observations
+## Observed compatibility
 
 The host reports OMP **19.2.1**, Node **24.22.3**, and installed Pi Tasks **0.3.1**. OMP tag `v19.2.1` resolves to commit `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac`. The executable is `/root/.local/bin/omp`. The current plugin source is npm, with `pi-tasks` resolved to 0.3.1. Canopy is not installed in that profile.
 
 | Integration | Verified contract | Qualification |
 | --- | --- | --- |
-| OMP extension | Default factory, `registerCommand`, `registerTool`, `on`, `appendEntry`, `events` bus | Versioned source inspected; Canopy runtime smoke pending |
+| OMP extension | Default factory and `registerCommand` load in OMP 19.2.1 | Actual isolated startup discovers `/wbs`; task/event observation remains a separate phase |
 | OMP events | `session_start`, `session_tree`, `session_before_compact`, `session_shutdown`, `agent_start`, `agent_end`, `turn_start`, `turn_end`, `tool_call`, `tool_result` | Versioned source inspected; no invented worker-control events |
 | Session identity | `ctx.cwd`, `ctx.sessionManager.getSessionId()`, `getBranch()` | Combine registered directory, session identity, and branch-local task identity |
 | Usage | `ctx.sessionManager.getUsageStatistics()` exposes cumulative session usage; `getContextUsage()` measures context occupancy | Do not sum repeated cumulative observations or equate occupancy with spending |
@@ -19,9 +19,11 @@ The host reports OMP **19.2.1**, Node **24.22.3**, and installed Pi Tasks **0.3.
 | Plugin link | `omp plugin link ABSOLUTE_DIRECTORY` is a user-profile local development link | Must be labeled controlled-link provenance, never npm or marketplace installation |
 | Plugin install | Exact npm spec uses `omp plugin install PACKAGE@VERSION` | `upgrade` selects latest and is not an exact-version activation API |
 | Plugin uninstall | `omp plugin uninstall PACKAGE_NAME` removes the selected integration | Must verify recorded package identity before removal |
-| Local supervisor | `systemctl --user is-system-running` returned `running`; util-linux `flock` is 2.39.3 | Canopy unit installation and concurrency qualification pending |
+| Local supervisor | Running user-systemd and util-linux `flock` 2.39.3 | Isolated systemd/direct installs, repeated starts, bridge repair and stable-origin restarts pass |
 | SQLite backup | Node 24 `node:sqlite` exports `backup` as a function | Consistent backup and rollback tests pending |
-| Browser tooling | Headless Chromium 159.0.8154.6 launches and runs the starter import journey | Full production browser and accessibility gates pending |
+| Browser tooling | Headless Chromium runs the actual live onboarding/import journey | One functional journey passes; full responsive/accessibility gates remain |
+
+`starter/integration/global.test.mjs` uses temporary homes and OMP profiles. It exercises both `OMP_PROFILE` and legacy `PI_PROFILE`, disables and repairs the bridge, then verifies actual command discovery. An explicit synthetic startup credential permits RPC initialization; no inference prompt is sent. The production user profile is not modified by this test.
 
 ## Source provenance limits
 

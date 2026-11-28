@@ -1,7 +1,7 @@
-import { realpath, stat, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { invariant, DomainError, type Project } from './contracts.ts';
+import { rooted, RootedError, type RootDescriptor, type RootedDirectory, type RootedListing } from './rooted.ts';
 
 export interface BaseRoot {
   id: string;
@@ -26,36 +26,68 @@ export function contained(root: string, target: string): boolean {
   const relative = path.relative(root, target);
   return relative === '' || (relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative));
 }
+function hasControl(value: string): boolean {
+  for (let index = 0; index < value.length; index++) {
+    const code = value.charCodeAt(index);
+    if (code < 0x20 || code === 0x7f) return true;
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(index + 1);
+      if (next < 0xdc00 || next > 0xdfff) return true;
+      index++;
+    } else if (code >= 0xdc00 && code <= 0xdfff) return true;
+  }
+  return false;
+}
 function relativeInput(value: unknown): string {
   invariant(typeof value === 'string' && value.length > 0 && value.length <= 4096, 'invalid_path', 'Choose a relative folder path.');
-  invariant(!value.includes('\0') && !path.isAbsolute(value) && !path.win32.isAbsolute(value)
-    && !value.includes('\\') && !value.split('/').includes('..'), 'invalid_path', 'Absolute paths, backslashes and parent traversal are not allowed here.');
+  invariant(!hasControl(value) && !path.isAbsolute(value) && !path.win32.isAbsolute(value)
+    && !value.includes('\\') && !value.split('/').includes('..'), 'invalid_path', 'Absolute paths, backslashes, parent traversal and control characters are not allowed here.');
   return value;
 }
-async function directoryInfo(target: string) {
+function filesystemError(error: unknown, fallback = 'directory_unavailable'): DomainError {
+  if (error instanceof DomainError) return error;
+  if (error instanceof RootedError) {
+    const status = error.status;
+    if (error.code === 'rooted_unavailable') return new DomainError('rooted_unavailable', 'Race-safe rooted filesystem access is unavailable on this host.', status);
+    if (error.code === 'outside_root') return new DomainError('outside_root', 'The requested path is outside the selected base folder.', status);
+    if (error.code === 'root_changed') return new DomainError('root_changed', 'The approved base folder identity changed.', status);
+    if (error.code === 'directory_changed') return new DomainError('directory_changed', 'The selected folder changed while it was inspected.', status);
+    if (error.code === 'not_directory') return new DomainError('not_directory', 'Select a directory.', 400);
+    if (error.code === 'invalid_path') return new DomainError('invalid_path', 'Choose a valid relative path.', 400);
+    return new DomainError(fallback, 'The selected directory is unavailable or cannot be read.', status);
+  }
+  return new DomainError(fallback, 'The selected directory is unavailable or cannot be read.', 409);
+}
+function descriptor(root: BaseRoot): RootDescriptor {
+  return { canonicalPath: root.canonicalPath, directoryIdentity: root.directoryIdentity };
+}
+async function directoryInfo(target: string, expectedDirectoryIdentity?: string): Promise<RootedDirectory> {
   try {
-    const canonicalPath = await realpath(target);
-    const info = await stat(canonicalPath);
-    invariant(info.isDirectory(), 'not_directory', 'Select a directory.');
-    return { canonicalPath, directoryIdentity: `local:${info.dev}:${info.ino}` };
+    return await rooted.inspectRoot(target, expectedDirectoryIdentity);
   } catch (error) {
-    if (error instanceof DomainError) throw error;
-    throw new DomainError('directory_unavailable', 'The selected directory is unavailable or cannot be read.', 409);
+    throw filesystemError(error);
   }
 }
 export class ImportRegistry {
   roots: BaseRoot[];
   previews = new Map<string, ImportPreview>();
   registered: Project[];
+  private availability = new Map<string, boolean>();
   constructor(roots: BaseRoot[] = [], projects: Project[] = []) { this.roots = structuredClone(roots); this.registered = structuredClone(projects); }
-  listRoots() { return this.roots.map(({ directoryIdentity, ...root }) => ({ ...root, displayPath: root.canonicalPath })); }
+  listRoots() {
+    return this.roots.map(root => {
+      const { directoryIdentity, ...display } = root;
+      return { ...display, displayPath: root.canonicalPath, available: this.availability.get(root.id) ?? null };
+    });
+  }
   async addRoot(absolutePath: unknown, label: unknown) {
-    invariant(typeof absolutePath === 'string' && path.isAbsolute(absolutePath) && !absolutePath.includes('\0'), 'invalid_root', 'Choose an absolute local base folder.');
+    invariant(typeof absolutePath === 'string' && path.isAbsolute(absolutePath) && !hasControl(absolutePath), 'invalid_root', 'Choose an absolute local base folder.');
     const info = await directoryInfo(absolutePath);
     invariant(info.canonicalPath !== path.parse(info.canonicalPath).root, 'root_too_broad', 'Choose a project folder, rather than the entire filesystem.');
     invariant(!this.roots.some(root => root.canonicalPath === info.canonicalPath || root.directoryIdentity === info.directoryIdentity), 'duplicate_root', 'This base folder is already registered.', 409);
     const root: BaseRoot = { ...info, id: randomUUID(), hostId: 'local', label: typeof label === 'string' && label.trim() ? label.trim().slice(0, 120) : path.basename(info.canonicalPath), enabled: true, revision: 1 };
     this.roots.push(root);
+    this.availability.set(root.id, true);
     return this.listRoots().find(r => r.id === root.id)!;
   }
   toggleRoot(rootId: string, expectedRevision: number, enabled: boolean) {
@@ -71,8 +103,9 @@ export class ImportRegistry {
     const root = this.roots.find(r => r.id === rootId);
     invariant(root, 'missing_root', 'Base folder not found.', 404);
     invariant(root.revision === expectedRevision, 'revision_conflict', 'The base folder changed.', 409);
-    const info = await directoryInfo(root.canonicalPath);
+    const info = await directoryInfo(root.canonicalPath, root.directoryIdentity);
     invariant(info.canonicalPath === root.canonicalPath && info.directoryIdentity === root.directoryIdentity, 'root_changed', 'This folder identity changed and needs a new registration.', 409);
+    this.availability.set(rootId, true);
     return this.toggleRoot(rootId, expectedRevision, true);
   }
   async resolve(rootId: string, input: unknown) {
@@ -81,30 +114,37 @@ export class ImportRegistry {
     invariant(root, 'missing_root', 'Base folder not found.', 404);
     invariant(root.enabled, 'root_disabled', 'This base folder is disabled.', 409);
     const rootRevision = root.revision;
-    const freshRoot = await directoryInfo(root.canonicalPath);
+    let freshRoot: RootedDirectory;
+    try {
+      freshRoot = await directoryInfo(root.canonicalPath, root.directoryIdentity);
+    } catch (error) {
+      if (error instanceof DomainError && (error.code === 'root_changed' || error.code === 'directory_unavailable' || error.code === 'rooted_unavailable')) this.availability.set(rootId, false);
+      throw error;
+    }
     invariant(freshRoot.canonicalPath === root.canonicalPath && freshRoot.directoryIdentity === root.directoryIdentity, 'root_changed', 'The base folder identity changed. Register it again.', 409);
-    const requested = path.resolve(root.canonicalPath, relativePath);
-    invariant(contained(root.canonicalPath, requested), 'outside_root', 'The folder is outside the selected base folder.', 403);
-    const info = await directoryInfo(requested);
-    invariant(contained(root.canonicalPath, info.canonicalPath), 'outside_root', 'The folder resolves outside the selected base folder.', 403);
+    let info: RootedDirectory;
+    try {
+      info = await rooted.inspectDirectory(descriptor(root), relativePath);
+    } catch (error) {
+      throw filesystemError(error, 'directory_unavailable');
+    }
     invariant(root.enabled && root.revision === rootRevision, 'root_changed', 'The base folder changed during this request.', 409);
-    return { root, rootRevision, relativePath, ...info };
+    this.availability.set(rootId, true);
+    return { root, rootRevision, relativePath, canonicalPath: info.canonicalPath, directoryIdentity: info.directoryIdentity };
   }
   async browse(rootId: string, relativePath: unknown) {
     const resolved = await this.resolve(rootId, relativePath);
-    let entries;
-    try { entries = await readdir(resolved.canonicalPath, { withFileTypes: true }); }
-    catch { throw new DomainError('directory_unavailable', 'This folder cannot be listed.', 409); }
-    const folders: { name: string; relativePath: string; available: boolean }[] = [];
-    for (const entry of entries.slice(0, 500)) {
-      if (entry.name.startsWith('.') || (!entry.isDirectory() && !entry.isSymbolicLink())) continue;
-      const child = path.posix.join(resolved.relativePath, entry.name);
-      try { await this.resolve(rootId, child); folders.push({ name: entry.name, relativePath: child, available: true }); }
-      catch { folders.push({ name: entry.name, relativePath: child, available: false }); }
+    let listing: RootedListing;
+    try {
+      listing = await rooted.listDirectory(descriptor(resolved.root), resolved.relativePath);
+    } catch (error) {
+      throw filesystemError(error, 'directory_unavailable');
     }
     const rechecked = await this.resolve(rootId, relativePath);
-    invariant(rechecked.directoryIdentity === resolved.directoryIdentity, 'directory_changed', 'The selected folder changed while listing it.', 409);
-    return { rootId, hostId: 'local', relativePath: resolved.relativePath, folders: folders.sort((a, b) => a.name.localeCompare(b.name)), truncated: entries.length > 500 };
+    invariant(rechecked.rootRevision === resolved.rootRevision && listing.directoryIdentity === resolved.directoryIdentity && rechecked.directoryIdentity === resolved.directoryIdentity,
+      'directory_changed', 'The selected folder changed while listing it.', 409);
+    const folders = listing.entries.map(entry => ({ name: entry.name, relativePath: path.posix.join(resolved.relativePath, entry.name), available: entry.available }));
+    return { rootId, hostId: 'local', relativePath: resolved.relativePath, folders: folders.sort((a, b) => a.name.localeCompare(b.name)), truncated: listing.truncated };
   }
   async preview(rootId: string, relativePath: unknown) {
     const resolved = await this.resolve(rootId, relativePath);

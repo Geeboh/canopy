@@ -5,3 +5,5 @@ playwright-report/
 test-results/
 *.tgz
 .audit/artifacts/
+starter/native/rooted
+.playwright-fast/

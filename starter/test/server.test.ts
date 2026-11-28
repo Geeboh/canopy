@@ -11,20 +11,21 @@ async function harness(t: { after: (fn: () => Promise<void>) => void }) {
   const journal = new EventJournal();
   const service = await startServer({ journal });
   t.after(async () => { await service.close(); journal.close(); });
-  const bootstrap = await fetch(service.bootstrapUrl, { redirect: 'manual' });
+  const bootstrapUrl = await service.ownerLink();
+  const bootstrap = await fetch(bootstrapUrl, { redirect: 'manual' });
   assert.equal(bootstrap.status, 303);
   const cookie = bootstrap.headers.get('set-cookie')!.split(';')[0];
   const get = (route: string, extra: Record<string, string> = {}) => fetch(service.origin + route, { headers: { Cookie: cookie, ...extra } });
   const post = (route: string, body: unknown, extra: Record<string, string> = {}, method = 'POST') => fetch(service.origin + route, {
     method, headers: { Cookie: cookie, Origin: service.origin, 'X-Canopy-Client': 'dashboard', 'Content-Type': 'application/json', ...extra }, body: JSON.stringify(body),
   });
-  return { service, journal, cookie, get, post };
+  return { service, journal, cookie, get, post, bootstrapUrl };
 }
 
 test('API owner authentication, exact Host/Origin and mutation header checks are enforced', async t => {
-  const { service, cookie, get, post } = await harness(t);
+  const { service, cookie, get, post, bootstrapUrl } = await harness(t);
   assert.equal((await fetch(service.origin + '/api/v1/snapshot')).status, 401);
-  assert.equal((await fetch(service.bootstrapUrl, { redirect: 'manual' })).status, 403);
+  assert.equal((await fetch(bootstrapUrl, { redirect: 'manual' })).status, 403);
   // Fetch normalizes Host in this Node build. Exercise the actual wire header.
   const forgedHostStatus = await new Promise<number | undefined>((resolve, reject) => {
     const req = request(service.origin + '/api/v1/snapshot', { headers: { Host: 'attacker.example', Cookie: cookie } }, res => { res.resume(); res.on('end', () => resolve(res.statusCode)); });

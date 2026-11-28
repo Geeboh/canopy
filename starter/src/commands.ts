@@ -11,7 +11,7 @@ export const COMMANDS = [
   { name: 'doctor', invocation: '/wbs doctor', description: 'Diagnose capabilities and source coverage.', readOnly: true },
 ] as const;
 export type CommandName = typeof COMMANDS[number]['name'] | 'fix';
-interface Context { projects: Project[]; workers: Worker[]; capabilities: Capability[]; recentEvents: DomainEvent[] }
+interface Context { mode?: 'fixture' | 'live'; projects: Project[]; workers: Worker[]; capabilities: Capability[]; recentEvents: DomainEvent[] }
 export function executeCommand(context: Context, name: CommandName, input: Record<string, unknown> = {}) {
   const projects = typeof input.projectId === 'string' ? context.projects.filter(p => p.id === input.projectId) : context.projects;
   if (input.projectId) invariant(projects.length, 'missing_project', 'Project not found.', 404);
@@ -42,12 +42,12 @@ export function executeCommand(context: Context, name: CommandName, input: Recor
           ...(item.dependsOn ?? []).filter(id => !items.some(i => i.id === id && isVerified(i))).map(id => `Dependency ${id} is not verified complete.`)].filter(Boolean) };
       }
       case 'next': return { recommendations: projects.filter(p => p.sourceMode !== 'unobserved').flatMap(p => readyItems(p.items)).map(i => ({ projectId: i.projectId, itemId: i.id, title: i.title })), unobservedProjectIds: projects.filter(p => p.sourceMode === 'unobserved').map(p => p.id), dispatched: false };
-      case 'workers': return { workers: context.workers.filter(w => projects.some(p => p.id === w.projectId)), unobservedProjectIds: projects.filter(p => p.sourceMode === 'unobserved').map(p => p.id), dataSource: 'fixture', live: false };
+      case 'workers': return { workers: context.workers.filter(w => projects.some(p => p.id === w.projectId)), unobservedProjectIds: projects.filter(p => p.sourceMode === 'unobserved').map(p => p.id), dataSource: context.mode === 'live' ? 'unobserved' : 'fixture', live: false };
       case 'changes': return { events: input.projectId ? context.recentEvents.filter(event => event.projectId === input.projectId) : context.recentEvents, includesGlobalEvents: !input.projectId };
       case 'doctor': return { capabilities: context.capabilities, checks: projects.map(projectSummary), mutated: false };
       case 'fix': invariant(input.dryRun === true, 'unsupported', 'Only the proposed fix dry-run is available. No repair is executed.', 501); return { proposed: true, dryRun: true, changes: [], blockers: ['A qualified source adapter is required before proposing or executing repairs.'], mutated: false };
       default: throw new DomainError('unknown_command', 'Unknown command.');
     }
   })();
-  return { schemaVersion: 1, mode: 'fixture', command: name, installedInOmp: false, result };
+  return { schemaVersion: 1, mode: context.mode ?? 'fixture', command: name, installedInOmp: context.capabilities.some(capability => capability.id === 'omp.commands' && capability.state === 'available'), result };
 }

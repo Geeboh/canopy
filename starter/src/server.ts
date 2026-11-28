@@ -3,12 +3,13 @@ import { readFile } from 'node:fs/promises';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { CanopyApp } from './app.ts';
+import { CanopyApp, type AppOptions } from './app.ts';
 import { EventJournal } from './journal.ts';
 import { DomainError, invariant, objectInput, type DomainEvent } from './contracts.ts';
 import { COMMANDS, type CommandName } from './commands.ts';
 import type { ScopeId, ResetTarget } from './settings.ts';
 import type { LifecycleAction } from './lifecycle.ts';
+import type { OwnerAuth } from './auth.ts';
 
 const webRoot = fileURLToPath(new URL('../web/', import.meta.url));
 const equalSecret = (a: string, b: string) => {
@@ -47,13 +48,14 @@ function json(res: ServerResponse, data: unknown, status = 200) {
   res.end(JSON.stringify(data));
 }
 
-/** Loopback owner-only fixture service. This is not a production remote authentication system. */
-export async function startServer(options: { journal: EventJournal; port?: number }) {
+/** Loopback owner service. Remote access requires a separate authenticated transport. */
+export async function startServer(options: { journal: EventJournal; port?: number; auth?: OwnerAuth } & AppOptions) {
   const journal = options.journal;
-  let app = new CanopyApp(journal);
+  invariant(options.mode !== 'live' || options.auth, 'authentication_required', 'The live service requires persistent owner authentication.', 500);
+  let app = new CanopyApp(journal, options);
   let port = 0;
-  let bootstrapSecret: string | null = randomBytes(32).toString('hex');
-  const ownerSecret = randomBytes(32).toString('hex');
+  let bootstrapSecret: string | null = null;
+  const ownerSecret = options.auth ? '' : randomBytes(32).toString('hex');
   const streams = new Set<ServerResponse>();
   let queue: Promise<unknown> = Promise.resolve();
   const serialized = <T>(fn: () => Promise<T>) => {
@@ -66,7 +68,7 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
     try { app.commit(type, result, projectId); }
     catch {
       // All filesystem operations are reads. Roll memory back to the last committed snapshot.
-      app = new CanopyApp(journal);
+      app = new CanopyApp(journal, options);
       throw new DomainError('persistence_failed', 'The change could not be saved. Reload the dashboard before retrying.', 500);
     }
     return result;
@@ -92,16 +94,24 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
       const url = new URL(req.url!, origin);
       if (req.method === 'GET' && url.pathname === '/' && url.searchParams.has('bootstrap')) {
         const candidate = url.searchParams.get('bootstrap')!;
-        invariant(bootstrapSecret && equalSecret(candidate, bootstrapSecret), 'invalid_bootstrap', 'This one-use owner link is invalid or was already used.', 403);
-        bootstrapSecret = null;
-        res.setHeader('Set-Cookie', `canopy_owner_${port}=${ownerSecret}; HttpOnly; SameSite=Strict; Path=/`);
-        res.writeHead(303, { Location: '/' });
+        const destination = url.searchParams.get('target') ?? '/';
+        invariant(destination === '/' || /^\/project\/[a-zA-Z0-9._-]+$/.test(destination), 'invalid_destination', 'Choose a Canopy project page.');
+        let sessionToken: string;
+        if (options.auth) sessionToken = await options.auth.exchange(candidate);
+        else {
+          invariant(bootstrapSecret && equalSecret(candidate, bootstrapSecret), 'invalid_bootstrap', 'This one-use owner link is invalid or was already used.', 403);
+          bootstrapSecret = null;
+          sessionToken = ownerSecret;
+        }
+        res.setHeader('Set-Cookie', `${options.auth?.cookieName ?? `canopy_owner_${port}`}=${sessionToken}; HttpOnly; SameSite=Strict; Path=/`);
+        res.writeHead(303, { Location: destination });
         res.end();
         return;
       }
-      const cookieName = `canopy_owner_${port}=`;
+      const cookieName = `${options.auth?.cookieName ?? `canopy_owner_${port}`}=`;
       const cookie = (req.headers.cookie ?? '').split(';').map(s => s.trim()).find(s => s.startsWith(cookieName))?.slice(cookieName.length) ?? '';
-      invariant(equalSecret(cookie, ownerSecret), 'owner_session_required', 'Open the one-use owner link printed by the starter service.', 401);
+      const authorized = () => options.auth ? options.auth.authorize(cookie) : equalSecret(cookie, ownerSecret);
+      invariant(authorized(), 'owner_session_required', 'Open an owner link from the Canopy launcher.', 401);
       const mutating = !['GET', 'HEAD'].includes(req.method ?? '');
       if (mutating) {
         invariant(req.headers['x-canopy-client'] === 'dashboard', 'client_header_required', 'Dashboard requests require X-Canopy-Client: dashboard.', 403);
@@ -110,6 +120,7 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
       if (req.method === 'GET' && url.pathname === '/api/v1/events') {
         invariant(streams.size < 64, 'stream_limit', 'Too many event streams are open.', 429);
         await queue;
+        invariant(authorized(), 'owner_session_required', 'Open a new owner link from the Canopy launcher.', 401);
         const cursor = typeof req.headers['last-event-id'] === 'string' ? req.headers['last-event-id'] : url.searchParams.get('after') ?? journal.cursor();
         invariant(cursor.length <= 256, 'invalid_cursor', 'Invalid event cursor.');
         res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
@@ -120,16 +131,22 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
         let heartbeat: ReturnType<typeof setInterval>;
         const cleanup = () => { clearInterval(heartbeat); dispose(); streams.delete(res); };
         const send = (event: DomainEvent) => {
-          if (res.destroyed) return;
+          if (res.destroyed || res.writableEnded) return;
+          if (!authorized()) { cleanup(); res.end(); return; }
           // A reconnect replays persisted events. Do not retain unbounded per-client output.
           if (res.writableLength > 131_072) { cleanup(); res.destroy(); return; }
           res.write(`id: ${event.cursor}\nevent: canopy-event\ndata: ${JSON.stringify(event)}\n\n`);
         };
         // No await between replay and subscribe: synchronous journal commits cannot fall into a gap.
         for (const event of replay.events) send(event);
+        if (res.writableEnded) return;
         dispose = journal.subscribe(send);
         res.write(': connected\n\n');
-        heartbeat = setInterval(() => { if (res.writableLength > 131_072) { cleanup(); res.destroy(); } else res.write(': heartbeat\n\n'); }, 20_000);
+        heartbeat = setInterval(() => {
+          if (!authorized()) { cleanup(); res.end(); }
+          else if (res.writableLength > 131_072) { cleanup(); res.destroy(); }
+          else res.write(': heartbeat\n\n');
+        }, 20_000);
         heartbeat.unref();
         res.on('close', cleanup);
         return;
@@ -140,7 +157,7 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
           case '/api/v1/snapshot': json(res, app.snapshot()); return;
           case '/api/v1/imports/roots': json(res, { roots: app.imports.listRoots() }); return;
           case '/api/v1/imports/browse': json(res, await app.imports.browse(string(url.searchParams.get('rootId'), 'Root ID'), url.searchParams.get('relativePath') ?? '.')); return;
-          case '/api/v1/lifecycle/status': json(res, app.lifecycle.status()); return;
+          case '/api/v1/lifecycle/status': json(res, app.lifecycleStatus()); return;
         }
         if (url.pathname.startsWith('/api/v1/settings/')) {
           json(res, app.settings.read(scope(decodeURIComponent(url.pathname.slice('/api/v1/settings/'.length))))); return;
@@ -151,6 +168,7 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
         const body = await jsonBody(req);
         const result = await serialized(async () => {
           const p = url.pathname;
+          if (p.startsWith('/api/v1/lifecycle/') || p.startsWith('/api/v1/fixture/')) invariant(app.mode === 'fixture', 'unsupported', 'This live installation does not support simulated lifecycle or work operations.', 501);
           if (req.method === 'PATCH' && p.startsWith('/api/v1/settings/')) {
             const selected = scope(decodeURIComponent(p.slice('/api/v1/settings/'.length)));
             const globalRevision = selected === 'global' && body.expectedGlobalRevision === undefined ? undefined : revision(body.expectedGlobalRevision);
@@ -227,7 +245,7 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
     } catch (error) {
       if (res.headersSent) { res.destroy(); return; }
       const domain = error instanceof DomainError ? error : new DomainError('internal_error', 'The demo could not complete this request.', 500);
-      json(res, { schemaVersion: 1, mode: 'fixture', error: { code: domain.code, message: domain.message } }, domain.status);
+      json(res, { schemaVersion: 1, mode: app.mode, error: { code: domain.code, message: domain.message } }, domain.status);
     }
   });
   server.requestTimeout = 15_000;
@@ -238,9 +256,16 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
   invariant(address && typeof address !== 'string', 'listen_failed', 'Unable to bind the loopback service.', 500);
   port = address.port;
   const origin = `http://127.0.0.1:${port}`;
-  return { origin, bootstrapUrl: `${origin}/?bootstrap=${bootstrapSecret}`, get app() { return app; },
+  return { origin, get app() { return app; },
+    async ownerLink(destination = '/') {
+      invariant(destination === '/' || /^\/project\/[a-zA-Z0-9._-]+$/.test(destination), 'invalid_destination', 'Choose a Canopy project page.');
+      if (options.auth) return `${origin}/?bootstrap=${await options.auth.issuePairing()}&target=${encodeURIComponent(destination)}`;
+      bootstrapSecret = randomBytes(32).toString('hex');
+      return `${origin}/?bootstrap=${bootstrapSecret}&target=${encodeURIComponent(destination)}`;
+    },
     async close() {
       for (const stream of streams) stream.end();
       await new Promise<void>((resolve, reject) => { server.close(error => error ? reject(error) : resolve()); server.closeAllConnections(); });
+      await queue;
     } };
 }

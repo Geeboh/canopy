@@ -12,7 +12,8 @@ import { invariant, type Project, type SetupState, type Capability } from './con
 
 interface ConfigurationPreview { previewId: string; expectedSetupRevision: number; expectedGlobalRevision: number; roots: BaseRoot[]; beforeSetup: SetupState; expiresAt: number }
 interface ConfigurationUndo { undoId: string; settingsUndoId: string; roots: BaseRoot[]; expectedRoots: BaseRoot[]; beforeSetup: SetupState; expectedSetupRevision: number }
-interface PersistedState { schemaVersion: 1; settings: Record<string, ScopeRecord>; settingsRuntime?: SettingsRuntime; roots: BaseRoot[]; registered: Project[]; fixtures: Project[]; setup: SetupState; lifecycle: LifecycleState; configurationPreviews?: ConfigurationPreview[]; configurationUndos?: ConfigurationUndo[] }
+export interface AppOptions { mode?: 'fixture' | 'live'; version?: string; ompCommandsInstalled?: boolean }
+interface PersistedState { schemaVersion: 1; mode?: 'fixture' | 'live'; settings: Record<string, ScopeRecord>; settingsRuntime?: SettingsRuntime; roots: BaseRoot[]; registered: Project[]; fixtures: Project[]; setup: SetupState; lifecycle: LifecycleState; configurationPreviews?: ConfigurationPreview[]; configurationUndos?: ConfigurationUndo[] }
 export class CanopyApp {
   journal: EventJournal;
   settings: SettingsStore;
@@ -20,35 +21,52 @@ export class CanopyApp {
   fixtures: Project[];
   setup: SetupState;
   lifecycle: FixtureLifecycle;
+  readonly mode: 'fixture' | 'live';
+  readonly version: string;
   configurationPreviews = new Map<string, ConfigurationPreview>();
   configurationUndos = new Map<string, ConfigurationUndo>();
-  capabilities: Capability[] = [{ id: 'dashboard', state: 'available', reason: 'Local portfolio, project views, settings and journal are implemented.' },
-    { id: 'fixture.telemetry', state: 'fixture', reason: 'Bundled sample data and explicitly simulated events only.' }, ...ompCapabilities()];
-  constructor(journal: EventJournal) {
+  capabilities: Capability[];
+  constructor(journal: EventJournal, options: AppOptions = {}) {
     this.journal = journal;
+    this.mode = options.mode ?? 'fixture';
+    this.version = options.version ?? '0.1.0-demo';
+    this.capabilities = [{ id: 'dashboard', state: 'available', reason: 'Portfolio, project views, settings and journal are available.' },
+      ...(this.mode === 'fixture' ? [{ id: 'fixture.telemetry', state: 'fixture' as const, reason: 'Bundled sample observations only.' }] : []),
+      ...ompCapabilities(options.ompCommandsInstalled)];
     const saved = journal.loadSnapshot<PersistedState>();
     invariant(!saved || saved.schemaVersion === 1, 'schema_migration_required', 'Stored data needs a migration before this version can open it.', 409);
+    invariant(!saved || (saved.mode ?? 'fixture') === this.mode, 'mode_mismatch', 'Fixture and live services must use separate databases.', 409);
     this.settings = new SettingsStore(saved?.settings, saved?.settingsRuntime);
     this.imports = new ImportRegistry(saved?.roots, saved?.registered);
-    this.fixtures = saved?.fixtures ?? fixtureProjects();
+    this.fixtures = this.mode === 'fixture' ? saved?.fixtures ?? fixtureProjects() : [];
     this.setup = saved?.setup ?? { state: 'not-configured', step: 'base-roots', revision: 0 };
+    if (saved && (!saved.settings || !saved.setup)) {
+      this.setup = { state: 'needs-attention', step: 'base-roots', revision: (saved.setup?.revision ?? 0) + 1 };
+      for (const root of this.imports.roots) { root.enabled = false; root.revision++; }
+    }
     this.lifecycle = new FixtureLifecycle(saved?.lifecycle);
     if (saved?.configurationPreviews) this.configurationPreviews = new Map(saved.configurationPreviews.map(p => [p.previewId, p] as const));
     if (saved?.configurationUndos) this.configurationUndos = new Map(saved.configurationUndos.map(u => [u.undoId, u] as const));
   }
   projects() { return [...this.fixtures, ...this.imports.registered]; }
-  storedState(): PersistedState { return structuredClone({ schemaVersion: 1, settings: this.settings.exportState(), settingsRuntime: this.settings.exportRuntime(), roots: this.imports.roots, registered: this.imports.registered, fixtures: this.fixtures, setup: this.setup, lifecycle: this.lifecycle.state, configurationPreviews: [...this.configurationPreviews.values()], configurationUndos: [...this.configurationUndos.values()] }); }
+  storedState(): PersistedState { return structuredClone({ schemaVersion: 1, mode: this.mode, settings: this.settings.exportState(), settingsRuntime: this.settings.exportRuntime(), roots: this.imports.roots, registered: this.imports.registered, fixtures: this.fixtures, setup: this.setup, lifecycle: this.lifecycle.state, configurationPreviews: [...this.configurationPreviews.values()], configurationUndos: [...this.configurationUndos.values()] }); }
   snapshot() {
-    return { schemaVersion: 1, mode: 'fixture', liveOmpConnected: false, cursor: this.journal.cursor(), setup: this.setup,
+    return { schemaVersion: 1, mode: this.mode, liveOmpConnected: false, runtimeObserved: this.mode === 'fixture', cursor: this.journal.cursor(), setup: this.setup,
       projects: this.projects().map(({ directoryIdentity, ...project }) => ({ ...project, ...projectSummary(project) })),
-      workers: fixtureWorkers(), roots: this.imports.listRoots(), capabilities: this.capabilities, lifecycle: this.lifecycle.status(),
-      demo: { suggestedRootPath: fileURLToPath(new URL('../fixtures/', import.meta.url)) },
+      workers: this.mode === 'fixture' ? fixtureWorkers() : [], roots: this.imports.listRoots(), capabilities: this.capabilities, lifecycle: this.lifecycleStatus(),
+      demo: this.mode === 'fixture' ? { suggestedRootPath: fileURLToPath(new URL('../fixtures/', import.meta.url)) } : null,
       undoReceipts: [...[...this.settings.undoRecords.values()].filter(u => !u.used && ![...this.configurationUndos.values()].some(c => c.settingsUndoId === u.undoId)).map(u => ({ undoId: u.undoId, kind: 'settings', scopes: Object.keys(u.before) })),
         ...[...this.configurationUndos.values()].map(u => ({ undoId: u.undoId, kind: 'configuration', scopes: ['global-configuration'] }))].slice(-10),
-      limitations: ['OMP, pi-tasks and MCP are not connected.', 'Sample worker activity is not live.', 'Registered directories have no invented task state.', 'Lifecycle actions are simulations.'] };
+      limitations: this.mode === 'fixture' ? ['OMP, pi-tasks and MCP are not connected.', 'Sample worker activity is not live.', 'Registered directories have no invented task state.', 'Lifecycle actions are simulations.'] : ['No authoritative task snapshot has arrived.', 'Worker controls and the update provider are unavailable.'] };
+  }
+  lifecycleStatus() {
+    if (this.mode === 'fixture') return this.lifecycle.status();
+    return { mode: 'live', simulated: false, installedVersion: this.version, availableVersion: null, updateAvailable: false,
+      installAvailable: false, revision: 0, source: 'controlled-global-link', checkedAt: null, lastReceipt: null,
+      realProvider: { status: 'unsupported', reason: 'Release update and uninstall operations are not yet available in this milestone.' } };
   }
   commit(type: string, payload: unknown, projectId?: string) { return this.journal.commit(type, payload, this.storedState(), projectId); }
-  command(name: CommandName, input: Record<string, unknown>) { return executeCommand({ projects: this.projects(), workers: fixtureWorkers(), capabilities: this.capabilities, recentEvents: this.journal.recent() }, name, input); }
+  command(name: CommandName, input: Record<string, unknown>) { return executeCommand({ mode: this.mode, projects: this.projects(), workers: this.mode === 'fixture' ? fixtureWorkers() : [], capabilities: this.capabilities, recentEvents: this.journal.recent() }, name, input); }
   completeSetup(skipImport: boolean) {
     invariant(this.imports.roots.some(root => root.enabled), 'base_root_required', 'Choose at least one enabled base folder.');
     invariant(skipImport || this.imports.registered.length > 0, 'import_or_skip', 'Import a project or explicitly choose to skip for now.');

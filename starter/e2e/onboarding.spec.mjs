@@ -1,0 +1,44 @@
+import { test, expect } from '@playwright/test';
+import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { OwnerAuth } from '../dist/starter/src/auth.js';
+import { EventJournal } from '../dist/starter/src/journal.js';
+import { startServer } from '../dist/starter/src/server.js';
+
+test('live owner approves a host folder, imports a project and retains it across reload', async ({ page }, testInfo) => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'canopy-browser-'));
+  const projects = path.join(directory, 'projects');
+  await mkdir(path.join(projects, 'Example project'), { recursive: true });
+  const journal = new EventJournal(path.join(directory, 'canopy.sqlite'));
+  const service = await startServer({ journal, auth: await OwnerAuth.open(directory), mode: 'live', version: '0.2.0-phase.1' });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(await service.ownerLink());
+    await expect(page.getByRole('heading', { name: 'Set up once. Use every project.' })).toBeVisible();
+    await expect(page.locator('#mode-label')).toHaveText('GLOBAL INSTALLATION');
+    await page.getByLabel('Absolute local folder').fill(projects);
+    await page.getByRole('button', { name: 'Approve folder', exact: true }).click();
+    await page.getByRole('button', { name: 'Example project →', exact: true }).click();
+    await page.getByRole('button', { name: 'Preview import of selected folder' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Register project', exact: true }).click();
+    await page.getByRole('button', { name: 'Finish setup after import' }).click();
+    await expect(page.getByRole('heading', { name: 'Example project', exact: true })).toBeVisible();
+    await expect(page.getByText('Work observation unknown', { exact: true })).toBeVisible();
+    await expect(page.getByText('SAMPLE PROJECT', { exact: true })).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Example project', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Open project →', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Work breakdown', exact: true })).toBeVisible();
+    await expect(page.getByText('No task observation is available.', { exact: false })).toBeVisible();
+    expect(errors).toEqual([]);
+    await page.screenshot({ path: testInfo.outputPath('live-project.png'), fullPage: true });
+  } finally {
+    await page.close();
+    await service.close();
+    journal.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});

@@ -1,18 +1,22 @@
 {
-  "name": "canopy-wbs-starter",
-  "version": "0.1.0-demo",
+  "name": "@geeboh/canopy",
+  "version": "0.2.0-phase.1",
   "private": true,
   "type": "module",
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "dev": "node src/main.ts",
+    "pretest": "node scripts/build-native.mjs",
     "test": "node --test test/*.test.ts",
     "check": "tsc -p tsconfig.json --noEmit",
     "build": "node scripts/build.mjs",
     "start": "node dist/starter/src/main.js",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "test:integration": "node --test integration/*.test.mjs",
+    "test:e2e": "playwright test --project=chromium"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "24.10.1",
     "typescript": "5.9.3"
   }

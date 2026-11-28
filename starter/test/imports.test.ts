@@ -110,3 +110,23 @@ test('browse, preview and register preserve files and import only unobserved pro
   assert.equal(project.relativePath, 'sample');
   assert.deepEqual(await treeSnapshot(root), before);
 });
+
+test('inaccessible approved roots are labeled after identity loss', async t => {
+  const { root, registry, configured } = await fixture(t);
+  await rename(root, root + '-moved');
+  await assert.rejects(registry.browse(configured.id, '.'), errorCode('directory_unavailable'));
+  assert.equal(registry.listRoots().find(entry => entry.id === configured.id)?.available, false);
+});
+
+test('root availability is unknown after restart and recovers after restored identity', async t => {
+  const { root, temporary, registry, configured } = await fixture(t);
+  const restored = new ImportRegistry(registry.roots, registry.registered);
+  assert.equal(restored.listRoots()[0].available, null);
+  const held = path.join(temporary, 'held-root');
+  await rename(root, held);
+  await assert.rejects(restored.browse(configured.id, '.'));
+  assert.equal(restored.listRoots()[0].available, false);
+  await rename(held, root);
+  await restored.browse(configured.id, '.');
+  assert.equal(restored.listRoots()[0].available, true);
+});

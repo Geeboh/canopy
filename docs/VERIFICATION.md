@@ -3,6 +3,22 @@
 **Verified:** 28 November 2026.  
 **Runtime:** Node v24.22.3; Python 3.12.14 for packaging and concept-plate generation.
 
+## Phase 1 implementation verification
+
+- `npm run check` passes strict source/test compilation.
+- `npm run build` compiles the Linux helper and ESM package.
+- `node --test test/rooted.test.ts test/imports.test.ts test/auth.test.ts test/live-server.test.ts test/app.test.ts test/server.test.ts` passes 32 targeted tests.
+- `npm run test:integration` passes both actual OMP/systemd and direct-install scenarios. They cover repeated launch, disabled-bridge repair, both profile selectors, stable origin and retained browser authorization.
+- `npm run smoke` passes against the relocated compiled artifact.
+- Playwright Fast invocation `ff880d8e-50f0-44ed-bc21-838f334fe3ef` passes one Chromium live onboarding/import/reload journey, with no skips or flaky tests.
+
+Independent review findings were fixed with regressions for established-stream revocation, root aliases with trailing separators, availability recovery, legacy profiles and disabled bridge repair. The rendered live project page was visually inspected.
+
+The real OMP tests use temporary profiles and synthetic startup credentials only to initialize RPC. They request command discovery, never inference. Temporary service units are uniquely named and removed afterward.
+
+These checks do not qualify the unimplemented task ingestion, complete dashboard, metadata scanners or production lifecycle.
+
+
 ## Phase 0 implementation verification
 
 - The original `npm test` baseline passed 44 tests with no failures.
@@ -11,7 +27,7 @@
 - The smoke relocates the compiled package, verifies its manifest hashes, starts `starter/src/main.js` with temporary state, rejects unauthenticated requests and reused pairing links, and reads authenticated dashboard assets. It checks the reference page and database retention outside build output.
 - Headless Chromium 159.0.8154.6 rendered the actual starter. A browser journey approved the bundled example root, browsed a child folder, reviewed and registered it, then completed setup.
 - The interactive design was inspected separately across portfolio, project views, settings, import, reset preview, onboarding, and simulated update receipt.
-- `.github/workflows/ci.yml` defines compiler, test, build, and compiled smoke gates. Hosted CI has not run yet.
+- `.github/workflows/ci.yml` defines compiler, tests, build and package smoke. [Phase 0 hosted CI passed](https://github.com/Geeboh/canopy/actions/runs/46087885656).
 
 These checks do not establish live OMP integration, production lifecycle operations, complete accessibility, or mobile acceptance.
 
@@ -54,6 +70,6 @@ Strict TypeScript checking and compiled-service smoke now pass as recorded above
 
 Headless Chromium rendering and the starter import journey now work. Complete accessibility, mobile layout, and production browser scenarios remain unverified.
 
-No real OMP extension was registered, no task-source adapter was connected, and no plugin was installed, upgraded or removed. Release feed/signature validation, real package operations, process-supervisor integration, production filesystem race confinement, source-owned parent acceptance, Git scanning and real file-growth collection remain explicit implementation gates.
+Actual OMP bridge registration and global service startup now pass in isolated profiles and units. The user's live profile was not changed. Authoritative task ingestion, signed release updates, migrations/rollback, dashboard uninstall, source-owned acceptance, Git scanning and file-growth collection remain implementation gates.
 
 The package is a tested implementation foundation and detailed Codex brief. `08-ACCEPTANCE-CRITERIA.md` describes the full product's remaining release acceptance work.

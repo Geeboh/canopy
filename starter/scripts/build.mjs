@@ -1,8 +1,9 @@
-import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { chmod, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildNative } from './build-native.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -13,14 +14,17 @@ const assets = [
   ['web/styles.css', 'web/styles.css'],
   ['fixtures/import-example/README.md', 'fixtures/import-example/README.md'],
   ['../design/canopy-concept.html', '../design/canopy-concept.html'],
+  ['native/rooted', 'native/rooted'],
 ];
 
 await rm(dist, { recursive: true, force: true });
+await buildNative();
 await new Promise((resolve, reject) => {
   const child = spawn(process.execPath, [compiler, '-p', 'tsconfig.build.json'], { cwd: root, stdio: 'inherit' });
   child.once('error', reject);
   child.once('close', code => code === 0 ? resolve() : reject(new Error(`TypeScript build failed with exit code ${code ?? 'unknown'}.`)));
 });
+await chmod(path.join(dist, 'starter/src/cli.js'), 0o755);
 await Promise.all(assets.map(async ([source, destination]) => {
   const target = path.join(dist, 'starter', destination);
   await mkdir(path.dirname(target), { recursive: true });
@@ -29,7 +33,7 @@ await Promise.all(assets.map(async ([source, destination]) => {
 const sourcePackage = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 await writeFile(path.join(dist, 'package.json'), JSON.stringify({
   name: sourcePackage.name, version: sourcePackage.version, type: 'module', private: true,
-  engines: sourcePackage.engines, scripts: { start: 'node starter/src/main.js' },
+  engines: sourcePackage.engines, bin: { canopy: 'starter/src/cli.js' }, scripts: { start: 'node starter/src/main.js' },
 }, null, 2) + '\n');
 const files = [];
 async function inventory(directory) {
@@ -45,7 +49,7 @@ async function inventory(directory) {
 await inventory(dist);
 files.sort((a, b) => a.path.localeCompare(b.path));
 await writeFile(path.join(dist, 'MANIFEST.json'), JSON.stringify({
-  package: sourcePackage.name, version: sourcePackage.version, status: 'fixture-foundation',
+  package: sourcePackage.name, version: sourcePackage.version, status: 'development-milestone',
   verification: { staticTypecheck: true, runtimeTests: 'Run npm run smoke against this build.' },
   files,
 }, null, 2) + '\n');
