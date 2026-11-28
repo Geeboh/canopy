@@ -31,8 +31,14 @@ test('live owner approves a host folder, imports a project and retains it across
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Example project', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Open project →', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Overview', exact: true })).toHaveAttribute('aria-current', 'page');
+    await page.getByRole('button', { name: 'WBS', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Work breakdown', exact: true })).toBeVisible();
-    await expect(page.getByText('No task observation is available.', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: 'Overview', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Edit project identity', exact: true })).toBeVisible();
+    await page.getByLabel('Project owner').fill('Browser owner');
+    await page.getByRole('button', { name: 'Save project details', exact: true }).click();
+    await expect(page.getByText('Browser owner', { exact: true })).toBeVisible();
     expect(errors).toEqual([]);
     await page.screenshot({ path: testInfo.outputPath('live-project.png'), fullPage: true });
   } finally {

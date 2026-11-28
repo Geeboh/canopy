@@ -59,6 +59,10 @@ test('dashboard onboarding/import/settings/reset flow preserves global versus pr
   const preview = await (await post('/api/v1/imports/preview', { rootId: root.id, relativePath: 'project' })).json();
   const registered = await (await post('/api/v1/imports/register', { previewId: preview.previewId })).json();
   assert.equal(registered.sourceMode, 'unobserved'); assert.equal(registered.directoryIdentity, undefined);
+  const catalog = await (await get('/api/v1/commands')).json();
+  assert(catalog.commands.some((command: { name: string }) => command.name === 'next'));
+  response = await post(`/api/v1/projects/${registered.id}`, { changes: { owner: 'Test owner', lifecycleState: 'paused' } }, {}, 'PATCH');
+  assert.equal(response.status, 200);
   assert.equal((await post('/api/v1/setup/complete', { skipImport: false })).status, 200);
   const projectScope = `project:${registered.id}`;
   response = await post('/api/v1/settings/' + encodeURIComponent(projectScope), { expectedRevision: 0, changes: { 'wbs.showDone': false } }, {}, 'PATCH');
@@ -68,6 +72,9 @@ test('dashboard onboarding/import/settings/reset flow preserves global versus pr
   const reset = await (await post('/api/v1/settings/reset-preview', { targets: [{ scope: projectScope, expectedRevision: 1, selection: { kind: 'all' } }] })).json();
   assert.equal((await post('/api/v1/settings/reset', { previewId: reset.previewId })).status, 200);
   let snapshot = await (await get('/api/v1/snapshot')).json();
+  const edited = snapshot.projects.find((project: { id: string }) => project.id === registered.id);
+  assert.equal(edited.metadata.owner, 'Test owner');
+  assert.equal(edited.metadata.lifecycleState, 'paused');
   assert.equal(snapshot.setup.state, 'ready');
   assert.equal(snapshot.roots[0].enabled, true);
   assert.equal(snapshot.projects.find((p: { id: string }) => p.id === registered.id).progress, null);

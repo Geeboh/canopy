@@ -1,7 +1,19 @@
 # Package verification
 
-**Verified:** 28 November 2026.  
+**Verified:** 29 November 2026.
 **Runtime:** Node v24.22.3; Python 3.12.14 for packaging and concept-plate generation.
+
+## Current implementation verification
+
+- `npm test` passes 81 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation/rollback/purge and project metadata.
+- `npm run check` passes strict TypeScript compilation.
+- `npm run build` compiles the package, native helper and relocated dashboard assets.
+- `npm run test:integration` passes direct installation, systemd installation and project-scoped live Pi Tasks persistence after service restart.
+- `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
+- `npm run test:e2e` passes the Chromium onboarding/import/reload journey plus project tabs and owner editing.
+
+The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, return rollback receipts, retain state by default and offer an explicit bounded application-asset purge. External signed feeds, health verification, worker/usage providers, remote transport and active-session drain/defer remain unqualified.
+
 
 ## Phase 1 implementation verification
 

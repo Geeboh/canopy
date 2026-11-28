@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { install, installLocked } from './installation.ts';
+import { install, installLocked, stageRelease } from './installation.ts';
 import { ensureService, controlRequest } from './control-client.ts';
 import { readInstallation } from './installation-paths.ts';
 
@@ -32,6 +32,10 @@ try {
       await launch(await controlRequest(record.paths.socket, 'owner-link'));
       break;
     }
+    case 'stage-release':
+      if (typeof option !== 'string' || extra.length) throw new Error('Use canopy stage-release /absolute/path/to/compiled-release.');
+      console.log(JSON.stringify(await stageRelease(option)));
+      break;
     case 'status':
       if (option !== undefined) throw new Error('Use canopy status without arguments.');
       console.log(JSON.stringify(await ensureService(), null, 2));

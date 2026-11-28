@@ -1,8 +1,10 @@
 {
   "name": "@geeboh/canopy",
-  "version": "0.2.0-phase.1",
+  "version": "0.5.0-phase.5",
   "private": true,
   "type": "module",
+  "files": ["dist", "README.md"],
+  "bin": { "canopy": "dist/starter/src/cli.js" },
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "dev": "node src/main.ts",

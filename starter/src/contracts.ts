@@ -1,5 +1,15 @@
+import type { SourceCriterion, SourceEvidence, SourceObservation } from './source-contracts.ts';
+
 /** Proposed Canopy contracts. They are NOT claims about installed OMP APIs. */
-export type WorkStatus = 'pending' | 'active' | 'blocked' | 'done' | 'cancelled';
+export type WorkStatus = 'pending' | 'active' | 'blocked' | 'review' | 'done' | 'cancelled';
+export interface AcceptanceFact {
+  state: 'passed' | 'failed' | 'unknown' | 'not-required';
+  revision: number;
+  sourceId: string;
+  criterionIds: string[];
+  evidenceIds: string[];
+  reasons: string[];
+}
 export interface WorkItem {
   id: string;
   displayId: string;
@@ -15,6 +25,10 @@ export interface WorkItem {
   verification?: { state: 'passed' | 'failed' | 'unverified'; evidenceIds: string[]; scopeRevision: number };
   dependsOn?: string[];
   blocker?: string;
+  sourceId?: string;
+  sourceStatus?: string;
+  contract?: string;
+  acceptance?: AcceptanceFact;
 }
 export interface Progress {
   definedLeaves: number;
@@ -26,20 +40,24 @@ export interface Progress {
   knownScopePercent: number | null;
   overallPercent: number | null;
   allKnownLeavesVerified: boolean;
-  acceptedComplete: null;
+  acceptedComplete: boolean | null;
   milestoneCount: number;
   basis: 'verified-defined-leaves';
 }
 export interface Project {
   id: string;
   name: string;
-  sourceMode: 'fixture' | 'unobserved';
+  sourceMode: 'fixture' | 'unobserved' | 'live';
   sourceLabel: string;
   items: WorkItem[];
   rootId?: string;
   directoryIdentity?: string;
   relativePath?: string;
   metadata?: ProjectMetadata;
+  criteria?: SourceCriterion[];
+  evidence?: SourceEvidence[];
+  sources?: SourceObservation[];
+  sourceOrigins?: Record<string, Record<string, string>>;
 }
 /** Administrative lifecycle and ownership are separate from observed task activity. */
 export interface ProjectMetadata {

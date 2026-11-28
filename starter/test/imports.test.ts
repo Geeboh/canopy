@@ -106,7 +106,8 @@ test('browse, preview and register preserve files and import only unobserved pro
   assert.equal(project.sourceMode, 'unobserved');
   assert.deepEqual(project.items, []);
   assert.equal(project.metadata?.git, null);
-  assert.equal(project.metadata?.fileMetrics, null);
+  assert.equal(project.metadata?.fileMetrics?.coverage, 'complete');
+  assert.equal(project.metadata?.fileMetrics?.trackedOrIncludedCount, 2);
   assert.equal(project.relativePath, 'sample');
   assert.deepEqual(await treeSnapshot(root), before);
 });

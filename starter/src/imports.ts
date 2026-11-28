@@ -1,6 +1,9 @@
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import { invariant, DomainError, type Project } from './contracts.ts';
+import { lstat, readdir } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { invariant, DomainError, type Project, type ProjectMetadata } from './contracts.ts';
 import { rooted, RootedError, type RootDescriptor, type RootedDirectory, type RootedListing } from './rooted.ts';
 
 export interface BaseRoot {
@@ -57,6 +60,70 @@ function filesystemError(error: unknown, fallback = 'directory_unavailable'): Do
     return new DomainError(fallback, 'The selected directory is unavailable or cannot be read.', status);
   }
   return new DomainError(fallback, 'The selected directory is unavailable or cannot be read.', 409);
+}
+const execFileAsync = promisify(execFile);
+const FOOTPRINT_LIMIT = 10_000;
+async function git(cwd: string, args: string[]): Promise<string | null> {
+  try {
+    const result = await execFileAsync('git', ['-C', cwd, ...args], { maxBuffer: 64 * 1024 });
+    return result.stdout.slice(0, 64 * 1024).trim();
+  } catch {
+    return null;
+  }
+}
+function safeRemote(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    url.username = '';
+    url.password = '';
+    return url.toString();
+  } catch {
+    return value.replace(/\/\/[^/@\s]+@/u, '//');
+  }
+}
+async function footprint(root: string): Promise<ProjectMetadata['fileMetrics']> {
+  const pending = [root];
+  let count = 0;
+  let bytes = 0;
+  let complete = true;
+  while (pending.length && count < FOOTPRINT_LIMIT) {
+    const current = pending.pop()!;
+    let entries;
+    try { entries = await readdir(current, { withFileTypes: true }); }
+    catch { complete = false; continue; }
+    for (const entry of entries) {
+      if (entry.name === '.git') continue;
+      const target = path.join(current, entry.name);
+      try {
+        const info = await lstat(target);
+        if (info.isDirectory()) pending.push(target);
+        else if (info.isFile()) { count++; bytes += info.size; }
+      } catch { complete = false; }
+      if (count >= FOOTPRINT_LIMIT) { complete = false; break; }
+    }
+  }
+  if (pending.length) complete = false;
+  const observedAt = new Date().toISOString();
+  return { trackedOrIncludedCount: count, logicalBytes: bytes, observedAt, baselineAt: null, deltaFiles: null, deltaBytes: null, policyId: 'bounded-filesystem-v1', coverage: complete ? 'complete' : 'partial' };
+}
+async function projectMetadata(canonicalPath: string): Promise<ProjectMetadata> {
+  const [branch, head, lastCommitAt, remote, aheadBehind] = await Promise.all([
+    git(canonicalPath, ['symbolic-ref', '--short', '-q', 'HEAD']),
+    git(canonicalPath, ['rev-parse', 'HEAD']),
+    git(canonicalPath, ['log', '-1', '--format=%cI']),
+    git(canonicalPath, ['remote', 'get-url', 'origin']),
+    git(canonicalPath, ['rev-list', '--left-right', '--count', '@{upstream}...HEAD']),
+  ]);
+  const [behind, ahead] = (aheadBehind ?? '').split(/\s+/u).map(Number);
+  return {
+    owner: null,
+    ownerSource: 'unassigned',
+    lifecycleState: 'active',
+    lastUpdateAt: new Date().toISOString(),
+    git: branch || head || lastCommitAt || remote ? { branch, head, lastCommitAt, remote: safeRemote(remote), ahead: Number.isFinite(ahead) ? ahead : null, behind: Number.isFinite(behind) ? behind : null, aheadBehindAsOf: aheadBehind ? new Date().toISOString() : null, lastPushAt: null } : null,
+    fileMetrics: await footprint(canonicalPath),
+  };
 }
 function descriptor(root: BaseRoot): RootDescriptor {
   return { canonicalPath: root.canonicalPath, directoryIdentity: root.directoryIdentity };
@@ -166,10 +233,11 @@ export class ImportRegistry {
       'preview_conflict', 'The folder or base folder changed. Preview the import again.', 409);
     const duplicate = this.registered.find(p => p.directoryIdentity === resolved.directoryIdentity);
     invariant(!duplicate, 'duplicate_project', 'This directory is already registered as a project.', 409);
+    const metadata = await projectMetadata(resolved.canonicalPath);
     const project: Project = { id: 'p_' + createHash('sha256').update(resolved.directoryIdentity).digest('hex').slice(0, 16),
-      name: preview.name, sourceMode: 'unobserved', sourceLabel: 'Registered directory; OMP observation unavailable',
-      rootId: preview.rootId, relativePath: preview.relativePath, directoryIdentity: resolved.directoryIdentity, items: [],
-      metadata: { owner: null, ownerSource: 'unassigned', lifecycleState: 'active', lastUpdateAt: new Date().toISOString(), git: null, fileMetrics: null } };
+      name: preview.name, sourceMode: 'unobserved', sourceLabel: 'Registered directory; waiting for qualified OMP observation',
+      rootId: preview.rootId, relativePath: preview.relativePath, directoryIdentity: resolved.directoryIdentity, items: [], sourceOrigins: {},
+      metadata };
     this.registered.push(project);
     this.previews.delete(previewId);
     return structuredClone(project);

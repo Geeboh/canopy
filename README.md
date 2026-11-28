@@ -17,6 +17,7 @@ The complete product is being implemented through `docs/07-IMPLEMENTATION-PLAN.m
 - Settings inheritance, captured reset/undo, global configuration recovery, SQLite journaling and SSE retain the original domain semantics.
 - Session revocation stops established SSE streams before another private event.
 
+Post-release roadmap: `docs/ROADMAP.md` tracks the measured Savings panel and adapters for RTK, Headroom, Codegraph, Caveman, Ponytail, local cache and remote cache.
 ## Build and verify
 
 Source builds require Node 24+, Linux x64 and a C compiler with `openat2` headers.
@@ -43,7 +44,7 @@ Integration tests use actual OMP 19.2.1 and user-systemd with temporary homes, p
 
 ## Global installation candidate
 
-The milestone is unsigned. Dashboard updates and uninstall remain unavailable until the lifecycle phase. Do not treat it as the final production release.
+The current artifact has no external release signature. Dashboard lifecycle actions support owner-staged local Ed25519 attestation, retained-data uninstall, rollback receipts and explicit bounded application-asset purge. External signed feeds, health verification and full state purge remain outside this candidate.
 
 After extracting a compiled artifact, the one-time entry is:
 
@@ -53,7 +54,13 @@ node starter/src/cli.js install
 
 It registers Canopy in the selected OMP profile and installs a user service. `/wbs` opens the shared dashboard. Headless hosts receive a short-lived, one-use owner link.
 
-Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exist for isolated development, not per-project installation.
+Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exist for isolated development, not per-project installation. Stage a verified local candidate with:
+
+```sh
+node starter/src/cli.js stage-release /absolute/path/to/compiled-release
+```
+
+The dashboard then reviews and applies the candidate. Active service restart is explicit in the lifecycle receipt.
 
 ## State and assets
 
@@ -67,9 +74,9 @@ Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exis
 
 `npm run dev` retains the fixture demonstration. Its separate `canopy/demo` state directory can be overridden with `CANOPY_DEMO_DATA_DIR`. Simulated work and lifecycle actions never become live observations.
 
-## Remaining phases
+## Remaining qualification
 
-Authoritative task/worker ingestion, acceptance/gate projection, the complete responsive dashboard, metadata scanners, configuration refinements, supported repairs, signed updates, rollback, dashboard uninstall and final qualification remain required.
+External signed feeds, health-gated activation verification, active-session drain/defer controls, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, rollback receipts and bounded application-asset purge are included in phase 5.
 
 Read [implementation status](docs/STARTER-STATUS.md), [verification](docs/VERIFICATION.md), [compatibility](docs/COMPATIBILITY.md), and the [acceptance matrix](docs/08-ACCEPTANCE-CRITERIA.md).
 

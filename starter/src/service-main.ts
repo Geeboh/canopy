@@ -4,9 +4,9 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { OwnerAuth } from './auth.ts';
 import { EventJournal } from './journal.ts';
-import { startServer } from './server.ts';
+import { createMutationScheduler, startServer } from './server.ts';
 import { readInstallation } from './installation-paths.ts';
-import { writeInstallation } from './installation.ts';
+import { createLifecycleProvider, writeInstallation } from './installation.ts';
 import { controlRequest } from './control-client.ts';
 import { COMMANDS, type CommandName } from './commands.ts';
 import { DomainError, invariant, objectInput } from './contracts.ts';
@@ -28,13 +28,43 @@ try {
   }
 }
 const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sqlite'));
-const web = await startServer({ journal, auth, mode: 'live', version: installation.version, ompCommandsInstalled: true, port: installation.port });
+const scheduler = createMutationScheduler();
+const lifecycle = createLifecycleProvider(installation, () => { stop().catch(error => { console.error(String(error)); process.exitCode = 1; }); });
+const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, port: installation.port });
 if (installation.port === 0) {
   installation.port = Number(new URL(web.origin).port);
   installation.revision++;
   await writeInstallation(installation);
 }
 let stopping = false;
+function mutate<T>(type: string, action: () => T | Promise<T>, projectId?: string, shouldCommit: (result: T) => boolean = () => true, payload: (result: T) => unknown = result => result): Promise<T> {
+  return scheduler.run(async () => {
+    const before = structuredClone(web.app.imports.registered);
+    const result = await action();
+    if (!shouldCommit(result)) return result;
+    try { web.app.commit(type, payload(result), projectId); }
+    catch {
+      web.app.imports.registered = before;
+      throw new DomainError('persistence_failed', 'The source observation could not be saved. Reload the dashboard before retrying.', 500);
+    }
+    return result;
+  });
+}
+async function projectForCwd(cwd: string) {
+  invariant(path.isAbsolute(cwd), 'invalid_source', 'A source workspace must use an absolute cwd.');
+  const project = web.app.imports.registered.find(candidate => {
+    const root = web.app.imports.roots.find(entry => entry.id === candidate.rootId);
+    return root && path.resolve(root.canonicalPath, candidate.relativePath ?? '.') === path.resolve(cwd);
+  });
+  invariant(project, 'unbound_source', 'The source workspace is not a registered Canopy project.', 409);
+  const root = web.app.imports.roots.find(entry => entry.id === project.rootId);
+  invariant(root, 'missing_root', 'The project base folder is missing.', 409);
+  const relative = path.relative(root.canonicalPath, cwd) || '.';
+  const resolved = await web.app.imports.resolve(root.id, relative.split(path.sep).join('/'));
+  invariant(resolved.directoryIdentity === project.directoryIdentity, 'project_changed', 'The registered project directory identity changed.', 409);
+  invariant(path.resolve(resolved.canonicalPath) === path.resolve(cwd), 'project_changed', 'The observed cwd does not match the registered project.', 409);
+  return project;
+}
 const control = createServer(async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
@@ -44,7 +74,7 @@ const control = createServer(async (req, res) => {
     let size = 0;
     for await (const chunk of req) {
       size += chunk.length;
-      invariant(size <= 65_536, 'body_too_large', 'Control request is too large.', 413);
+      invariant(size <= 8 * 1024 * 1024, 'body_too_large', 'Control request exceeds the 8 MiB observation transport limit.', 413);
       chunks.push(chunk);
     }
     const input = objectInput(JSON.parse(Buffer.concat(chunks).toString('utf8')));
@@ -52,6 +82,34 @@ const control = createServer(async (req, res) => {
     switch (req.url) {
       case '/status': result = { installationId: installation.id, instanceId, version: installation.version, origin: web.origin, pid: process.pid, cursor: journal.cursor() }; break;
       case '/owner-link': result = { url: await web.ownerLink(typeof input.target === 'string' ? input.target : '/') }; break;
+      case '/observe': {
+        const cwd = input.cwd;
+        const sessionId = input.sessionId;
+        invariant(typeof cwd === 'string' && typeof sessionId === 'string', 'invalid_source', 'A source observation requires cwd and sessionId.');
+        const project = await projectForCwd(cwd);
+        invariant(input.snapshot !== undefined, 'invalid_source', 'A source observation requires a snapshot.');
+        const projection = await mutate(
+          'source.observed',
+          () => web.app.observePiTasks(project.id, sessionId, input.snapshot),
+          project.id,
+          value => value.changed !== false,
+          value => ({ revision: value.revision, sourceTime: value.sourceTime, itemCount: value.items.length, evidenceCount: value.evidence.length, warningCount: value.warnings.length }),
+        );
+        result = { projectId: project.id, revision: projection.revision, sourceTime: projection.sourceTime, itemCount: projection.items.length, evidenceCount: projection.evidence.length, warningCount: projection.warnings.length };
+        break;
+      }
+      case '/disconnect': {
+        const cwd = input.cwd;
+        const sessionId = input.sessionId;
+        invariant(typeof cwd === 'string' && typeof sessionId === 'string', 'invalid_source', 'A source disconnect requires cwd and sessionId.');
+        const project = await projectForCwd(cwd);
+        const reason = typeof input.reason === 'string' && input.reason.length <= 512 ? input.reason : 'OMP session ended.';
+        result = await mutate('source.disconnected', () => {
+          web.app.disconnectSource(project.id, sessionId, reason);
+          return { projectId: project.id, sessionId, reason };
+        }, project.id);
+        break;
+      }
       case '/command': {
         invariant(typeof input.name === 'string' && (COMMANDS.some(command => command.name === input.name) || input.name === 'fix'), 'unknown_command', 'Unknown Canopy command.');
         const args = input.input === undefined ? {} : objectInput(input.input);
@@ -93,6 +151,7 @@ async function stop() {
   control.close(error => error ? closed.reject(error) : closed.resolve());
   control.closeAllConnections();
   await closed.promise;
+  await scheduler.wait();
   await web.close();
   journal.close();
 }
