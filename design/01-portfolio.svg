@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img"><title>CANOPY portfolio dashboard</title><desc>Original interface concept. Illustrative data, not a product screenshot.</desc>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="#F4F6F4"/>
+<rect x="0" y="0" width="1440" height="88" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="88" x2="1440" y2="88" stroke="#DCE4DE"/>
+<rect x="32" y="24" width="39" height="39" rx="10" fill="#286442"/>
+<text x="44" y="52.68" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">C</text>
+<text x="86" y="43.04" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600">CANOPY</text>
+<text x="86" y="62.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">Oh My Pi · one global installation</text>
+<rect x="448" y="24" width="113" height="40" rx="8" fill="#E5EFE8"/>
+<text x="460" y="49.3" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects</text>
+<text x="595" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Settings</text>
+<text x="706" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Administration</text>
+<rect x="1000" y="30" width="155" height="29" rx="7" fill="#FAF0D9"/>
+<text x="1012" y="48.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Update available</text>
+<rect x="1180" y="24" width="142" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1195" y="48.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Commands</text>
+<text x="32" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">ILLUSTRATIVE DATA · ORIGINAL CONCEPT PLATE · NO OMP CONNECTION</text>
+<text x="1180" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">CANOPY / 2026</text>
+<text x="32" y="148.06" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="33" font-weight="600">All projects</text>
+<text x="33" y="182.94" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Work, ownership and source observations across your tracked projects.</text>
+<rect x="1200" y="119" width="207" height="39" rx="8" fill="#286442"/>
+<text x="1215" y="143.12" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Import project</text>
+<text x="33" y="246.6" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="600">4</text>
+<text x="138" y="245.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">tracked projects</text>
+<text x="330" y="246.6" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="600">3 / 4</text>
+<text x="435" y="245.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">task sources observed</text>
+<text x="700" y="246.6" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="600">4</text>
+<text x="805" y="245.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">workers running</text>
+<text x="1060" y="246.6" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="600">2</text>
+<text x="1165" y="245.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">blocked items</text>
+<rect x="32" y="293" width="672" height="274" rx="13" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="54" y="332.68" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">TADA</text>
+<rect x="572" y="313" width="110" height="29" rx="7" fill="#E5EFE8"/>
+<text x="584" y="331.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Active</text>
+<text x="54" y="361.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Example platform team  ·  main</text>
+<text x="54" y="405.5" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="600">3 / 8</text>
+<text x="187" y="405.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">defined leaves verified</text>
+<rect x="54" y="422" width="628" height="6" rx="3" fill="#EDF2EE"/>
+<rect x="54" y="422" width="235" height="6" rx="3" fill="#286442"/>
+<text x="54" y="452.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">1 needs breakdown   ·   2 running</text>
+<text x="54" y="478.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">640 files · 18.4 MB   /   +1.2 MB since baseline</text>
+<line x1="54" y1="498" x2="682" y2="498" stroke="#DCE4DE"/>
+<text x="54" y="524.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Observed just now</text>
+<rect x="510" y="510" width="173" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="525" y="534.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Open dashboard</text>
+<rect x="736" y="293" width="672" height="274" rx="13" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="758" y="332.68" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">Documenter</text>
+<rect x="1276" y="313" width="110" height="29" rx="7" fill="#E5EFE8"/>
+<text x="1288" y="331.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Active</text>
+<text x="758" y="361.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Example tools team  ·  docs/refresh</text>
+<text x="758" y="405.5" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="600">6 / 9</text>
+<text x="891" y="405.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">defined leaves verified</text>
+<rect x="758" y="422" width="628" height="6" rx="3" fill="#EDF2EE"/>
+<rect x="758" y="422" width="418" height="6" rx="3" fill="#286442"/>
+<text x="758" y="452.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">1 blocked   ·   1 running</text>
+<text x="758" y="478.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">318 files · 8.2 MB   /   −0.6 MB since baseline</text>
+<line x1="758" y1="498" x2="1386" y2="498" stroke="#DCE4DE"/>
+<text x="758" y="524.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Observed 2 min ago</text>
+<rect x="1214" y="510" width="173" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1229" y="534.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Open dashboard</text>
+<rect x="32" y="590" width="672" height="274" rx="13" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="54" y="629.68" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">NOESIS</text>
+<rect x="572" y="610" width="110" height="29" rx="7" fill="#FAF0D9"/>
+<text x="584" y="628.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Paused</text>
+<text x="54" y="658.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Unassigned  ·  main</text>
+<text x="54" y="702.5" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="600">2 / 5</text>
+<text x="187" y="702.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">defined leaves verified</text>
+<rect x="54" y="719" width="628" height="6" rx="3" fill="#EDF2EE"/>
+<rect x="54" y="719" width="251" height="6" rx="3" fill="#286442"/>
+<text x="54" y="749.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">1 needs breakdown   ·   1 running</text>
+<text x="54" y="775.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">411 files · 12.6 MB   /   Baseline pending</text>
+<line x1="54" y1="795" x2="682" y2="795" stroke="#DCE4DE"/>
+<text x="54" y="821.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Last known · 24 min ago</text>
+<rect x="510" y="807" width="173" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="525" y="831.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Open dashboard</text>
+<rect x="736" y="590" width="672" height="274" rx="13" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="758" y="629.68" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">UI Design Studio</text>
+<rect x="1276" y="610" width="110" height="29" rx="7" fill="#E5EFE8"/>
+<text x="1288" y="628.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Active</text>
+<text x="758" y="658.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Example design team  ·  main</text>
+<text x="758" y="702.5" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="600">Not yet observed</text>
+<rect x="758" y="719" width="628" height="6" rx="3" fill="#EDF2EE"/>
+<text x="758" y="749.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Unknown work data   ·   Workers unknown</text>
+<text x="758" y="775.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">File measurements unknown   /   Baseline pending</text>
+<line x1="758" y1="795" x2="1386" y2="795" stroke="#DCE4DE"/>
+<text x="758" y="821.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">No task observation</text>
+<rect x="1214" y="807" width="173" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1229" y="831.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Open dashboard</text>
+</svg>

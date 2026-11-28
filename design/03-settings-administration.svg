@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img"><title>CANOPY inheritance and administration</title><desc>Original interface concept. Illustrative data, not a product screenshot.</desc>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="#F4F6F4"/>
+<rect x="0" y="0" width="1440" height="88" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="88" x2="1440" y2="88" stroke="#DCE4DE"/>
+<rect x="32" y="24" width="39" height="39" rx="10" fill="#286442"/>
+<text x="44" y="52.68" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">C</text>
+<text x="86" y="43.04" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600">CANOPY</text>
+<text x="86" y="62.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">Oh My Pi · one global installation</text>
+<text x="460" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects</text>
+<rect x="583" y="24" width="113" height="40" rx="8" fill="#E5EFE8"/>
+<text x="595" y="49.3" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Settings</text>
+<text x="706" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Administration</text>
+<rect x="1000" y="30" width="155" height="29" rx="7" fill="#FAF0D9"/>
+<text x="1012" y="48.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Update available</text>
+<rect x="1180" y="24" width="142" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1195" y="48.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Commands</text>
+<text x="32" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">ILLUSTRATIVE DATA · ORIGINAL CONCEPT PLATE · NO OMP CONNECTION</text>
+<text x="1180" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">CANOPY / 2026</text>
+<text x="32" y="120.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects  /  TADA / Settings</text>
+<text x="32" y="171.24" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="600">Settings that stay connected</text>
+<text x="32" y="203.94" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Project overrides inherit from your current global defaults when restored.</text>
+<rect x="32" y="242" width="672" height="637" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<rect x="726" y="242" width="681" height="637" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="54" y="283.86" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600">TADA · Project settings</text>
+<rect x="480" y="264" width="199" height="29" rx="7" fill="#FAF0D9"/>
+<text x="492" y="282.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">2 overrides</text>
+<text x="54" y="324.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600">DISPLAY</text>
+<text x="54" y="358.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600">Density</text>
+<text x="491" y="357.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Project override</text>
+<rect x="54" y="375" width="627" height="43" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="67" y="402.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Compact</text>
+<text x="54" y="443.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">☑  Override global default</text>
+<rect x="427" y="418" width="254" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="442" y="442.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Restore inheritance</text>
+<line x1="54" y1="479" x2="681" y2="479" stroke="#DCE4DE"/>
+<text x="54" y="515.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600">Show completed work</text>
+<text x="491" y="514.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Inherited from global</text>
+<rect x="54" y="532" width="627" height="43" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="67" y="559.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Enabled</text>
+<text x="54" y="602.12" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">☐  Override global default</text>
+<line x1="54" y1="635" x2="681" y2="635" stroke="#DCE4DE"/>
+<rect x="54" y="655" width="324" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="69" y="679.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Restore section inheritance</text>
+<rect x="54" y="716" width="371" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="69" y="740.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Restore all project inheritance</text>
+<text x="54" y="784.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Restoring removes overrides; later global changes follow.</text>
+<rect x="54" y="813" width="177" height="39" rx="8" fill="#286442"/>
+<text x="69" y="837.12" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Save changes</text>
+<rect x="244" y="813" width="114" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="259" y="837.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Discard</text>
+<text x="748" y="283.86" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600">Administration</text>
+<text x="748" y="317.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Global installation · every project shares this version</text>
+<rect x="748" y="350" width="637" height="177" rx="9" fill="#EDF2EE"/>
+<text x="769" y="387.04" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600">Update available</text>
+<rect x="1187" y="367" width="174" height="29" rx="7" fill="#FAF0D9"/>
+<text x="1199" y="385.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Demo only</text>
+<text x="769" y="429.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">Example v0.8 → v0.9</text>
+<text x="769" y="460.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Check compatibility, backup, restart impact and recovery.</text>
+<rect x="769" y="477" width="202" height="39" rx="8" fill="#286442"/>
+<text x="784" y="501.12" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Review update</text>
+<text x="748" y="572.4" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="600">Diagnostics and repair</text>
+<text x="748" y="601.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Read findings, then preview supported repair actions.</text>
+<rect x="748" y="622" width="169" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="763" y="646.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Run doctor</text>
+<rect x="930" y="622" width="200" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="945" y="646.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Preview repairs</text>
+<line x1="748" y1="690" x2="1384" y2="690" stroke="#DCE4DE"/>
+<text x="748" y="727.4" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="600">Reset project settings to global defaults</text>
+<text x="748" y="762.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Scope: selected projects / all tracked projects</text>
+<text x="748" y="789.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Preserve tasks, history, source bindings and global setup.</text>
+<rect x="748" y="813" width="283" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="763" y="837.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Preview settings reset</text>
+</svg>

@@ -1,0 +1,59 @@
+# Package verification
+
+**Verified:** 28 November 2026.  
+**Runtime:** Node v24.22.3; Python 3.12.14 for packaging and concept-plate generation.
+
+## Phase 0 implementation verification
+
+- The original `npm test` baseline passed 44 tests with no failures.
+- `npm run check && npm run build && npm run smoke` passed after the compiler and build changes.
+- The compiler checks service sources and tests under strict TypeScript. The build emits ESM JavaScript and packages web assets.
+- The smoke relocates the compiled package, verifies its manifest hashes, starts `starter/src/main.js` with temporary state, rejects unauthenticated requests and reused pairing links, and reads authenticated dashboard assets. It checks the reference page and database retention outside build output.
+- Headless Chromium 159.0.8154.6 rendered the actual starter. A browser journey approved the bundled example root, browsed a child folder, reviewed and registered it, then completed setup.
+- The interactive design was inspected separately across portfolio, project views, settings, import, reset preview, onboarding, and simulated update receipt.
+- `.github/workflows/ci.yml` defines compiler, test, build, and compiled smoke gates. Hosted CI has not run yet.
+
+These checks do not establish live OMP integration, production lifecycle operations, complete accessibility, or mobile acceptance.
+
+## Original package checks
+
+## Executable starter
+
+Final command, run from `starter/`:
+
+```sh
+npm test
+```
+
+**Result: 44 tests passed, 0 failed, 0 skipped.**
+
+The suite covers the concrete implemented subset: progress and evidence-revision rules; exact inheritance and all restoration granularities; global/project revision conflicts; captured multi-project reset scope and guarded undo; separate global setup reset; approved-root traversal/symlink/identity/duplicate checks; SQLite rollback, persistence, retention and replay; precommit clone validation and subscriber error isolation; owner authentication and Host/Origin boundaries; actual HTTP/SSE workflows; and explicitly simulated lifecycle plans.
+
+`node --check web/app.js` also passed. The startup command was exercised on an ephemeral loopback port with a temporary state directory and shut down. No demo database or user session credential is included in the archive.
+
+## Interactive design reference
+
+Authoring-time lightweight DOM checks exercised project navigation/isolation, tree/map/readiness selection, replay summaries, all command actions, empty-project paths, global/project settings, per-field/section/all inheritance, later global propagation, bounded fixture import and duplicate/root changes, reset/undo, setup/resume/recovery, simulated updates/rollback, and project Overview metadata/baseline arithmetic. Script syntax and dynamic identifiers were checked. The final source was exported successfully as `design/canopy-concept.html`.
+
+These are local behavioral checks of the concept's code, not a real OMP connection or a graphical browser test.
+
+## Documentation and design assets
+
+- Markdown link targets and code fences checked.
+- JSON assets parsed successfully.
+- Five SVG concept plates parsed successfully as XML.
+- PNG concept contact sheet and Project Overview plate visually inspected for layout and legibility.
+- The original package file inventory is retained in `reference/ORIGINAL-MANIFEST.json`. Current compiled builds produce `starter/dist/MANIFEST.json`.
+- ZIP member names, contents and hashes are checked against the manifest during packaging.
+
+The SVG/PNG plates are original designed references, not screenshots of a live application.
+
+## Not verified or implemented as production
+
+Strict TypeScript checking and compiled-service smoke now pass as recorded above. Native type stripping remains distinct from static validation.
+
+Headless Chromium rendering and the starter import journey now work. Complete accessibility, mobile layout, and production browser scenarios remain unverified.
+
+No real OMP extension was registered, no task-source adapter was connected, and no plugin was installed, upgraded or removed. Release feed/signature validation, real package operations, process-supervisor integration, production filesystem race confinement, source-owned parent acceptance, Git scanning and real file-growth collection remain explicit implementation gates.
+
+The package is a tested implementation foundation and detailed Codex brief. `08-ACCEPTANCE-CRITERIA.md` describes the full product's remaining release acceptance work.

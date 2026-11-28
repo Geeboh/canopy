@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img"><title>CANOPY project WBS and evidence inspector</title><desc>Original interface concept. Illustrative data, not a product screenshot.</desc>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="#F4F6F4"/>
+<rect x="0" y="0" width="1440" height="88" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="88" x2="1440" y2="88" stroke="#DCE4DE"/>
+<rect x="32" y="24" width="39" height="39" rx="10" fill="#286442"/>
+<text x="44" y="52.68" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">C</text>
+<text x="86" y="43.04" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600">CANOPY</text>
+<text x="86" y="62.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">Oh My Pi · one global installation</text>
+<rect x="448" y="24" width="113" height="40" rx="8" fill="#E5EFE8"/>
+<text x="460" y="49.3" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects</text>
+<text x="595" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Settings</text>
+<text x="706" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Administration</text>
+<rect x="1000" y="30" width="155" height="29" rx="7" fill="#FAF0D9"/>
+<text x="1012" y="48.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Update available</text>
+<rect x="1180" y="24" width="142" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1195" y="48.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Commands</text>
+<text x="32" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">ILLUSTRATIVE DATA · ORIGINAL CONCEPT PLATE · NO OMP CONNECTION</text>
+<text x="1180" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">CANOPY / 2026</text>
+<text x="32" y="120.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects  /  TADA</text>
+<text x="32" y="174.88" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="600">TADA</text>
+<rect x="152" y="153" width="67" height="29" rx="7" fill="#E5EFE8"/>
+<text x="164" y="171.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Active</text>
+<text x="32" y="208.12" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Example platform team · omp-host /code/TADA · main</text>
+<rect x="1190" y="147" width="217" height="39" rx="8" fill="#286442"/>
+<text x="1205" y="171.12" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Next work</text>
+<text x="32" y="253.57999999999998" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600">3 / 8 defined leaves verified</text>
+<text x="375" y="253.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">1 scope gap    1 blocked    2 running    Current observation</text>
+<text x="44" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Overview</text>
+<text x="146" y="298.3" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">WBS</text>
+<rect x="134" y="314" width="66" height="3" rx="0" fill="#286442"/>
+<text x="212" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Work map</text>
+<text x="320" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Readiness</text>
+<text x="428" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Workers</text>
+<text x="520" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Usage</text>
+<text x="598" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">History</text>
+<text x="683" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Settings</text>
+<text x="776" y="298.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Administration</text>
+<line x1="32" y1="318" x2="1407" y2="318" stroke="#DCE4DE"/>
+<rect x="32" y="339" width="855" height="543" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<rect x="909" y="339" width="498" height="543" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="53" y="377.04" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600">Work breakdown</text>
+<rect x="491" y="354" width="113" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="506" y="378.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Expand all</text>
+<rect x="628" y="354" width="121" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="643" y="378.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Collapse all</text>
+<text x="53" y="416.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Completed work remains inspectable</text>
+<rect x="33" y="438" width="853" height="50" rx="0" fill="#E5EFE8"/>
+<line x1="33" y1="436" x2="886" y2="436" stroke="#DCE4DE"/>
+<text x="54" y="462.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">▾  T3</text>
+<text x="144" y="462.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Deliver the project workspace</text>
+<rect x="696" y="444" width="166" height="29" rx="7" fill="#FAF0D9"/>
+<text x="708" y="462.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Needs breakdown</text>
+<line x1="33" y1="487" x2="886" y2="487" stroke="#DCE4DE"/>
+<text x="77" y="513.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">▾  E1</text>
+<text x="165" y="513.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Portfolio foundation</text>
+<rect x="696" y="495" width="166" height="29" rx="7" fill="#E5EFE8"/>
+<text x="708" y="513.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Verified</text>
+<line x1="33" y1="538" x2="886" y2="538" stroke="#DCE4DE"/>
+<text x="100" y="564.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">S1</text>
+<text x="186" y="564.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Project registry</text>
+<rect x="696" y="546" width="166" height="29" rx="7" fill="#E5EFE8"/>
+<text x="708" y="564.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Verified</text>
+<line x1="33" y1="589" x2="886" y2="589" stroke="#DCE4DE"/>
+<text x="100" y="615.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">S2</text>
+<text x="186" y="615.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Shared read model</text>
+<rect x="696" y="597" width="166" height="29" rx="7" fill="#E5EFE8"/>
+<text x="708" y="615.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Verified</text>
+<line x1="33" y1="640" x2="886" y2="640" stroke="#DCE4DE"/>
+<text x="77" y="666.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">▾  E2</text>
+<text x="165" y="666.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Project interaction</text>
+<rect x="696" y="648" width="166" height="29" rx="7" fill="#E9F2F8"/>
+<text x="708" y="666.48" fill="#2B5B79" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Active</text>
+<line x1="33" y1="691" x2="886" y2="691" stroke="#DCE4DE"/>
+<text x="100" y="717.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">S4</text>
+<text x="186" y="717.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">WBS and evidence inspector</text>
+<rect x="696" y="699" width="166" height="29" rx="7" fill="#E9F2F8"/>
+<text x="708" y="717.48" fill="#2B5B79" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Active</text>
+<line x1="33" y1="742" x2="886" y2="742" stroke="#DCE4DE"/>
+<text x="100" y="768.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">S5</text>
+<text x="186" y="768.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Acceptance matrix</text>
+<rect x="696" y="750" width="166" height="29" rx="7" fill="#F8ECEB"/>
+<text x="708" y="768.48" fill="#8C4240" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Blocked</text>
+<line x1="33" y1="793" x2="886" y2="793" stroke="#DCE4DE"/>
+<text x="77" y="819.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600">S3</text>
+<text x="165" y="819.3" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Define remaining scope</text>
+<rect x="696" y="801" width="166" height="29" rx="7" fill="#FAF0D9"/>
+<text x="708" y="819.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Needs breakdown</text>
+<text x="931" y="377.4" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="600">T3 · Deliver the project workspace</text>
+<rect x="931" y="397" width="380" height="29" rx="7" fill="#FAF0D9"/>
+<text x="943" y="415.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Incomplete: scope remains undefined</text>
+<text x="931" y="461.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600">WHY THIS IS NOT COMPLETE</text>
+<text x="931" y="494.76" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Defined children are only part of the contract. S3</text>
+<text x="931" y="520.76" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">still needs a breakdown and acceptance criteria.</text>
+<line x1="931" y1="570" x2="1384" y2="570" stroke="#DCE4DE"/>
+<text x="931" y="603.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600">Required evidence</text>
+<text x="931" y="634.12" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Registry behavior verified. Workspace acceptance is</text>
+<text x="931" y="658.12" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">still awaiting evidence.</text>
+<line x1="931" y1="691" x2="1384" y2="691" stroke="#DCE4DE"/>
+<text x="931" y="724.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600">Related runtime</text>
+<text x="931" y="756.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Worker w-02 · active attempt on S4</text>
+<rect x="931" y="797" width="210" height="39" rx="8" fill="#286442"/>
+<text x="946" y="821.12" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Explain incomplete</text>
+<rect x="1156" y="797" width="229" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1171" y="821.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Show subtree</text>
+</svg>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canopy · Fixture starter</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header>
+    <button id="home" class="brand" aria-label="Canopy project index">◈ Canopy</button>
+    <span class="badge">FIXTURE STARTER</span>
+    <span id="connection" role="status">Connecting to local service…</span>
+  </header>
+  <div class="notice-banner">Sample work and workers · Live OMP adapter unavailable · Local settings, registration, SQLite events and replay are real.</div>
+  <nav aria-label="Dashboard">
+    <button data-view="portfolio">Projects</button>
+    <button data-view="setup">Setup & folders</button>
+    <button data-view="settings">Settings</button>
+    <button data-view="activity">Changes</button>
+    <button data-view="doctor">Doctor</button>
+    <button data-view="lifecycle">Updates & uninstall</button>
+    <a href="/reference" target="_blank" rel="noopener noreferrer">Full design reference · simulated data</a>
+  </nav>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <main id="main" tabindex="-1"><p>Loading the local service…</p></main>
+  <footer>One service for all projects. This developer starter does not install, update, uninstall or connect to Oh My Pi.</footer>
+  <dialog id="review" aria-labelledby="review-title"></dialog>
+</body>
+</html>

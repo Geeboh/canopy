@@ -1,0 +1,25 @@
+Progress Dashboard design:
+https://github.com/boykopovar/AnyPS5
+
+CodeCharta (explorer? Progress?): Turns an entire codebase into an interactive 3D city where folders are districts and individual files are buildings. You map different metrics to footprint area, building height, and color—for example, making large, complex, heavily modified files appear as tall red skyscrapers. It also includes a delta view that colors buildings green where code grew and red where it shrank between commits.
+https://github.com/MaibornWolff/codecharta
+
+Codecov Sunburst & Treemap: Generates nested, color-coded treemaps and radial sunburst charts for test coverage across repositories. You can immediately see which large modules are solid green (covered) versus red (untested) without reading file trees.
+https://github.com/codecov/self-hosted
+
+GitHub Next Repo Visualizer: Packs every file in a repository into a spatial circle-packing SVG diagram (similar to a cellular organism) where circle area equals file size and color indicates file type or recent commit activity—often embedded directly in README.md files as a living "fingerprint" of a project.
+https://githubnext.com/projects/repo-visualization/
+
+ndepend Various progress, design, visualisations, etc: Renders .NET assemblies, namespaces, and methods as nested rectangles where size maps to lines of code or cyclomatic complexity and color maps to test coverage or technical debt. (Inspiration only)
+https://www.ndepend.com/
+
+ASCII art Graphs: https://github.com/github/gh-skyline
+
+CodeScene: Uses hierarchical circle-packing ("enclosure diagrams") combined with git commit history to highlight "hotspots"—files with high code complexity that also experience frequent developer churn.
+https://codescene.com/
+
+Gource: Renders version control history (Git, SVN, Mercurial) as an animated, glowing botanical tree. Directories form branches, files appear as colored leaves, and developer avatars move from branch to branch firing beams of light as they create, modify, or delete code.
+https://github.com/acaudwell/Gource
+
+Can I Use & Kangax ECMAScript Compatibility Tables: Dense, color-coded green/yellow/red feature matrices that let you scan hundreds of APIs or language features across different engine versions at a glance.
+https://caniuse.com/

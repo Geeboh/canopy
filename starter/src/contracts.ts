@@ -1,0 +1,114 @@
+/** Proposed Canopy contracts. They are NOT claims about installed OMP APIs. */
+export type WorkStatus = 'pending' | 'active' | 'blocked' | 'done' | 'cancelled';
+export interface WorkItem {
+  id: string;
+  displayId: string;
+  projectId: string;
+  parentId: string | null;
+  title: string;
+  kind: 'epic' | 'task' | 'step' | 'milestone';
+  status: WorkStatus;
+  observation: 'observed' | 'unobserved';
+  decomposition: 'defined' | 'needs-breakdown' | 'unknown';
+  revision: number;
+  weight?: number;
+  verification?: { state: 'passed' | 'failed' | 'unverified'; evidenceIds: string[]; scopeRevision: number };
+  dependsOn?: string[];
+  blocker?: string;
+}
+export interface Progress {
+  definedLeaves: number;
+  verifiedLeaves: number;
+  doneUnverifiedLeaves: number;
+  cancelledLeaves: number;
+  scopeGaps: number;
+  unobservedItems: number;
+  knownScopePercent: number | null;
+  overallPercent: number | null;
+  allKnownLeavesVerified: boolean;
+  acceptedComplete: null;
+  milestoneCount: number;
+  basis: 'verified-defined-leaves';
+}
+export interface Project {
+  id: string;
+  name: string;
+  sourceMode: 'fixture' | 'unobserved';
+  sourceLabel: string;
+  items: WorkItem[];
+  rootId?: string;
+  directoryIdentity?: string;
+  relativePath?: string;
+  metadata?: ProjectMetadata;
+}
+/** Administrative lifecycle and ownership are separate from observed task activity. */
+export interface ProjectMetadata {
+  owner: string | null;
+  ownerSource: 'user-configured' | 'unassigned' | 'fixture';
+  lifecycleState: 'active' | 'paused' | 'archived';
+  lastUpdateAt: string | null;
+  git: null | {
+    branch: string | null;
+    head: string | null;
+    lastCommitAt: string | null;
+    remote: string | null; // Production adapter must strip credentials before storage/serialization.
+    ahead: number | null;
+    behind: number | null;
+    aheadBehindAsOf: string | null;
+    lastPushAt: string | null; // Never inferred from a commit timestamp.
+  };
+  fileMetrics: null | {
+    trackedOrIncludedCount: number;
+    logicalBytes: number;
+    observedAt: string;
+    baselineAt: string | null;
+    deltaFiles: number | null;
+    deltaBytes: number | null;
+    policyId: string;
+    coverage: 'fixture' | 'complete' | 'partial';
+  };
+}
+export interface Worker {
+  id: string;
+  projectId: string;
+  name: string;
+  state: 'running' | 'idle' | 'parked' | 'aborted' | 'unknown';
+  itemId: string | null;
+  fixture: true;
+  reportedUsage: null;
+}
+export interface Capability {
+  id: string;
+  state: 'fixture' | 'unsupported' | 'available';
+  reason: string;
+}
+export interface SetupState {
+  state: 'not-configured' | 'ready' | 'needs-attention';
+  step: 'base-roots' | 'import' | 'complete';
+  revision: number;
+}
+export interface DomainEvent {
+  schemaVersion: 1;
+  cursor: string;
+  type: string;
+  occurredAt: string;
+  projectId?: string;
+  payload: unknown;
+}
+export class DomainError extends Error {
+  code: string;
+  status: number;
+  constructor(code: string, message: string, status = 400) {
+    super(message);
+    this.name = 'DomainError';
+    this.code = code;
+    this.status = status;
+  }
+}
+export function invariant(condition: unknown, code: string, message: string, status = 400): asserts condition {
+  if (!condition) throw new DomainError(code, message, status);
+}
+export function objectInput(value: unknown): Record<string, unknown> {
+  invariant(!!value && typeof value === 'object' && !Array.isArray(value), 'invalid_input', 'Expected an object.');
+  return value as Record<string, unknown>;
+}

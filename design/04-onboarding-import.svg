@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img"><title>CANOPY initial onboarding and remote project import</title><desc>Original interface concept. Illustrative data, not a product screenshot.</desc>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="#F4F6F4"/>
+<rect x="0" y="0" width="1440" height="88" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="88" x2="1440" y2="88" stroke="#DCE4DE"/>
+<rect x="32" y="24" width="39" height="39" rx="10" fill="#286442"/>
+<text x="44" y="52.68" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">C</text>
+<text x="86" y="43.04" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600">CANOPY</text>
+<text x="86" y="62.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">Oh My Pi · one global installation</text>
+<rect x="448" y="24" width="113" height="40" rx="8" fill="#E5EFE8"/>
+<text x="460" y="49.3" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects</text>
+<text x="595" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Settings</text>
+<text x="706" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Administration</text>
+<rect x="1000" y="30" width="155" height="29" rx="7" fill="#FAF0D9"/>
+<text x="1012" y="48.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Update available</text>
+<rect x="1180" y="24" width="142" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1195" y="48.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Commands</text>
+<text x="32" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">ILLUSTRATIVE DATA · ORIGINAL CONCEPT PLATE · NO OMP CONNECTION</text>
+<text x="1180" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">CANOPY / 2026</text>
+<text x="32" y="149.06" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="33" font-weight="600">One install. All your projects.</text>
+<text x="32" y="183.94" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Complete setup from the dashboard. You are browsing the OMP host.</text>
+<rect x="32" y="218" width="325" height="54" rx="9" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="49" y="249.76" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">1  Connection</text>
+<rect x="382" y="218" width="325" height="54" rx="9" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="399" y="249.76" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">2  Project locations</text>
+<rect x="732" y="218" width="325" height="54" rx="9" fill="#E5EFE8" stroke="#DCE4DE"/>
+<text x="749" y="249.76" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600">3  Import projects</text>
+<rect x="1082" y="218" width="325" height="54" rx="9" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1099" y="249.76" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">4  Ready</text>
+<rect x="32" y="305" width="848" height="573" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<rect x="902" y="305" width="505" height="573" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="54" y="347.86" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600">Locate a project</text>
+<text x="54" y="381.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Host: omp-host · approved base folders only</text>
+<text x="54" y="426.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600">Base folder</text>
+<rect x="54" y="443" width="803" height="43" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="67" y="470.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Code projects  /code</text>
+<text x="54" y="526.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600">/code  /  helpers</text>
+<rect x="718" y="498" width="139" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="733" y="522.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Parent</text>
+<line x1="54" y1="555" x2="857" y2="555" stroke="#DCE4DE"/>
+<rect x="54" y="574" width="803" height="59" rx="8" fill="#E5EFE8"/>
+<text x="74" y="603.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600">FAR</text>
+<text x="411" y="603.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Project directory</text>
+<rect x="720" y="582" width="116" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="735" y="606.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Open</text>
+<text x="74" y="677.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600">shared-tools</text>
+<text x="411" y="677.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Directory</text>
+<rect x="720" y="656" width="116" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="735" y="680.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Open</text>
+<text x="74" y="751.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600">examples</text>
+<text x="411" y="751.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Directory</text>
+<rect x="720" y="730" width="116" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="735" y="754.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Open</text>
+<text x="54" y="841.48" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">The server rechecks the saved root at import.</text>
+<text x="925" y="347.86" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600">Import preview</text>
+<text x="925" y="395.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">PROJECT NAME</text>
+<text x="925" y="428.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">FAR</text>
+<text x="925" y="472.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">DIRECTORY</text>
+<text x="925" y="505.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">/code/helpers/FAR</text>
+<text x="925" y="549.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">OWNER</text>
+<text x="925" y="582.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">Unassigned</text>
+<text x="925" y="626.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">SOURCE STATE</text>
+<text x="925" y="659.58" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">Not yet observed</text>
+<text x="925" y="713.12" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Git, file metrics and work progress appear when their</text>
+<text x="925" y="737.12" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">sources are observed.</text>
+<rect x="925" y="800" width="225" height="39" rx="8" fill="#286442"/>
+<text x="940" y="824.12" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Import project</text>
+<rect x="1162" y="800" width="223" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1177" y="824.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Do this later</text>
+</svg>

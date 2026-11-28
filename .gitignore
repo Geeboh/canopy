@@ -1,0 +1,7 @@
+node_modules/
+.local-data/
+dist/
+playwright-report/
+test-results/
+*.tgz
+.audit/artifacts/

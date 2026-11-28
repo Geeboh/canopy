@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img"><title>CANOPY project Overview: Git and repository footprint</title><desc>Original interface concept. Illustrative data, not a product screenshot.</desc>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="#F4F6F4"/>
+<rect x="0" y="0" width="1440" height="88" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="88" x2="1440" y2="88" stroke="#DCE4DE"/>
+<rect x="32" y="24" width="39" height="39" rx="10" fill="#286442"/>
+<text x="44" y="52.68" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600">C</text>
+<text x="86" y="43.04" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600">CANOPY</text>
+<text x="86" y="62.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">Oh My Pi · one global installation</text>
+<rect x="448" y="24" width="113" height="40" rx="8" fill="#E5EFE8"/>
+<text x="460" y="49.3" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects</text>
+<text x="595" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Settings</text>
+<text x="706" y="49.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Administration</text>
+<rect x="1000" y="30" width="155" height="29" rx="7" fill="#FAF0D9"/>
+<text x="1012" y="48.48" fill="#785419" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Update available</text>
+<rect x="1180" y="24" width="142" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1195" y="48.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Commands</text>
+<text x="32" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">ILLUSTRATIVE DATA · ORIGINAL CONCEPT PLATE · NO OMP CONNECTION</text>
+<text x="1180" y="929.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">CANOPY / 2026</text>
+<text x="32" y="120.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">All projects  /  TADA / Overview</text>
+<text x="32" y="174.88" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="600">TADA</text>
+<rect x="152" y="154" width="67" height="29" rx="7" fill="#E5EFE8"/>
+<text x="164" y="172.48" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Active</text>
+<text x="32" y="209.12" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Example platform team · omp-host /code/TADA</text>
+<rect x="1190" y="147" width="217" height="39" rx="8" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="1205" y="171.12" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Edit details</text>
+<text x="32" y="262.94" fill="#286442" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600">Overview</text>
+<text x="170" y="262.94" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">WBS</text>
+<text x="254" y="262.94" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Work map</text>
+<text x="400" y="262.94" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Workers</text>
+<text x="530" y="262.94" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">History</text>
+<line x1="32" y1="285" x2="1407" y2="285" stroke="#DCE4DE"/>
+<rect x="32" y="310" width="672" height="267" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<rect x="726" y="310" width="681" height="267" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="54" y="349.86" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600">Project identity</text>
+<text x="54" y="389.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">OWNER</text>
+<text x="54" y="416.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Example platform team</text>
+<text x="54" y="448.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">LIFECYCLE</text>
+<text x="54" y="475.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Active</text>
+<text x="54" y="507.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">OBSERVATION</text>
+<text x="54" y="534.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Task source current · observed just now</text>
+<text x="748" y="349.86" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600">Git</text>
+<rect x="1269" y="329" width="114" height="29" rx="7" fill="#E9F2F8"/>
+<text x="1281" y="347.48" fill="#2B5B79" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Example</text>
+<text x="748" y="389.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">BRANCH / HEAD</text>
+<text x="748" y="416.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">main · a1b2c3d</text>
+<text x="748" y="448.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">LAST LOCAL COMMIT</text>
+<text x="748" y="475.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Project registry projection · 2 hours ago</text>
+<text x="748" y="507.84" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600">LAST RECORDED PUSH</text>
+<text x="748" y="534.94" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Unknown · no push event source</text>
+<rect x="32" y="600" width="1375" height="278" rx="12" fill="#FFFFFF" stroke="#DCE4DE"/>
+<text x="54" y="640.86" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600">Repository footprint</text>
+<text x="54" y="676.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Included regular files · logical size · excludes .git, dependencies and build output</text>
+<text x="54" y="734.78" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="600">640</text>
+<text x="54" y="764.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">included files</text>
+<text x="375" y="734.78" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="600">18.4 MB</text>
+<text x="375" y="764.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">logical bytes</text>
+<text x="754" y="734.78" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="600">+32 files</text>
+<text x="754" y="764.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">since baseline</text>
+<text x="1087" y="734.78" fill="#1D2D23" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="600">+1.2 MB</text>
+<text x="1087" y="764.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">since baseline</text>
+<line x1="54" y1="798" x2="1384" y2="798" stroke="#DCE4DE"/>
+<text x="54" y="832.3" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400">Comparable baseline: 7 days earlier · scan policy project-files-v1 · complete sample scan</text>
+<text x="54" y="858.66" fill="#5D6D63" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Size change is context; acceptance remains in the WBS and evidence views.</text>
+</svg>
