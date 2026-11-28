@@ -7,7 +7,7 @@ import { OwnerAuth } from './auth.ts';
 import { EventJournal } from './journal.ts';
 import { createMutationScheduler, startServer } from './server.ts';
 import { readInstallation } from './installation-paths.ts';
-import { createLifecycleProvider, readLifecycleOperation, writeInstallation } from './installation.ts';
+import { createLifecycleProvider, writeInstallation } from './installation.ts';
 import { controlRequest } from './control-client.ts';
 import { COMMANDS, type CommandName } from './commands.ts';
 import { DomainError, invariant, objectInput } from './contracts.ts';
@@ -37,28 +37,7 @@ try {
 }
 const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sqlite'));
 const scheduler = createMutationScheduler();
-const activeSessions = new Set<string>();
-async function spawnLifecycleRunner(operationId: string) {
-  const child = spawn('/usr/bin/flock', ['--no-fork', '--nonblock', '--conflict-exit-code', '74', path.join(installation.paths.state, 'lifecycle-runner.lock'), installation.node, path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
-    detached: true,
-    stdio: 'ignore',
-    env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
-  });
-  const started = Promise.withResolvers<void>();
-  child.once('spawn', started.resolve);
-  child.once('error', started.reject);
-  await started.promise;
-  child.unref();
-}
-async function dispatchRestart(operationId: string | null) {
-  if (operationId) {
-    await spawnLifecycleRunner(operationId);
-    setImmediate(() => { void stop().then(() => process.exit(75)).catch(error => { console.error(String(error)); process.exit(1); }); });
-    return;
-  }
-  setImmediate(() => { void stop().then(() => process.exit(0)).catch(error => { console.error(String(error)); process.exit(1); }); });
-}
-const lifecycle = createLifecycleProvider(installation, dispatchRestart, { activeSessions: () => activeSessions.size, serviceIdentity: () => ({ instanceId, pid: process.pid }) });
+const lifecycle = createLifecycleProvider(installation, () => { stop().catch(error => { console.error(String(error)); process.exitCode = 1; }); });
 const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, port: installation.port });
 if (installation.port === 0) {
   installation.port = Number(new URL(web.origin).port);
@@ -124,7 +103,6 @@ const control = createServer(async (req, res) => {
           value => value.changed !== false,
           value => ({ revision: value.revision, sourceTime: value.sourceTime, itemCount: value.items.length, evidenceCount: value.evidence.length, warningCount: value.warnings.length }),
         );
-        activeSessions.add(sessionId);
         result = { projectId: project.id, revision: projection.revision, sourceTime: projection.sourceTime, itemCount: projection.items.length, evidenceCount: projection.evidence.length, warningCount: projection.warnings.length };
         break;
       }
@@ -138,7 +116,6 @@ const control = createServer(async (req, res) => {
           web.app.disconnectSource(project.id, sessionId, reason);
           return { projectId: project.id, sessionId, reason };
         }, project.id);
-        activeSessions.delete(sessionId);
         break;
       }
       case '/command': {

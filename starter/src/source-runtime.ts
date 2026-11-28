@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Project, Worker } from './contracts.ts';
+import type { Project } from './contracts.ts';
 import { DomainError, invariant, objectInput } from './contracts.ts';
 import { normalizePiTasks } from './adapters/pi-tasks.ts';
 import type { SourceIdentity, SourceObservation, TaskSourceProjection } from './source-contracts.ts';
@@ -60,9 +60,7 @@ export function sourceIdentity(project: Project, sessionId: unknown, snapshot: u
   const event = sourceEvent(snapshot);
   return { projectId: project.id, sessionId: session, taskOrigins: taskOrigins(project, session, event) };
 }
-function observedWorkers(projectId: string, observations: TaskSourceProjection['workers']): Worker[] {
-  return observations.map(worker => ({ id: `${projectId}:worker:${worker.id}`, projectId, name: worker.name, state: worker.state, itemId: worker.itemId ? `${projectId}:${worker.itemId}` : null, source: 'observed', fixture: false, reportedUsage: worker.usage }));
-}
+
 export function observePiTasks(project: Project, sessionId: unknown, snapshot: unknown, receivedAt = new Date().toISOString()): TaskSourceProjection {
   const event = sourceEvent(snapshot);
   const identity = sourceIdentity(project, sessionId, event);
@@ -93,7 +91,6 @@ export function observePiTasks(project: Project, sessionId: unknown, snapshot: u
   project.items = structuredClone(projection.items);
   project.criteria = structuredClone(projection.criteria);
   project.evidence = structuredClone(projection.evidence);
-  project.workers = observedWorkers(project.id, projection.workers);
   const nextSources = [
     ...(project.sources ?? []).filter((entry) => entry.sessionId !== session),
     observation,
@@ -117,5 +114,4 @@ export function disconnectSource(project: Project, sessionId: unknown, reason: s
   project.sources = sources.map((entry) => entry.sessionId === session
     ? { ...entry, state: 'disconnected', lastSeenAt: now, reason }
     : entry);
-  project.workers = project.workers?.map(worker => ({ ...worker, state: 'unknown', source: 'unavailable', reportedUsage: null }));
 }
