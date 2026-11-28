@@ -4,7 +4,6 @@ import type {
   SourceCriterion,
   SourceEvidence,
   SourceIdentity,
-  SourceWorkerObservation,
   TaskSourceProjection,
 } from '../source-contracts.ts';
 
@@ -773,19 +772,6 @@ function workItemAcceptance(acceptance: AcceptanceResult, task: ParsedTask, revi
   };
 }
 
-function parseWorkers(state: RecordValue): SourceWorkerObservation[] {
-  const values = optionalArray(state, 'workers', 'snapshot.state.workers') ?? [];
-  return values.map((value, index) => {
-    const worker = object(value, `snapshot.state.workers[${index}]`);
-    return {
-      id: id(requiredString(worker, 'id', `snapshot.state.workers[${index}].id`), `snapshot.state.workers[${index}].id`),
-      name: boundedString(worker.name ?? worker.id, `snapshot.state.workers[${index}].name`, MAX_TEXT_LENGTH),
-      state: enumValue(worker.state ?? 'unknown', `snapshot.state.workers[${index}].state`, new Set(['running', 'idle', 'parked', 'aborted', 'unknown'] as const)),
-      itemId: nullableString(worker, 'itemId', `snapshot.state.workers[${index}].itemId`, MAX_ID_LENGTH),
-      usage: null,
-    };
-  });
-}
 function normalizeState(snapshot: RecordValue, identity: SourceIdentity): {
   reason: string;
   state: RecordValue;
@@ -793,7 +779,6 @@ function normalizeState(snapshot: RecordValue, identity: SourceIdentity): {
   sourceTime: string | null;
   sourceRevision: string | null;
   sourceWarnings: string[];
-  workers: SourceWorkerObservation[];
 } {
   if (snapshot.version !== 1) fail('snapshot version must be 1');
   if (snapshot.widgetId !== 'pi-tasks') fail('snapshot widgetId must be pi-tasks');
@@ -809,7 +794,7 @@ function normalizeState(snapshot: RecordValue, identity: SourceIdentity): {
   const sourceWarnings = stringArray(warningValues, 'snapshot.state.warnings', MAX_TEXT_LENGTH);
   if (identity.projectId.trim().length === 0 || identity.sessionId.trim().length === 0) fail('source identity is incomplete');
   if (Object.keys(identity.taskOrigins).length > MAX_TASKS) fail(`source identity exceeds ${MAX_TASKS} task origins`);
-  return { reason, state, tasksRecord, sourceTime: sourceTimeNormalized, sourceRevision, sourceWarnings, workers: parseWorkers(state) };
+  return { reason, state, tasksRecord, sourceTime: sourceTimeNormalized, sourceRevision, sourceWarnings };
 }
 
 export function normalizePiTasks(snapshot: unknown, identity: SourceIdentity): TaskSourceProjection {
@@ -959,6 +944,5 @@ export function normalizePiTasks(snapshot: unknown, identity: SourceIdentity): T
     sourceTime: normalized.sourceTime,
     revision: projectionRevision,
     warnings: normalized.sourceWarnings,
-    workers: normalized.workers,
   };
 }
