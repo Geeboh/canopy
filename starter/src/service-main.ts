@@ -37,7 +37,8 @@ try {
 }
 const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sqlite'));
 const scheduler = createMutationScheduler();
-const lifecycle = createLifecycleProvider(installation, () => { stop().catch(error => { console.error(String(error)); process.exitCode = 1; }); });
+const activeSessions = new Set<string>();
+const lifecycle = createLifecycleProvider(installation, () => { stop().catch(error => { console.error(String(error)); process.exitCode = 1; }); }, { activeSessions: () => activeSessions.size });
 const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, port: installation.port });
 if (installation.port === 0) {
   installation.port = Number(new URL(web.origin).port);
@@ -103,6 +104,7 @@ const control = createServer(async (req, res) => {
           value => value.changed !== false,
           value => ({ revision: value.revision, sourceTime: value.sourceTime, itemCount: value.items.length, evidenceCount: value.evidence.length, warningCount: value.warnings.length }),
         );
+        activeSessions.add(sessionId);
         result = { projectId: project.id, revision: projection.revision, sourceTime: projection.sourceTime, itemCount: projection.items.length, evidenceCount: projection.evidence.length, warningCount: projection.warnings.length };
         break;
       }
@@ -116,6 +118,7 @@ const control = createServer(async (req, res) => {
           web.app.disconnectSource(project.id, sessionId, reason);
           return { projectId: project.id, sessionId, reason };
         }, project.id);
+        activeSessions.delete(sessionId);
         break;
       }
       case '/command': {

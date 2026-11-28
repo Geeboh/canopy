@@ -12,7 +12,7 @@
 - `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
 - `npm run test:e2e` passes the Chromium onboarding/import/reload journey plus project tabs and owner editing.
 
-The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, return rollback receipts, retain state by default and offer an explicit bounded application-asset purge. External signed feeds, health verification, worker/usage providers, remote transport and active-session drain/defer remain unqualified.
+The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, return rollback receipts, retain state by default, offer bounded application-asset purge and defer updates while active observation sessions remain. External signed feeds, health verification, worker/usage providers and remote transport remain unqualified.
 
 
 ## Phase 1 implementation verification
