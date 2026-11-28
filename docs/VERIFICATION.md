@@ -16,6 +16,8 @@ Independent review findings were fixed with regressions for established-stream r
 
 The real OMP tests use temporary profiles and synthetic startup credentials only to initialize RPC. They request command discovery, never inference. Temporary service units are uniquely named and removed afterward.
 
+[Phase 1 hosted CI passed](https://github.com/Geeboh/canopy/actions/runs/46096154446) for code commit `7023a857eb60726811b985c6047a624cb2376b9d`. The published archive SHA-256 is `90666acd5b7dc50f17c3784b676a11c7c83b736c364dc069e69f8b5312f391c0`; GitHub's uploaded-asset digest matches the local archive.
+
 These checks do not qualify the unimplemented task ingestion, complete dashboard, metadata scanners or production lifecycle.
 
 

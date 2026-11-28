@@ -5,7 +5,7 @@ This matrix describes development source, not a completed production release.
 | Phase | Implemented and verified | Remaining |
 | --- | --- | --- |
 | 0 | Original 44-test baseline; API matrix; strict TypeScript; compiled ESM; relocatable smoke; published foundation; hosted CI passed | None for the foundation milestone |
-| 1 | Global Linux installer; stable OMP bridge; systemd/direct launch; kernel lock; persistent auth; stable origin; confined reads; live empty portfolio/import | Final milestone publication |
+| 1 | Global Linux installer; stable OMP bridge; systemd/direct launch; kernel lock; persistent auth; stable origin; confined reads; live empty portfolio/import; published prerelease | None for this milestone; later phases remain required |
 | 2 | Original journal/replay and descriptive leaf-count foundation | Authoritative adapters, source revisions, reconciliation, parent/gate acceptance and evidence projection |
 | 3 | Minimal portfolio, project page, WBS and setup UI | Complete responsive shell, linked inspector/map/readiness, workers, usage, history/replay, metadata and scanners |
 | 4 | Existing inheritance, restore scopes, captured reset/undo and separate global reset | Full draft UI, bounded records, diagnostics and supported repairs |
