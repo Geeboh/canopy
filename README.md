@@ -76,7 +76,7 @@ The dashboard then reviews and applies the candidate. Active service restart is 
 
 ## Remaining qualification
 
-External signed feeds, health-gated activation verification, active-session drain/defer controls, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, rollback receipts and bounded application-asset purge are included in phase 5.
+External signed feeds, health-gated activation verification, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, rollback receipts, bounded application-asset purge and active-session lifecycle deferral are included.
 
 Read [implementation status](docs/STARTER-STATUS.md), [verification](docs/VERIFICATION.md), [compatibility](docs/COMPATIBILITY.md), and the [acceptance matrix](docs/08-ACCEPTANCE-CRITERIA.md).
 

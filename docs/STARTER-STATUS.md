@@ -9,7 +9,7 @@ This matrix describes development source, not a completed production release.
 | 2 | OMP 19.2.1 session-scoped Pi Tasks bridge; bounded source normalization; stable origins; evidence/acceptance projection; freshness and restart staleness; source disconnect; serialized writes; snapshot/SSE replay; 81 tests and live integration | Worker/usage adapters and full evidence reconciliation remain capability-bound |
 | 3 | Responsive portfolio/project shell; Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views; per-project tab and item selection; command palette; owner/lifecycle editing; Git and bounded footprint metadata; light theme path; Chromium journey | Cross-browser/accessibility matrix and richer visual map remain to qualify |
 | 4 | Inheritance, field/section/all restore, captured bulk reset/undo, separate global reset, revision conflicts and doctor dry-run | Safe live repair execution and retained conflict drafts need qualification |
-| 5 | Live owner-staged local release discovery with Ed25519 attestation, reviewed update staging/apply with state backup, rollback receipts, retained-data uninstall and explicit bounded asset purge; fixture simulations remain distinct | External signed feeds, health verification, active-session defer/drain and remote transport |
+| 5 | Live owner-staged local release discovery with Ed25519 attestation, reviewed update staging/apply with state backup, rollback receipts, retained-data uninstall, explicit bounded asset purge and active-session deferral; fixture simulations remain distinct | External signed feeds, health verification, remote transport and production repair execution |
 | 6 | Strict compiler, 81 focused tests, build, direct/systemd OMP integration, smoke and Chromium browser journey | Full acceptance evidence, supported-host qualification, accessibility/cross-browser checks and final release |
 
 ## Phase 1 evidence
@@ -26,7 +26,7 @@ These are separate gates. One browser journey does not establish all responsive 
 
 The qualified target is the observed Linux x64 host, Node 24.22.3 and OMP 19.2.1. Normal supervision requires a running systemd user manager. Other combinations are unqualified. The installer probes the bundled helper before changing OMP registration.
 
-Task worker/usage observations remain unsupported until an authoritative capability is installed. Git and bounded footprint metadata are read-only snapshots with no push-event inference. External signed feeds, health verification, active-session drain/defer, remote transport and production repair execution remain unqualified. Explicit purge currently removes only owner-bounded application assets and retains state by design. Fixture mode uses a separate database and cannot silently supply live observations.
+Task worker/usage observations remain unsupported until an authoritative capability is installed. Git and bounded footprint metadata are read-only snapshots with no push-event inference. External signed feeds, health verification, remote transport and production repair execution remain unqualified. Explicit purge currently removes only owner-bounded application assets and retains state by design. Lifecycle updates defer while active observation sessions remain. Fixture mode uses a separate database and cannot silently supply live observations.
 
 Verification installed only temporary homes, profiles, projects and uniquely named units. The user's actual OMP installation and repositories were not mutation fixtures.
 

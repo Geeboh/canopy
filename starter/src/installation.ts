@@ -175,8 +175,9 @@ export async function stageRelease(sourcePath: string, paths = installationPaths
   return { version: manifest.version, path: destination, staged: true };
 }
 interface ReleaseCandidate { version: string; path: string; attestation: 'verified' }
-interface LifecycleReceipt { receiptId: string; action: LifecycleAction; status: 'applied' | 'rolled-back' | 'failed'; simulated: false; revision: number; backup: string; retainedData: boolean; restartRequired: boolean; purgedAssets?: boolean; occurredAt: string; error?: string }
+interface LifecycleReceipt { receiptId: string; action: LifecycleAction; status: 'applied' | 'rolled-back' | 'failed' | 'deferred'; simulated: false; revision: number; backup: string | null; retainedData: boolean; restartRequired: boolean; activeSessions?: number; purgedAssets?: boolean; occurredAt: string; error?: string }
 interface LivePlan { planId: string; action: LifecycleAction; expectedRevision: number; status: 'planned' | 'staged'; candidate?: ReleaseCandidate; expiresAt: number }
+interface LifecycleProviderOptions { activeSessions?: () => number }
 async function candidates(record: InstallationRecord): Promise<ReleaseCandidate[]> {
   const root = path.join(record.paths.assets, 'releases');
   let names: string[];
@@ -196,7 +197,7 @@ async function candidates(record: InstallationRecord): Promise<ReleaseCandidate[
   }
   return result.sort((a, b) => a.version.localeCompare(b.version, undefined, { numeric: true }));
 }
-export function createLifecycleProvider(record: InstallationRecord, restart: () => void) {
+export function createLifecycleProvider(record: InstallationRecord, restart: () => void, options: LifecycleProviderOptions = {}) {
   const plans = new Map<string, LivePlan>();
   const status = async () => {
     const available = (await candidates(record)).filter(candidate => candidate.version !== record.version).at(-1) ?? null;
@@ -216,11 +217,12 @@ export function createLifecycleProvider(record: InstallationRecord, restart: () 
       const candidate = action === 'update' ? (await candidates(record)).filter(value => value.version !== record.version).at(-1) : undefined;
       invariant(action !== 'update' || candidate, 'release_unavailable', 'No verified local release candidate is available.', 409);
       const plan: LivePlan = { planId: randomUUID(), action, expectedRevision, status: 'planned', candidate, expiresAt: Date.now() + 600_000 };
+      const activeSessions = options.activeSessions?.() ?? 0;
       plans.set(plan.planId, plan);
       const changes = action === 'update' ? [`Activate ${candidate!.version}`, 'Restart the Canopy service after the response.']
         : action === 'uninstall' ? ['Disable the Canopy OMP bridge.', 'Stop the global Canopy service.', 'Retain application data and project history.']
           : ['Remove Canopy application assets only.', 'Retain state, project history and backups.', 'The service stops after the purge is scheduled.'];
-      return { ...plan, simulated: false, scope: 'global-user-installation', changes, userDataPolicy: action === 'purge' ? 'retain-state-purge-assets' : 'preserve' };
+      return { ...plan, simulated: false, scope: 'global-user-installation', activeSessions, deferAvailable: action === 'update', changes, userDataPolicy: action === 'purge' ? 'retain-state-purge-assets' : 'preserve' };
     },
     async stage(planId: string, expectedRevision: number) {
       const plan = plans.get(planId);
@@ -241,6 +243,11 @@ export function createLifecycleProvider(record: InstallationRecord, restart: () 
       const plan = plans.get(planId);
       invariant(plan && plan.status === 'staged', 'invalid_plan', 'Stage this lifecycle plan before applying it.', 409);
       validate(plan, expectedRevision);
+      const activeSessions = options.activeSessions?.() ?? 0;
+      if (plan.action === 'update' && activeSessions > 0) {
+        const receipt: LifecycleReceipt = { receiptId: randomUUID(), action: plan.action, status: 'deferred', simulated: false, revision: record.revision, backup: null, retainedData: true, restartRequired: false, activeSessions, occurredAt: new Date().toISOString(), error: 'Active OMP sessions remain. Apply again after those sessions disconnect.' };
+        return receipt;
+      }
       const backup = path.join(record.paths.state, 'backups', `${new Date().toISOString().replaceAll(':', '')}-${record.revision}`);
       await mkdir(backup, { recursive: true, mode: 0o700 });
       await cp(path.join(record.paths.state, 'installation.json'), path.join(backup, 'installation.json'));
