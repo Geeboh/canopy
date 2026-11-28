@@ -134,7 +134,7 @@ export async function install(supervision: 'systemd' | 'direct') {
   const result = await execute('/usr/bin/flock', ['--exclusive', '--wait', '30', path.join(paths.state, 'installation.lock'), process.execPath, entry, 'install-locked', supervision], { timeout: 60_000, maxBuffer: 262_144, env: process.env });
   return objectInput(JSON.parse(result.stdout));
 }
-const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/lifecycle-runner.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js'];
+const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js'];
 async function releaseKeys(record: InstallationRecord) {
   const privatePath = path.join(record.paths.state, 'release-signing-key.pem');
   const publicPath = path.join(record.paths.state, 'release-signing-public.pem');
@@ -165,18 +165,12 @@ async function attestRelease(record: InstallationRecord, release: string) {
   const keyId = createHash('sha256').update(publicKey).digest('hex').slice(0, 16);
   await writeFile(path.join(release, '.canopy-attestation.json'), JSON.stringify({ algorithm: 'ed25519', keyId, signature }) + '\n', { mode: 0o600, flag: 'wx' });
 }
-async function verifyReleaseRuntime(record: InstallationRecord, release: string) {
-  for (const relative of ATTESTATION_FILES) {
-    await execute(record.node, ['--check', path.join(release, relative)], { cwd: release, timeout: 5_000, maxBuffer: 16_384 });
-  }
-}
 async function verifyRelease(record: InstallationRecord, release: string) {
   const { publicKey } = await releaseKeys(record);
   const raw = objectInput(JSON.parse(await readFile(path.join(release, '.canopy-attestation.json'), 'utf8')));
   invariant(raw.algorithm === 'ed25519' && typeof raw.signature === 'string', 'invalid_release_signature', 'The release attestation is invalid.', 409);
   const keyId = createHash('sha256').update(publicKey).digest('hex').slice(0, 16);
   invariant(raw.keyId === keyId && verify(null, Buffer.from(await releasePayload(release)), publicKey, Buffer.from(raw.signature, 'base64')), 'invalid_release_signature', 'The release attestation does not match this installation.', 409);
-  await verifyReleaseRuntime(record, release);
 }
 export async function stageRelease(sourcePath: string, paths = installationPaths()) {
   invariant(path.isAbsolute(sourcePath), 'invalid_release_path', 'Release staging requires an absolute path.');
@@ -193,35 +187,8 @@ export async function stageRelease(sourcePath: string, paths = installationPaths
   return { version: manifest.version, path: destination, staged: true };
 }
 interface ReleaseCandidate { version: string; path: string; attestation: 'verified' }
-export interface LifecycleReceipt { receiptId: string; action: LifecycleAction; status: 'applied' | 'pending-health' | 'rolled-back' | 'failed' | 'deferred'; simulated: false; revision: number; backup: string | null; retainedData: boolean; restartRequired: boolean; activeSessions?: number; purgedAssets?: boolean; occurredAt: string; error?: string }
-export interface LifecycleOperation {
-  schemaVersion: 1;
-  operationId: string;
-  installationId: string;
-  action: 'update';
-  phase: 'prepared' | 'activated' | 'checking' | 'committed' | 'rollback-started' | 'rolled-back' | 'rollback-failed';
-  previous: { release: string; version: string; revision: number; instanceId: string | null; pid: number | null };
-  target: { release: string; version: string; revision: number };
-  backup: string;
-  createdAt: string;
-  receipt?: LifecycleReceipt;
-  error?: string;
-}
+interface LifecycleReceipt { receiptId: string; action: LifecycleAction; status: 'applied' | 'rolled-back' | 'failed'; simulated: false; revision: number; backup: string; retainedData: boolean; restartRequired: boolean; purgedAssets?: boolean; occurredAt: string; error?: string }
 interface LivePlan { planId: string; action: LifecycleAction; expectedRevision: number; status: 'planned' | 'staged'; candidate?: ReleaseCandidate; expiresAt: number }
-interface LifecycleProviderOptions { activeSessions?: () => number; serviceIdentity?: () => { instanceId: string; pid: number } }
-export async function readLifecycleOperation(paths = installationPaths()): Promise<LifecycleOperation | null> {
-  try {
-    const raw = objectInput(JSON.parse(await readFile(path.join(paths.state, 'lifecycle-operation.json'), 'utf8')));
-    invariant(raw.schemaVersion === 1 && typeof raw.operationId === 'string' && typeof raw.installationId === 'string' && raw.action === 'update' && typeof raw.phase === 'string', 'invalid_lifecycle_operation', 'The lifecycle operation record is invalid.', 409);
-    return raw as unknown as LifecycleOperation;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
-    throw error;
-  }
-}
-export async function writeLifecycleOperation(record: InstallationRecord, operation: LifecycleOperation) {
-  await atomicWriteJson(path.join(record.paths.state, 'lifecycle-operation.json'), operation);
-}
 async function candidates(record: InstallationRecord): Promise<ReleaseCandidate[]> {
   const root = path.join(record.paths.assets, 'releases');
   let names: string[];
@@ -241,24 +208,13 @@ async function candidates(record: InstallationRecord): Promise<ReleaseCandidate[
   }
   return result.sort((a, b) => a.version.localeCompare(b.version, undefined, { numeric: true }));
 }
-export function createLifecycleProvider(record: InstallationRecord, restart: (operationId: string | null) => Promise<void> | void = () => {}, options: LifecycleProviderOptions = {}) {
+export function createLifecycleProvider(record: InstallationRecord, restart: () => void) {
   const plans = new Map<string, LivePlan>();
   const status = async () => {
     const available = (await candidates(record)).filter(candidate => candidate.version !== record.version).at(-1) ?? null;
-    const activation = await readLifecycleOperation(record.paths);
-    return {
-      mode: 'live',
-      simulated: false,
-      installedVersion: record.version,
-      availableVersion: available?.version ?? null,
-      updateAvailable: available !== null,
-      installAvailable: false,
-      revision: record.revision,
-      source: 'trusted-local-release',
-      checkedAt: new Date().toISOString(),
-      activation: activation ? { phase: activation.phase, receipt: activation.receipt ?? null, error: activation.error ?? null } : null,
-      realProvider: { status: 'available', reason: 'Release candidates are accepted only from the owner-controlled Canopy data directory.' },
-    };
+    return { mode: 'live', simulated: false, installedVersion: record.version, availableVersion: available?.version ?? null,
+      updateAvailable: available !== null, installAvailable: false, revision: record.revision, source: 'trusted-local-release',
+      checkedAt: new Date().toISOString(), realProvider: { status: 'available', reason: 'Release candidates are accepted only from the owner-controlled Canopy data directory.' } };
   };
   const validate = (plan: LivePlan, expectedRevision: number) => {
     invariant(plan.expiresAt > Date.now(), 'expired_plan', 'The lifecycle plan expired.', 409);
@@ -272,12 +228,11 @@ export function createLifecycleProvider(record: InstallationRecord, restart: (op
       const candidate = action === 'update' ? (await candidates(record)).filter(value => value.version !== record.version).at(-1) : undefined;
       invariant(action !== 'update' || candidate, 'release_unavailable', 'No verified local release candidate is available.', 409);
       const plan: LivePlan = { planId: randomUUID(), action, expectedRevision, status: 'planned', candidate, expiresAt: Date.now() + 600_000 };
-      const activeSessions = options.activeSessions?.() ?? 0;
       plans.set(plan.planId, plan);
-      const changes = action === 'update' ? [`Activate ${candidate!.version}`, 'Restart the Canopy service and verify its new identity before committing.']
+      const changes = action === 'update' ? [`Activate ${candidate!.version}`, 'Restart the Canopy service after the response.']
         : action === 'uninstall' ? ['Disable the Canopy OMP bridge.', 'Stop the global Canopy service.', 'Retain application data and project history.']
           : ['Remove Canopy application assets only.', 'Retain state, project history and backups.', 'The service stops after the purge is scheduled.'];
-      return { ...plan, simulated: false, scope: 'global-user-installation', activeSessions, deferAvailable: action === 'update', changes, userDataPolicy: action === 'purge' ? 'retain-state-purge-assets' : 'preserve' };
+      return { ...plan, simulated: false, scope: 'global-user-installation', changes, userDataPolicy: action === 'purge' ? 'retain-state-purge-assets' : 'preserve' };
     },
     async stage(planId: string, expectedRevision: number) {
       const plan = plans.get(planId);
@@ -292,38 +247,23 @@ export function createLifecycleProvider(record: InstallationRecord, restart: (op
       record.revision++;
       plan.expectedRevision = record.revision;
       await writeInstallation(record);
-      return { ...plan, simulated: false, verification: 'manifest, package identity, attestation and runtime syntax verified' };
+      return { ...plan, simulated: false, verification: 'manifest, package identity and service entrypoint verified' };
     },
     async apply(planId: string, expectedRevision: number) {
       const plan = plans.get(planId);
       invariant(plan && plan.status === 'staged', 'invalid_plan', 'Stage this lifecycle plan before applying it.', 409);
       validate(plan, expectedRevision);
-      const activeSessions = options.activeSessions?.() ?? 0;
-      if (plan.action === 'update' && activeSessions > 0) {
-        return { receiptId: randomUUID(), action: plan.action, status: 'deferred', simulated: false, revision: record.revision, backup: null, retainedData: true, restartRequired: false, activeSessions, occurredAt: new Date().toISOString(), error: 'Active OMP sessions remain. Apply again after those sessions disconnect.' } satisfies LifecycleReceipt;
-      }
       const backup = path.join(record.paths.state, 'backups', `${new Date().toISOString().replaceAll(':', '')}-${record.revision}`);
       await mkdir(backup, { recursive: true, mode: 0o700 });
       await cp(path.join(record.paths.state, 'installation.json'), path.join(backup, 'installation.json'));
       try { await cp(path.join(record.paths.state, 'canopy.sqlite'), path.join(backup, 'canopy.sqlite')); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
       const before = { release: record.release, version: record.version, revision: record.revision };
-      const operation: LifecycleOperation | null = plan.action === 'update'
-        ? { schemaVersion: 1, operationId: randomUUID(), installationId: record.id, action: 'update', phase: 'prepared', previous: { ...before, instanceId: options.serviceIdentity?.().instanceId ?? null, pid: options.serviceIdentity?.().pid ?? null }, target: { release: plan.candidate!.path, version: plan.candidate!.version, revision: record.revision + 1 }, backup, createdAt: new Date().toISOString() }
-        : null;
-      if (operation) {
-        await cp(record.bridge, path.join(backup, 'bridge'), { recursive: true });
-        if (record.supervision === 'systemd') {
-          try { await cp(record.paths.unit, path.join(backup, 'service.unit')); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
-        }
-        await writeLifecycleOperation(record, operation);
-      }
       try {
         if (plan.action === 'update') {
           invariant(plan.candidate, 'release_unavailable', 'No staged release candidate exists.', 409);
           record.release = plan.candidate.path;
           record.version = plan.candidate.version;
-          await copyReleaseBridge(record.release, record.bridge);
-          if (record.supervision === 'systemd') await writeServiceUnit(record);
+          for (const filename of ['extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await cp(path.join(record.release, 'starter/src', filename), path.join(record.bridge, 'src', filename));
         } else if (plan.action === 'uninstall') {
           await execute(record.omp, ['plugin', 'disable', PACKAGE_NAME], { env: { PATH: process.env.PATH, ...record.ompEnvironment }, cwd: record.paths.assets, timeout: 15_000, maxBuffer: 65_536 });
         } else {
@@ -332,54 +272,24 @@ export function createLifecycleProvider(record: InstallationRecord, restart: (op
         }
         record.revision++;
         await writeInstallation(record);
-        if (operation) {
-          operation.phase = 'activated';
-          operation.target.revision = record.revision;
-          const pending: LifecycleReceipt = { receiptId: randomUUID(), action: 'update', status: 'pending-health', simulated: false, revision: record.revision, backup, retainedData: true, restartRequired: true, occurredAt: new Date().toISOString() };
-          operation.receipt = pending;
-          await writeLifecycleOperation(record, operation);
-          await restart(operation.operationId);
-          plan.status = 'staged';
-          return pending;
-        }
       } catch (error) {
-        if (operation) {
-          operation.phase = 'rollback-started';
-          operation.error = error instanceof Error ? error.message.slice(0, 512) : String(error).slice(0, 512);
-          await writeLifecycleOperation(record, operation);
-        }
         record.release = before.release;
         record.version = before.version;
         record.revision = before.revision + 1;
         try {
-          if (operation) {
-            await cp(path.join(backup, 'bridge'), record.bridge, { recursive: true, force: true });
-            if (record.supervision === 'systemd') await writeServiceUnit(record);
-          } else {
-            await copyReleaseBridge(before.release, record.bridge);
-          }
+          for (const filename of ['extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await cp(path.join(before.release, 'starter/src', filename), path.join(record.bridge, 'src', filename));
           await writeInstallation(record);
-          if (operation) {
-            operation.phase = 'rolled-back';
-            operation.receipt = { receiptId: randomUUID(), action: 'update', status: 'rolled-back', simulated: false, revision: record.revision, backup, retainedData: true, restartRequired: false, occurredAt: new Date().toISOString(), error: operation.error };
-            await writeLifecycleOperation(record, operation);
-          }
-        } catch (restoreError) {
-          if (operation) {
-            operation.phase = 'rollback-failed';
-            operation.error = restoreError instanceof Error ? restoreError.message.slice(0, 512) : String(restoreError).slice(0, 512);
-            await writeLifecycleOperation(record, operation);
-          }
+        } catch {
+          // Keep the original backup as the recovery authority.
         }
         plan.status = 'staged';
-        return operation?.receipt ?? { receiptId: randomUUID(), action: plan.action, status: 'rolled-back', simulated: false, revision: record.revision, backup, retainedData: true, restartRequired: false, occurredAt: new Date().toISOString(), error: error instanceof Error ? error.message.slice(0, 512) : String(error).slice(0, 512) } satisfies LifecycleReceipt;
+        const receipt: LifecycleReceipt = { receiptId: randomUUID(), action: plan.action, status: 'rolled-back', simulated: false, revision: record.revision, backup, retainedData: true, restartRequired: false, occurredAt: new Date().toISOString(), error: error instanceof Error ? error.message.slice(0, 512) : String(error).slice(0, 512) };
+        return receipt;
       }
       plan.status = 'staged';
       const receipt: LifecycleReceipt = { receiptId: randomUUID(), action: plan.action, status: 'applied', simulated: false, revision: record.revision, backup, retainedData: true, restartRequired: true, purgedAssets: plan.action === 'purge', occurredAt: new Date().toISOString() };
-      if (plan.action === 'uninstall' || plan.action === 'purge') {
-        if (record.supervision === 'systemd') void execute('/usr/bin/systemctl', ['--user', 'disable', path.basename(record.paths.unit)], { timeout: 10_000, maxBuffer: 65_536 }).finally(() => setImmediate(() => { void restart(null); }));
-        else setImmediate(() => { void restart(null); });
-      }
+      if ((plan.action === 'uninstall' || plan.action === 'purge') && record.supervision === 'systemd') void execute('/usr/bin/systemctl', ['--user', 'disable', path.basename(record.paths.unit)], { timeout: 10_000, maxBuffer: 65_536 }).finally(restart);
+      else setImmediate(restart);
       return receipt;
     },
   };

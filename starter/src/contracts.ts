@@ -58,7 +58,6 @@ export interface Project {
   evidence?: SourceEvidence[];
   sources?: SourceObservation[];
   sourceOrigins?: Record<string, Record<string, string>>;
-  workers?: Worker[];
 }
 /** Administrative lifecycle and ownership are separate from observed task activity. */
 export interface ProjectMetadata {

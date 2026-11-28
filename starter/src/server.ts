@@ -190,10 +190,6 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
           const p = url.pathname;
           if (p.startsWith('/api/v1/lifecycle/')) invariant(app.mode === 'fixture' || lifecycle, 'unsupported', 'This live installation has no authorized lifecycle provider.', 501);
           if (p.startsWith('/api/v1/fixture/')) invariant(app.mode === 'fixture', 'unsupported', 'This live installation does not support simulated lifecycle or work operations.', 501);
-          const metadataRoute = /^\/api\/v1\/projects\/([a-zA-Z0-9._-]+)\/metadata$/.exec(p);
-          if (req.method === 'POST' && metadataRoute) {
-            return mutate('project.metadata-refreshed', () => app.imports.refreshMetadata(metadataRoute[1]), metadataRoute[1]);
-          }
           const projectRoute = /^\/api\/v1\/projects\/([a-zA-Z0-9._-]+)$/.exec(p);
           if (req.method === 'PATCH' && projectRoute) {
             return mutate('project.updated', () => app.updateProject(projectRoute[1], objectInput(body.changes)), projectRoute[1]);

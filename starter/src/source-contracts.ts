@@ -1,4 +1,4 @@
-import type { WorkItem, WorkerUsageReceipt } from './contracts.ts';
+import type { WorkItem } from './contracts.ts';
 
 export interface SourceIdentity {
   projectId: string;
@@ -31,13 +31,6 @@ export interface SourceEvidence {
   observedOutput: string | null;
   supersedes: string[];
 }
-export interface SourceWorkerObservation {
-  id: string;
-  name: string;
-  state: 'running' | 'idle' | 'parked' | 'aborted' | 'unknown';
-  itemId: string | null;
-  usage: WorkerUsageReceipt | null;
-}
 
 export interface TaskSourceProjection {
   changed?: boolean;
@@ -48,7 +41,6 @@ export interface TaskSourceProjection {
   sourceTime: string | null;
   revision: string;
   warnings: string[];
-  workers: SourceWorkerObservation[];
 }
 
 export interface SourceObservation {

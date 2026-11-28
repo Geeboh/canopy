@@ -108,12 +108,10 @@ function projectOverview(current) {
         el('dt', {}, 'Branch / commit'), el('dd', {}, m?.git ? `${m.git.branch ?? 'Unknown'} / ${m.git.head ?? 'Unknown'}` : 'Unknown'),
         el('dt', {}, 'Last commit'), el('dd', {}, m?.git?.lastCommitAt ?? 'Unknown'), el('dt', {}, 'Last push'), el('dd', {}, m?.git?.lastPushAt ?? 'Unknown; no provider event'),
         el('dt', {}, 'Files / logical bytes'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.trackedOrIncludedCount} / ${m.fileMetrics.logicalBytes}` : 'Unknown'),
-        el('dt', {}, 'Coverage / baseline'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.coverage} / ${m.fileMetrics.baselineAt ?? 'Unknown'}` : 'Unknown'),
         el('dt', {}, 'Change since baseline'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.deltaFiles ?? 'Unknown'} files; ${m.fileMetrics.deltaBytes ?? 'Unknown'} bytes` : 'Unknown')))),
     el('section', { class: 'panel' }, el('h2', {}, 'Edit project identity'), el('p', { class: 'muted' }, 'Administrative fields stay separate from observed work and Git facts.'),
       el('label', { class: 'form-row' }, 'Name', name), el('label', { class: 'form-row' }, 'Owner', owner), el('label', { class: 'form-row' }, 'Lifecycle', lifecycle),
-      el('div', { class: 'toolbar' }, button('Save project details', async () => { await api(`/projects/${encodeURIComponent(current.id)}`, { changes: { name: name.value, owner: owner.value || null, lifecycleState: lifecycle.value } }, 'PATCH'); await refresh(); notify('Project details saved.'); }, 'primary'),
-        button('Refresh footprint', async () => { await api(`/projects/${encodeURIComponent(current.id)}/metadata`, {}); await refresh(); notify('Footprint refreshed.'); }))));
+      button('Save project details', async () => { await api(`/projects/${encodeURIComponent(current.id)}`, { changes: { name: name.value, owner: owner.value || null, lifecycleState: lifecycle.value } }, 'PATCH'); await refresh(); notify('Project details saved.'); }, 'primary')));
 }
 function projectWbs(current) {
   const tree = el('section', { class: 'panel wbs', 'aria-label': 'Work breakdown' }, el('h2', {}, 'Work breakdown'));
@@ -143,13 +141,10 @@ function projectReadiness(current) {
 }
 function projectWorkers(current) {
   const workers = snapshot.workers.filter(worker => worker.projectId === current.id);
-  return el('section', { class: 'panel' }, el('h2', {}, 'Workers'), workers.length ? workers.map(worker => el('div', { class: 'form-row' }, el('strong', {}, worker.name), el('span', {}, `${worker.state} · ${worker.itemId ?? 'no selected item'} · ${worker.source}`))) : el('p', {}, snapshot.mode === 'fixture' ? 'No sample worker is assigned to this project.' : 'Worker observations are unavailable until the supported OMP capability is installed.'));
+  return el('section', { class: 'panel' }, el('h2', {}, 'Workers'), workers.length ? workers.map(worker => el('div', { class: 'form-row' }, el('strong', {}, worker.name), el('span', {}, `${worker.state} · ${worker.itemId ?? 'no selected item'}`))) : el('p', {}, snapshot.mode === 'fixture' ? 'No sample worker is assigned to this project.' : 'Worker observations are unavailable until the supported OMP capability is installed.'));
 }
 function projectUsage() {
-  const usage = snapshot.usage;
-  if (!usage || usage.state === 'unknown') return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', {}, 'Usage is unknown.'), el('p', { class: 'muted' }, 'Canopy never converts missing worker or session usage into zero.'));
-  return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', { class: 'muted' }, `${usage.receiptCount} receipts · ${usage.coverage} coverage · ${usage.periodStart ?? 'unknown period'} to ${usage.periodEnd ?? 'unknown period'}`),
-    el('div', { class: 'metric-grid' }, metric('Tokens in', usage.tokensIn), metric('Tokens out', usage.tokensOut), metric('Cost', usage.cost === null ? 'Unknown' : `${usage.cost} ${usage.currency ?? ''}`)));
+  return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', {}, 'Usage is unknown.'), el('p', { class: 'muted' }, 'Canopy never converts missing worker or session usage into zero.'));
 }
 async function projectHistory(current) {
   const result = await api('/commands', { name: 'changes', input: { projectId: current.id } });
@@ -286,12 +281,20 @@ async function doctor() {
   main.append(rootPanel, el('section', { class: 'panel' }, ...snapshot.capabilities.map(c => el('div', { class: 'form-row' }, el('strong', {}, `${c.id} · ${c.state}`), el('span', { class: 'muted' }, c.reason)))),
     button('Show proposed fix dry-run', () => command('fix', { dryRun: true })), el('details', { class: 'panel' }, el('summary', {}, 'Diagnostic response'), el('pre', {}, JSON.stringify(data, null, 2))));
 }
+async function lifecycleAction(action, status) {
+  const plan = await api('/lifecycle/plan', { action, expectedRevision: status.revision });
+  review(`Review global ${action}`, plan, action === 'update' ? 'Stage and apply update' : 'Disable and uninstall', async () => {
+    const staged = await api('/lifecycle/stage', { planId: plan.planId, expectedRevision: plan.expectedRevision });
+    const result = await api('/lifecycle/apply', { planId: plan.planId, expectedRevision: staged.expectedRevision });
+    notify(result.message ?? 'Lifecycle action accepted. The service will restart.');
+  });
+}
 function commandPalette() {
   dialog.replaceChildren(el('h2', { id: 'review-title' }, 'Command palette'), el('p', {}, 'These actions use the same command registry as the service API.'), el('div', { class: 'stack' }, ...commandCatalog.map(entry => button('/wbs ' + entry.name, async () => { dialog.close(); await command(entry.name); }))));
   dialog.showModal();
 }
-async function lifecycle() {
-  const status = snapshot.mode === 'fixture' ? snapshot.lifecycle : await api('/lifecycle/status');
+function lifecycle() {
+  const status = snapshot.lifecycle;
   if (!status.simulated) {
     const activation = status.activation;
     const activationPanel = activation ? el('section', { class: 'panel' }, el('h2', {}, 'Activation status'), el('p', {}, `Phase: ${activation.phase}`),
@@ -301,8 +304,7 @@ async function lifecycle() {
     main.append(el('section', { class: 'panel' }, el('h2', {}, status.updateAvailable ? 'Verified update available' : 'Installation is current'),
       el('p', {}, `Installed: ${status.installedVersion} · candidate: ${status.availableVersion ?? 'none'}`),
       el('p', { class: 'muted' }, status.realProvider.reason),
-      el('div', { class: 'toolbar' }, status.updateAvailable ? button('Review update', () => lifecycleAction('update', status), 'primary') : null, button('Review uninstall', () => lifecycleAction('uninstall', status), 'danger'), button('Review asset purge', () => lifecycleAction('purge', status), 'danger'))),
-    activationPanel ?? el('section', { class: 'panel' }, el('h2', {}, 'Activation status'), el('p', { class: 'muted' }, 'No lifecycle activation is pending or recorded.')));
+      el('div', { class: 'toolbar' }, status.updateAvailable ? button('Review update', () => lifecycleAction('update', status), 'primary') : null, button('Review uninstall', () => lifecycleAction('uninstall', status), 'danger'), button('Review asset purge', () => lifecycleAction('purge', status), 'danger'))));
     return;
   }
   heading('One global installation', 'All lifecycle actions below are simulations. They never download packages, register extensions, launch commands, or remove files.');
