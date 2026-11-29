@@ -7,7 +7,7 @@ import { OwnerAuth } from './auth.ts';
 import { EventJournal } from './journal.ts';
 import { createMutationScheduler, startServer } from './server.ts';
 import { readInstallation } from './installation-paths.ts';
-import { createLifecycleProvider, writeInstallation } from './installation.ts';
+import { createLifecycleProvider, readLifecycleOperation, writeInstallation } from './installation.ts';
 import { controlRequest } from './control-client.ts';
 import { spawnLifecycleRunner as spawnLifecycleRunnerProcess } from './lifecycle-dispatch.ts';
 import { COMMANDS, type CommandName } from './commands.ts';
@@ -39,18 +39,21 @@ try {
 const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sqlite'));
 const scheduler = createMutationScheduler();
 const activeSessions = new Set<string>();
+async function spawnLifecycleRunner(operationId: string) {
+  const child = spawn(installation.node, [path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
+    detached: true,
+    stdio: 'ignore',
+    env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
+  });
+  const started = Promise.withResolvers<void>();
+  child.once('spawn', started.resolve);
+  child.once('error', started.reject);
+  await started.promise;
+  child.unref();
+}
 async function dispatchRestart(operationId: string | null) {
   if (operationId) {
-    const child = spawn(installation.node, [path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
-      detached: true,
-      stdio: 'ignore',
-      env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
-    });
-    const started = Promise.withResolvers<void>();
-    child.once('spawn', started.resolve);
-    child.once('error', started.reject);
-    await started.promise;
-    child.unref();
+    await spawnLifecycleRunner(operationId);
     setImmediate(() => { void stop().then(() => process.exit(75)).catch(error => { console.error(String(error)); process.exit(1); }); });
     return;
   }
