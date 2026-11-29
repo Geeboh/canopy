@@ -58,6 +58,7 @@ export interface Project {
   evidence?: SourceEvidence[];
   sources?: SourceObservation[];
   sourceOrigins?: Record<string, Record<string, string>>;
+  workers?: Worker[];
 }
 /** Administrative lifecycle and ownership are separate from observed task activity. */
 export interface ProjectMetadata {
@@ -86,14 +87,40 @@ export interface ProjectMetadata {
     coverage: 'fixture' | 'complete' | 'partial';
   };
 }
+export interface WorkerUsageReceipt {
+  receiptId: string;
+  workerId: string;
+  sourceId: string;
+  observedAt: string;
+  periodStart: string | null;
+  periodEnd: string | null;
+  tokensIn: number | null;
+  tokensOut: number | null;
+  cost: number | null;
+  currency: string | null;
+  coverage: 'complete' | 'partial' | 'unknown';
+}
+export interface UsageSummary {
+  state: 'observed' | 'fixture' | 'unknown';
+  receiptCount: number;
+  sourceIds: string[];
+  periodStart: string | null;
+  periodEnd: string | null;
+  tokensIn: number | null;
+  tokensOut: number | null;
+  cost: number | null;
+  currency: string | null;
+  coverage: 'complete' | 'partial' | 'unknown';
+}
 export interface Worker {
   id: string;
   projectId: string;
   name: string;
   state: 'running' | 'idle' | 'parked' | 'aborted' | 'unknown';
   itemId: string | null;
-  fixture: true;
-  reportedUsage: null;
+  source: 'observed' | 'fixture' | 'unavailable';
+  fixture: boolean;
+  reportedUsage: WorkerUsageReceipt | null;
 }
 export interface Capability {
   id: string;

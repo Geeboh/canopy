@@ -8,6 +8,7 @@ import { fixtureProjects, fixtureWorkers } from './adapters/fixture.ts';
 import { ompCapabilities } from './adapters/omp.ts';
 import { projectSummary, sourceIsCurrent } from './progress.ts';
 import { executeCommand, type CommandName } from './commands.ts';
+import { aggregateUsage } from './usage.ts';
 import { invariant, type Project, type SetupState, type Capability } from './contracts.ts';
 import { observePiTasks as applyPiTasksObservation, disconnectSource } from './source-runtime.ts';
 
@@ -44,6 +45,7 @@ export class CanopyApp {
         project.sources = project.sources?.map(source => source.state === 'current'
           ? { ...source, state: 'stale', reason: 'Service restarted; waiting for a fresh source observation.' }
           : source);
+        project.workers = project.workers?.map(worker => ({ ...worker, state: 'unknown', source: 'unavailable', reportedUsage: null }));
       }
     }
     this.fixtures = this.mode === 'fixture' ? saved?.fixtures ?? fixtureProjects() : [];
@@ -59,10 +61,12 @@ export class CanopyApp {
   projects() { return [...this.fixtures, ...this.imports.registered]; }
   storedState(): PersistedState { return structuredClone({ schemaVersion: 1, mode: this.mode, settings: this.settings.exportState(), settingsRuntime: this.settings.exportRuntime(), roots: this.imports.roots, registered: this.imports.registered, fixtures: this.fixtures, setup: this.setup, lifecycle: this.lifecycle.state, configurationPreviews: [...this.configurationPreviews.values()], configurationUndos: [...this.configurationUndos.values()] }); }
   snapshot() {
+    const workers = this.mode === 'fixture' ? fixtureWorkers() : this.projects().flatMap(project => project.workers ?? []);
+    const usage = aggregateUsage(workers.flatMap(worker => worker.reportedUsage ? [worker.reportedUsage] : []), this.mode);
     return { schemaVersion: 1, mode: this.mode, liveOmpConnected: this.mode === 'live' && this.projects().some(project => project.sources?.some(sourceIsCurrent) === true), runtimeObserved: this.mode === 'fixture' || this.projects().some(project => project.sources?.some(sourceIsCurrent) === true), cursor: this.journal.cursor(), setup: this.setup,
       preferences: this.settings.read('global').effective,
       projects: this.projects().map(({ directoryIdentity, ...project }) => ({ ...project, ...projectSummary(project) })),
-      workers: this.mode === 'fixture' ? fixtureWorkers() : [], roots: this.imports.listRoots(), capabilities: this.capabilities, lifecycle: this.lifecycleStatus(),
+      workers, usage, roots: this.imports.listRoots(), capabilities: this.capabilities, lifecycle: this.lifecycleStatus(),
       demo: this.mode === 'fixture' ? { suggestedRootPath: fileURLToPath(new URL('../fixtures/', import.meta.url)) } : null,
       undoReceipts: [...[...this.settings.undoRecords.values()].filter(u => !u.used && ![...this.configurationUndos.values()].some(c => c.settingsUndoId === u.undoId)).map(u => ({ undoId: u.undoId, kind: 'settings', scopes: Object.keys(u.before) })),
         ...[...this.configurationUndos.values()].map(u => ({ undoId: u.undoId, kind: 'configuration', scopes: ['global-configuration'] }))].slice(-10),

@@ -28,5 +28,5 @@ export function fixtureProjects(): Project[] {
   ];
 }
 export function fixtureWorkers(): Worker[] {
-  return [{ id: 'fixture-worker-1', projectId: 'tada-demo', name: 'RouteValidator · sample', state: 'running', itemId: 'tada-demo:T3-S2', fixture: true, reportedUsage: null }];
+  return [{ id: 'fixture-worker-1', projectId: 'tada-demo', name: 'RouteValidator · sample', state: 'running', itemId: 'tada-demo:T3-S2', source: 'fixture', fixture: true, reportedUsage: null }];
 }
