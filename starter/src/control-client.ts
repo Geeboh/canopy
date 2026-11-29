@@ -8,7 +8,7 @@ import { DomainError, invariant, objectInput } from './contracts.ts';
 import { readInstallation, type InstallationRecord } from './installation-paths.ts';
 
 const execute = promisify(execFile);
-export function controlRequest(socketPath: string, action: 'status' | 'owner-link' | 'command' | 'shutdown', input: unknown = {}): Promise<Record<string, unknown>> {
+export function controlRequest(socketPath: string, action: 'status' | 'owner-link' | 'command' | 'observe' | 'disconnect' | 'shutdown', input: unknown = {}): Promise<Record<string, unknown>> {
   const { promise, resolve, reject } = Promise.withResolvers<Record<string, unknown>>();
   const body = JSON.stringify(input);
   const req = request({ socketPath, path: '/' + action, method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }, timeout: 10_000 }, response => {

@@ -19,7 +19,7 @@ test('unobserved imports remain unknown across snapshots and commands', async t 
   assert.equal(project.progress, null);
   assert.equal(project.observation.state, 'unobserved');
   assert.equal(project.metadata?.git, null);
-  assert.equal(project.metadata?.fileMetrics, null);
+  assert.equal(project.metadata?.fileMetrics?.trackedOrIncludedCount, 0);
   assert.equal(project.metadata?.owner, null);
   for (const name of ['next', 'workers'] as const) {
     const result = app.command(name, { projectId: imported.id }).result as { unobservedProjectIds: string[] };
@@ -113,6 +113,8 @@ test('why includes descendant scope; project changes do not leak other project h
   const why = app.command('why', { projectId: 'tada-demo', itemId: 'E7' }).result as { reasons: string[] };
   assert(why.reasons.some(reason => reason.includes('scope gap')));
   assert(why.reasons.some(reason => reason.includes('not verified complete')));
+  assert.throws(() => app.command('why', { itemId: 'E7' }), { code: 'project_required' });
+  assert.throws(() => app.command('tree', { itemId: 'E7' }), { code: 'project_required' });
   const changes = app.command('changes', { projectId: 'tada-demo' }).result as { events: { projectId?: string }[]; includesGlobalEvents: boolean };
   assert.equal(changes.events.length, 1);
   assert.equal(changes.events[0].projectId, 'tada-demo');

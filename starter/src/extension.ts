@@ -5,18 +5,30 @@ import { readInstallation, installationPaths } from './installation-paths.ts';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-interface CommandContext { cwd: string; ui: { notify(message: string, level: 'info' | 'warning' | 'error'): void } }
+interface CommandContext {
+  cwd: string;
+  sessionManager: { getSessionId(): string };
+  ui: { notify(message: string, level: 'info' | 'warning' | 'error'): void };
+}
 interface OmpExtension {
   registerCommand(name: string, command: { description: string; handler(args: string, context: CommandContext): Promise<void> }): void;
-  on(event: 'session_start', handler: (event: unknown, context: CommandContext) => Promise<void>): void;
+  on(event: 'session_start' | 'session_shutdown', handler: (event: unknown, context: CommandContext) => Promise<void>): void;
+  events: { on(channel: string, handler: (data: unknown) => void): () => boolean };
 }
 const execute = promisify(execFile);
 async function boundInstallation() {
-  const binding: unknown = JSON.parse(await readFile(new URL('../binding.json', import.meta.url), 'utf8'));
+  let binding: unknown;
+  try {
+    binding = JSON.parse(await readFile(new URL('../binding.json', import.meta.url), 'utf8'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return readInstallation();
+  }
   if (!binding || typeof binding !== 'object' || !('state' in binding) || typeof binding.state !== 'string' || !path.isAbsolute(binding.state)) throw new Error('Canopy installation binding is invalid.');
   return readInstallation({ ...installationPaths(), state: binding.state, socket: path.join(binding.state, 'control.sock') });
 }
 export default function canopy(omp: OmpExtension) {
+  let observationWarningShown = false;
   omp.registerCommand('wbs', {
     description: 'Open Canopy or query tree, why, next, workers, changes, doctor, and fix --dry-run.',
     async handler(raw, context) {
@@ -47,7 +59,36 @@ export default function canopy(omp: OmpExtension) {
     },
   });
   omp.on('session_start', async (_event, context) => {
-    try { await ensureService(await boundInstallation()); }
-    catch { context.ui.notify('Canopy is unavailable. Run its one-time installer, or inspect the retained service log.', 'warning'); }
+    try {
+      const installation = await boundInstallation();
+      await ensureService(installation);
+      const sessionId = context.sessionManager.getSessionId();
+      omp.events.on('pi-tasks:state', data => {
+        void controlRequest(installation.paths.socket, 'observe', {
+          cwd: context.cwd,
+          sessionId,
+          snapshot: data,
+        }).catch(error => {
+          if (!observationWarningShown) {
+            observationWarningShown = true;
+            context.ui.notify(error instanceof Error ? `Canopy observation unavailable: ${error.message}` : 'Canopy observation unavailable.', 'warning');
+          }
+        });
+      });
+    } catch {
+      context.ui.notify('Canopy is unavailable. Run its one-time installer, or inspect the retained service log.', 'warning');
+    }
+  });
+  omp.on('session_shutdown', async (_event, context) => {
+    try {
+      const installation = await boundInstallation();
+      await controlRequest(installation.paths.socket, 'disconnect', {
+        cwd: context.cwd,
+        sessionId: context.sessionManager.getSessionId(),
+        reason: 'OMP session ended.',
+      });
+    } catch {
+      // The service may already be stopping.
+    }
   });
 }

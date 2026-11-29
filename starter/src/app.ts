@@ -6,9 +6,11 @@ import { EventJournal } from './journal.ts';
 import { FixtureLifecycle, type LifecycleState } from './lifecycle.ts';
 import { fixtureProjects, fixtureWorkers } from './adapters/fixture.ts';
 import { ompCapabilities } from './adapters/omp.ts';
-import { projectSummary } from './progress.ts';
+import { projectSummary, sourceIsCurrent } from './progress.ts';
 import { executeCommand, type CommandName } from './commands.ts';
+import { aggregateUsage } from './usage.ts';
 import { invariant, type Project, type SetupState, type Capability } from './contracts.ts';
+import { observePiTasks as applyPiTasksObservation, disconnectSource } from './source-runtime.ts';
 
 interface ConfigurationPreview { previewId: string; expectedSetupRevision: number; expectedGlobalRevision: number; roots: BaseRoot[]; beforeSetup: SetupState; expiresAt: number }
 interface ConfigurationUndo { undoId: string; settingsUndoId: string; roots: BaseRoot[]; expectedRoots: BaseRoot[]; beforeSetup: SetupState; expectedSetupRevision: number }
@@ -38,6 +40,14 @@ export class CanopyApp {
     invariant(!saved || (saved.mode ?? 'fixture') === this.mode, 'mode_mismatch', 'Fixture and live services must use separate databases.', 409);
     this.settings = new SettingsStore(saved?.settings, saved?.settingsRuntime);
     this.imports = new ImportRegistry(saved?.roots, saved?.registered);
+    if (this.mode === 'live') {
+      for (const project of this.imports.registered) {
+        project.sources = project.sources?.map(source => source.state === 'current'
+          ? { ...source, state: 'stale', reason: 'Service restarted; waiting for a fresh source observation.' }
+          : source);
+        project.workers = project.workers?.map(worker => ({ ...worker, state: 'unknown', source: 'unavailable', reportedUsage: null }));
+      }
+    }
     this.fixtures = this.mode === 'fixture' ? saved?.fixtures ?? fixtureProjects() : [];
     this.setup = saved?.setup ?? { state: 'not-configured', step: 'base-roots', revision: 0 };
     if (saved && (!saved.settings || !saved.setup)) {
@@ -51,13 +61,16 @@ export class CanopyApp {
   projects() { return [...this.fixtures, ...this.imports.registered]; }
   storedState(): PersistedState { return structuredClone({ schemaVersion: 1, mode: this.mode, settings: this.settings.exportState(), settingsRuntime: this.settings.exportRuntime(), roots: this.imports.roots, registered: this.imports.registered, fixtures: this.fixtures, setup: this.setup, lifecycle: this.lifecycle.state, configurationPreviews: [...this.configurationPreviews.values()], configurationUndos: [...this.configurationUndos.values()] }); }
   snapshot() {
-    return { schemaVersion: 1, mode: this.mode, liveOmpConnected: false, runtimeObserved: this.mode === 'fixture', cursor: this.journal.cursor(), setup: this.setup,
+    const workers = this.mode === 'fixture' ? fixtureWorkers() : this.projects().flatMap(project => project.workers ?? []);
+    const usage = aggregateUsage(workers.flatMap(worker => worker.reportedUsage ? [worker.reportedUsage] : []), this.mode);
+    return { schemaVersion: 1, mode: this.mode, liveOmpConnected: this.mode === 'live' && this.projects().some(project => project.sources?.some(sourceIsCurrent) === true), runtimeObserved: this.mode === 'fixture' || this.projects().some(project => project.sources?.some(sourceIsCurrent) === true), cursor: this.journal.cursor(), setup: this.setup,
+      preferences: this.settings.read('global').effective,
       projects: this.projects().map(({ directoryIdentity, ...project }) => ({ ...project, ...projectSummary(project) })),
-      workers: this.mode === 'fixture' ? fixtureWorkers() : [], roots: this.imports.listRoots(), capabilities: this.capabilities, lifecycle: this.lifecycleStatus(),
+      workers, usage, roots: this.imports.listRoots(), capabilities: this.capabilities, lifecycle: this.lifecycleStatus(),
       demo: this.mode === 'fixture' ? { suggestedRootPath: fileURLToPath(new URL('../fixtures/', import.meta.url)) } : null,
       undoReceipts: [...[...this.settings.undoRecords.values()].filter(u => !u.used && ![...this.configurationUndos.values()].some(c => c.settingsUndoId === u.undoId)).map(u => ({ undoId: u.undoId, kind: 'settings', scopes: Object.keys(u.before) })),
         ...[...this.configurationUndos.values()].map(u => ({ undoId: u.undoId, kind: 'configuration', scopes: ['global-configuration'] }))].slice(-10),
-      limitations: this.mode === 'fixture' ? ['OMP, pi-tasks and MCP are not connected.', 'Sample worker activity is not live.', 'Registered directories have no invented task state.', 'Lifecycle actions are simulations.'] : ['No authoritative task snapshot has arrived.', 'Worker controls and the update provider are unavailable.'] };
+      limitations: this.mode === 'fixture' ? ['OMP, pi-tasks and MCP are not connected.', 'Sample worker activity is not live.', 'Registered directories have no invented task state.', 'Lifecycle actions are simulations.'] : ['Worker observations and the update provider remain unavailable until their capabilities are installed.', 'A current source snapshot is required before progress or next-work recommendations are available.'] };
   }
   lifecycleStatus() {
     if (this.mode === 'fixture') return this.lifecycle.status();
@@ -67,6 +80,33 @@ export class CanopyApp {
   }
   commit(type: string, payload: unknown, projectId?: string) { return this.journal.commit(type, payload, this.storedState(), projectId); }
   command(name: CommandName, input: Record<string, unknown>) { return executeCommand({ mode: this.mode, projects: this.projects(), workers: this.mode === 'fixture' ? fixtureWorkers() : [], capabilities: this.capabilities, recentEvents: this.journal.recent() }, name, input); }
+  observePiTasks(projectId: string, sessionId: unknown, snapshot: unknown) {
+    invariant(this.mode === 'live', 'live_only', 'Authoritative observations are available only in live mode.', 409);
+    const project = this.imports.registered.find(candidate => candidate.id === projectId);
+    invariant(project, 'missing_project', 'Project not found.', 404);
+    return applyPiTasksObservation(project, sessionId, snapshot);
+  }
+  disconnectSource(projectId: string, sessionId: unknown, reason: string) {
+    invariant(this.mode === 'live', 'live_only', 'Authoritative observations are available only in live mode.', 409);
+    const project = this.imports.registered.find(candidate => candidate.id === projectId);
+    invariant(project, 'missing_project', 'Project not found.', 404);
+    disconnectSource(project, sessionId, reason);
+    return project.sources;
+  }
+  updateProject(projectId: string, changes: Record<string, unknown>) {
+    const project = this.imports.registered.find(candidate => candidate.id === projectId);
+    invariant(project, 'missing_project', 'Project not found.', 404);
+    if (changes.name !== undefined) invariant(typeof changes.name === 'string' && changes.name.trim().length > 0 && changes.name.length <= 200, 'invalid_project_name', 'Choose a project name up to 200 characters.');
+    if (changes.owner !== undefined) invariant(changes.owner === null || (typeof changes.owner === 'string' && changes.owner.length <= 200), 'invalid_owner', 'Choose an owner name up to 200 characters.');
+    if (changes.lifecycleState !== undefined) invariant(changes.lifecycleState === 'active' || changes.lifecycleState === 'paused' || changes.lifecycleState === 'archived', 'invalid_lifecycle_state', 'Choose active, paused or archived.');
+    if (changes.name !== undefined) project.name = (changes.name as string).trim();
+    const metadata = project.metadata ?? { owner: null, ownerSource: 'unassigned' as const, lifecycleState: 'active' as const, lastUpdateAt: null, git: null, fileMetrics: null };
+    if (changes.owner !== undefined) { metadata.owner = changes.owner as string | null; metadata.ownerSource = metadata.owner === null ? 'unassigned' : 'user-configured'; }
+    if (changes.lifecycleState !== undefined) metadata.lifecycleState = changes.lifecycleState as 'active' | 'paused' | 'archived';
+    metadata.lastUpdateAt = new Date().toISOString();
+    project.metadata = metadata;
+    return structuredClone(project);
+  }
   completeSetup(skipImport: boolean) {
     invariant(this.imports.roots.some(root => root.enabled), 'base_root_required', 'Choose at least one enabled base folder.');
     invariant(skipImport || this.imports.registered.length > 0, 'import_or_skip', 'Import a project or explicitly choose to skip for now.');

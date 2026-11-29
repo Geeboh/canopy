@@ -15,6 +15,9 @@ const projects = path.join(dataDirectory, 'projects');
 await cp(path.join(root, 'dist'), installation, { recursive: true });
 await mkdir(projects);
 const manifest = JSON.parse(await readFile(path.join(installation, 'MANIFEST.json'), 'utf8'));
+const packageManifest = JSON.parse(await readFile(path.join(installation, 'package.json'), 'utf8'));
+assert.equal(packageManifest.private, undefined);
+assert.deepEqual(packageManifest.omp.extensions, ['./starter/src/extension.js']);
 for (const entry of manifest.files) {
   const content = await readFile(path.join(installation, entry.path));
   assert.equal(content.length, entry.bytes);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { request } from 'node:http';
@@ -59,6 +59,10 @@ test('dashboard onboarding/import/settings/reset flow preserves global versus pr
   const preview = await (await post('/api/v1/imports/preview', { rootId: root.id, relativePath: 'project' })).json();
   const registered = await (await post('/api/v1/imports/register', { previewId: preview.previewId })).json();
   assert.equal(registered.sourceMode, 'unobserved'); assert.equal(registered.directoryIdentity, undefined);
+  const catalog = await (await get('/api/v1/commands')).json();
+  assert(catalog.commands.some((command: { name: string }) => command.name === 'next'));
+  response = await post(`/api/v1/projects/${registered.id}`, { changes: { owner: 'Test owner', lifecycleState: 'paused' } }, {}, 'PATCH');
+  assert.equal(response.status, 200);
   assert.equal((await post('/api/v1/setup/complete', { skipImport: false })).status, 200);
   const projectScope = `project:${registered.id}`;
   response = await post('/api/v1/settings/' + encodeURIComponent(projectScope), { expectedRevision: 0, changes: { 'wbs.showDone': false } }, {}, 'PATCH');
@@ -68,6 +72,9 @@ test('dashboard onboarding/import/settings/reset flow preserves global versus pr
   const reset = await (await post('/api/v1/settings/reset-preview', { targets: [{ scope: projectScope, expectedRevision: 1, selection: { kind: 'all' } }] })).json();
   assert.equal((await post('/api/v1/settings/reset', { previewId: reset.previewId })).status, 200);
   let snapshot = await (await get('/api/v1/snapshot')).json();
+  const edited = snapshot.projects.find((project: { id: string }) => project.id === registered.id);
+  assert.equal(edited.metadata.owner, 'Test owner');
+  assert.equal(edited.metadata.lifecycleState, 'paused');
   assert.equal(snapshot.setup.state, 'ready');
   assert.equal(snapshot.roots[0].enabled, true);
   assert.equal(snapshot.projects.find((p: { id: string }) => p.id === registered.id).progress, null);
@@ -116,4 +123,18 @@ test('failed persistence restores memory and cannot publish a phantom event', as
   assert.deepEqual(service.app.settings.read('global'), before);
   assert.equal(journal.cursor(), cursor);
   journal.commit = commit;
+});
+test('root reapproval rejects replacement identity and succeeds after restoration', async t => {
+  const { post } = await harness(t);
+  const folder = await mkdtemp(path.join(os.tmpdir(), 'canopy-doctor-'));
+  t.after(async () => { await rm(folder, { recursive: true, force: true }); });
+  const response = await post('/api/v1/setup/roots', { absolutePath: folder, label: 'Doctor root' });
+  const root = await response.json();
+  const moved = folder + '-moved';
+  await rename(folder, moved);
+  await mkdir(folder);
+  assert.equal((await post(`/api/v1/setup/roots/${root.id}/approve`, { expectedRevision: root.revision })).status, 409);
+  await rm(folder, { recursive: true, force: true });
+  await rename(moved, folder);
+  assert.equal((await post(`/api/v1/setup/roots/${root.id}/approve`, { expectedRevision: root.revision })).status, 200);
 });

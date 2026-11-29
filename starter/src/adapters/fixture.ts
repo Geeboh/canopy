@@ -7,7 +7,7 @@ const passed = { state: 'passed' as const, scopeRevision: 1, evidenceIds: ['fixt
 function sampleMetadata(): ProjectMetadata {
   return { owner: 'Sample owner', ownerSource: 'fixture', lifecycleState: 'active', lastUpdateAt: '2026-01-01T12:00:00Z',
     git: { branch: 'sample/main', head: 'fixture-commit', lastCommitAt: '2026-01-01T11:00:00Z', remote: null, ahead: null, behind: null, aheadBehindAsOf: null, lastPushAt: null },
-    fileMetrics: { trackedOrIncludedCount: 23, logicalBytes: 184_320, observedAt: '2026-01-01T12:00:00Z', baselineAt: '2025-12-31T12:00:00Z', deltaFiles: 2, deltaBytes: 2048, policyId: 'fixture-included-source-files-v1', coverage: 'fixture' } };
+    fileMetrics: { trackedOrIncludedCount: 23, logicalBytes: 184_320, observedAt: '2026-01-01T12:00:00Z', baselineAt: '2025-12-31T12:00:00Z', baselineFiles: 21, baselineBytes: 182_272, deltaFiles: 2, deltaBytes: 2048, policyId: 'fixture-included-source-files-v1', coverage: 'fixture' } };
 }
 export function fixtureProjects(): Project[] {
   return [
@@ -28,5 +28,5 @@ export function fixtureProjects(): Project[] {
   ];
 }
 export function fixtureWorkers(): Worker[] {
-  return [{ id: 'fixture-worker-1', projectId: 'tada-demo', name: 'RouteValidator · sample', state: 'running', itemId: 'tada-demo:T3-S2', fixture: true, reportedUsage: null }];
+  return [{ id: 'fixture-worker-1', projectId: 'tada-demo', name: 'RouteValidator · sample', state: 'running', itemId: 'tada-demo:T3-S2', source: 'fixture', fixture: true, reportedUsage: null }];
 }

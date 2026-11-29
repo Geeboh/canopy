@@ -1,5 +1,5 @@
 import { invariant, DomainError, type Project, type Worker, type Capability, type DomainEvent } from './contracts.ts';
-import { rollup, readyItems, isVerified, projectSummary } from './progress.ts';
+import { rollup, readyItems, isVerified, prerequisiteSatisfied, projectSummary } from './progress.ts';
 
 export const COMMANDS = [
   { name: 'wbs', invocation: '/wbs', description: 'Open the portfolio or current project.', readOnly: true },
@@ -12,38 +12,131 @@ export const COMMANDS = [
 ] as const;
 export type CommandName = typeof COMMANDS[number]['name'] | 'fix';
 interface Context { mode?: 'fixture' | 'live'; projects: Project[]; workers: Worker[]; capabilities: Capability[]; recentEvents: DomainEvent[] }
+const unavailableSourceStates = new Set(['stale', 'disconnected', 'error', 'unknown', 'unobserved']);
+
 export function executeCommand(context: Context, name: CommandName, input: Record<string, unknown> = {}) {
-  const projects = typeof input.projectId === 'string' ? context.projects.filter(p => p.id === input.projectId) : context.projects;
-  if (input.projectId) invariant(projects.length, 'missing_project', 'Project not found.', 404);
-  const items = projects.flatMap(p => p.items);
-  const matches = typeof input.itemId === 'string' ? items.filter(i => i.id === input.itemId || i.displayId === input.itemId) : [];
+  const projectId = typeof input.projectId === 'string' ? input.projectId : undefined;
+  invariant(name !== 'tree' && name !== 'why' || projectId !== undefined && projectId.length > 0,
+    'project_required', 'tree and why require an explicit projectId.');
+  const projects = projectId !== undefined ? context.projects.filter(project => project.id === projectId) : context.projects;
+  if (projectId !== undefined) invariant(projects.length, 'missing_project', 'Project not found.', 404);
+  const items = projects.flatMap(project => project.items);
+  const matches = typeof input.itemId === 'string'
+    ? items.filter(item => item.id === input.itemId || item.displayId === input.itemId)
+    : [];
   if (['tree', 'why'].includes(name)) invariant(matches.length === 1, 'ambiguous_item', 'Choose one project and an unambiguous item ID.');
   const item = matches[0];
   const result = (() => {
     switch (name) {
-      case 'wbs': return { navigation: input.projectId ? `/project/${encodeURIComponent(String(input.projectId))}` : '/', projects: projects.map(projectSummary) };
+      case 'wbs': return { navigation: projectId ? `/project/${encodeURIComponent(projectId)}` : '/', projects: projects.map(projectSummary) };
       case 'tree': {
-        const project = projects.find(p => p.id === item.projectId)!;
+        const project = projects.find(candidate => candidate.id === item.projectId)!;
         const descendants = new Set([item.id]);
         let changed = true;
-        while (changed) { changed = false; for (const child of project.items) if (child.parentId && descendants.has(child.parentId) && !descendants.has(child.id)) { descendants.add(child.id); changed = true; } }
-        return { items: project.items.filter(i => descendants.has(i.id)), progress: rollup(project.items, item.id) };
+        while (changed) {
+          changed = false;
+          for (const child of project.items) {
+            if (child.parentId && descendants.has(child.parentId) && !descendants.has(child.id)) {
+              descendants.add(child.id);
+              changed = true;
+            }
+          }
+        }
+        return { items: project.items.filter(candidate => descendants.has(candidate.id)), progress: rollup(project.items, item.id) };
       }
       case 'why': {
-        const progress = rollup(projects.find(p => p.id === item.projectId)!.items, item.id);
-        return { itemId: item.id, status: item.status, blocker: item.blocker ?? null, progress,
-        reasons: [item.decomposition !== 'defined' ? 'Scope needs decomposition.' : null,
-          item.observation === 'unobserved' ? 'No source observation is available.' : null,
-          progress.definedLeaves > progress.verifiedLeaves ? `${progress.definedLeaves - progress.verifiedLeaves} defined leaf work items are not verified complete.` : null,
-          progress.scopeGaps ? `${progress.scopeGaps} scope gap(s) remain in this subtree.` : null,
-          progress.unobservedItems ? `${progress.unobservedItems} work item(s) have no observation.` : null,
-          'Accepted completion is unknown: parent acceptance and gate evaluation are not implemented.',
-          item.status === 'done' && !isVerified(item) ? 'Completion lacks current passing evidence.' : null,
-          ...(item.dependsOn ?? []).filter(id => !items.some(i => i.id === id && isVerified(i))).map(id => `Dependency ${id} is not verified complete.`)].filter(Boolean) };
+        const project = projects.find(candidate => candidate.id === item.projectId)!;
+        const progress = rollup(project.items, item.id);
+        const summary = projectSummary(project);
+        const acceptance = item.acceptance;
+        const reasons: string[] = [];
+        if (item.decomposition !== 'defined') reasons.push('Scope needs decomposition.');
+        if (item.observation === 'unobserved') reasons.push('No source observation is available.');
+        if (summary.observation.state !== 'fixture' && summary.observation.state !== 'current') {
+          reasons.push(`Source observation is ${summary.observation.state}; work data is not current.`);
+        }
+        if (progress.definedLeaves > progress.verifiedLeaves) {
+          reasons.push(`${progress.definedLeaves - progress.verifiedLeaves} defined leaf work items are not verified complete.`);
+        }
+        if (progress.scopeGaps) reasons.push(`${progress.scopeGaps} scope gap(s) remain in this subtree.`);
+        if (progress.unobservedItems) reasons.push(`${progress.unobservedItems} work item(s) have no observation.`);
+        if (progress.acceptedComplete === null) reasons.push('Accepted completion is unknown: an authoritative gate or current source observation is missing.');
+        if (progress.acceptedComplete === false) reasons.push('Accepted completion is false: a required gate, descendant, or scope condition is incomplete.');
+        if (acceptance && acceptance.revision !== item.revision) reasons.push('Acceptance fact is stale for the current work revision.');
+        else if (acceptance?.state === 'unknown') reasons.push('Authoritative acceptance is unknown; legacy verification is not used.');
+        else if (acceptance?.state === 'failed') reasons.push('Authoritative acceptance failed.');
+        else if (item.status === 'done' && !isVerified(item)) reasons.push('Completion lacks current passing evidence.');
+        if (item.status === 'cancelled') reasons.push('This work item is cancelled and excluded from active scope.');
+        for (const dependencyId of item.dependsOn ?? []) {
+          if (!prerequisiteSatisfied(project.items, dependencyId)) reasons.push(`Dependency ${dependencyId} is not verified complete.`);
+        }
+        return { itemId: item.id, status: item.status, blocker: item.blocker ?? null, progress, reasons };
       }
-      case 'next': return { recommendations: projects.filter(p => p.sourceMode !== 'unobserved').flatMap(p => readyItems(p.items)).map(i => ({ projectId: i.projectId, itemId: i.id, title: i.title })), unobservedProjectIds: projects.filter(p => p.sourceMode === 'unobserved').map(p => p.id), dispatched: false };
-      case 'workers': return { workers: context.workers.filter(w => projects.some(p => p.id === w.projectId)), unobservedProjectIds: projects.filter(p => p.sourceMode === 'unobserved').map(p => p.id), dataSource: context.mode === 'live' ? 'unobserved' : 'fixture', live: false };
-      case 'changes': return { events: input.projectId ? context.recentEvents.filter(event => event.projectId === input.projectId) : context.recentEvents, includesGlobalEvents: !input.projectId };
+      case 'next': {
+        const recommendations: { projectId: string; itemId: string; title: string }[] = [];
+        const unobservedProjectIds: string[] = [];
+        const sourceGaps: { projectId: string; itemId?: string; state: string; reason: string }[] = [];
+        const explanations: string[] = [];
+        for (const project of projects) {
+          let summary: { observation: { state: string; reason: string }; progress: unknown };
+          try {
+            summary = projectSummary(project);
+          } catch (error) {
+            if (!(error instanceof DomainError)) throw error;
+            sourceGaps.push({ projectId: project.id, state: 'error', reason: error.message });
+            explanations.push(`${project.name}: ${error.message}`);
+            continue;
+          }
+          const state = summary.observation.state;
+          if (state === 'unobserved') {
+            unobservedProjectIds.push(project.id);
+            sourceGaps.push({ projectId: project.id, state, reason: summary.observation.reason });
+            explanations.push(`${project.name}: no authoritative source observation is available.`);
+            continue;
+          }
+          if (state !== 'fixture' && state !== 'current') {
+            sourceGaps.push({ projectId: project.id, state, reason: summary.observation.reason });
+            explanations.push(`${project.name}: source is ${state}; next work is withheld.`);
+            continue;
+          }
+          for (const candidate of project.items) {
+            const candidateState = candidate.sourceStatus?.trim().toLowerCase();
+            if (candidate.observation === 'unobserved' || (candidateState && unavailableSourceStates.has(candidateState))) {
+              sourceGaps.push({
+                projectId: project.id,
+                itemId: candidate.id,
+                state: candidateState ?? 'unobserved',
+                reason: 'Work item observation is not current.',
+              });
+            }
+          }
+          try {
+            for (const candidate of readyItems(project.items)) {
+              recommendations.push({ projectId: candidate.projectId, itemId: candidate.id, title: candidate.title });
+            }
+          } catch (error) {
+            if (!(error instanceof DomainError)) throw error;
+            explanations.push(`${project.name}: ${error.message}`);
+            continue;
+          }
+          if (!project.items.some(candidate => candidate.observation === 'unobserved'
+            || unavailableSourceStates.has(candidate.sourceStatus?.trim().toLowerCase() ?? ''))) {
+            if (!recommendations.some(candidate => candidate.projectId === project.id)) {
+              explanations.push(`${project.name}: no current, unblocked, dependency-ready work.`);
+            }
+          }
+        }
+        return {
+          recommendations,
+          unobservedProjectIds,
+          sourceGaps,
+          sourceGapProjectIds: [...new Set(sourceGaps.map(gap => gap.projectId))],
+          explanations,
+          dispatched: false,
+        };
+      }
+      case 'workers': return { workers: context.workers.filter(worker => projects.some(project => project.id === worker.projectId)), unobservedProjectIds: projects.filter(project => project.sourceMode === 'unobserved').map(project => project.id), dataSource: context.mode === 'live' ? 'unobserved' : 'fixture', live: false };
+      case 'changes': return { events: projectId ? context.recentEvents.filter(event => event.projectId === projectId) : context.recentEvents, includesGlobalEvents: !projectId };
       case 'doctor': return { capabilities: context.capabilities, checks: projects.map(projectSummary), mutated: false };
       case 'fix': invariant(input.dryRun === true, 'unsupported', 'Only the proposed fix dry-run is available. No repair is executed.', 501); return { proposed: true, dryRun: true, changes: [], blockers: ['A qualified source adapter is required before proposing or executing repairs.'], mutated: false };
       default: throw new DomainError('unknown_command', 'Unknown command.');

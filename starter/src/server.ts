@@ -36,6 +36,12 @@ async function jsonBody(req: IncomingMessage) {
   try { return objectInput(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
   catch (error) { if (error instanceof DomainError) throw error; throw new DomainError('invalid_json', 'Request body is not valid JSON.'); }
 }
+export interface LifecycleProvider {
+  status(): unknown | Promise<unknown>;
+  plan(action: LifecycleAction, expectedRevision: number): unknown | Promise<unknown>;
+  stage(planId: string, expectedRevision: number): unknown | Promise<unknown>;
+  apply(planId: string, expectedRevision: number): unknown | Promise<unknown>;
+}
 function headers(res: ServerResponse) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -47,9 +53,26 @@ function json(res: ServerResponse, data: unknown, status = 200) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(data));
 }
+export interface MutationScheduler {
+  run<T>(action: () => T | Promise<T>): Promise<T>;
+  wait(): Promise<void>;
+}
+export function createMutationScheduler(): MutationScheduler {
+  let queue: Promise<unknown> = Promise.resolve();
+  return {
+    run<T>(action: () => T | Promise<T>): Promise<T> {
+      const next = queue.then(() => action(), () => action());
+      queue = next.then(() => undefined, () => undefined);
+      return next;
+    },
+    wait(): Promise<void> {
+      return queue.then(() => undefined, () => undefined);
+    },
+  };
+}
 
 /** Loopback owner service. Remote access requires a separate authenticated transport. */
-export async function startServer(options: { journal: EventJournal; port?: number; auth?: OwnerAuth } & AppOptions) {
+export async function startServer(options: { journal: EventJournal; port?: number; auth?: OwnerAuth; scheduler?: MutationScheduler; lifecycle?: LifecycleProvider } & AppOptions) {
   const journal = options.journal;
   invariant(options.mode !== 'live' || options.auth, 'authentication_required', 'The live service requires persistent owner authentication.', 500);
   let app = new CanopyApp(journal, options);
@@ -57,17 +80,13 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
   let bootstrapSecret: string | null = null;
   const ownerSecret = options.auth ? '' : randomBytes(32).toString('hex');
   const streams = new Set<ServerResponse>();
-  let queue: Promise<unknown> = Promise.resolve();
-  const serialized = <T>(fn: () => Promise<T>) => {
-    const next = queue.then(fn, fn);
-    queue = next.catch(() => undefined);
-    return next;
-  };
-  const mutate = async (type: string, action: () => unknown | Promise<unknown>, projectId?: string) => {
+  const scheduler = options.scheduler ?? createMutationScheduler();
+  const lifecycle = options.lifecycle;
+  const mutate = async (type: string, action: () => unknown | Promise<unknown>, projectId?: string, shouldCommit: (result: unknown) => boolean = () => true, payload: (result: unknown) => unknown = result => result) => {
     const result = await action();
-    try { app.commit(type, result, projectId); }
+    if (!shouldCommit(result)) return result;
+    try { app.commit(type, payload(result), projectId); }
     catch {
-      // All filesystem operations are reads. Roll memory back to the last committed snapshot.
       app = new CanopyApp(journal, options);
       throw new DomainError('persistence_failed', 'The change could not be saved. Reload the dashboard before retrying.', 500);
     }
@@ -119,7 +138,7 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
       }
       if (req.method === 'GET' && url.pathname === '/api/v1/events') {
         invariant(streams.size < 64, 'stream_limit', 'Too many event streams are open.', 429);
-        await queue;
+        await scheduler.wait();
         invariant(authorized(), 'owner_session_required', 'Open a new owner link from the Canopy launcher.', 401);
         const cursor = typeof req.headers['last-event-id'] === 'string' ? req.headers['last-event-id'] : url.searchParams.get('after') ?? journal.cursor();
         invariant(cursor.length <= 256, 'invalid_cursor', 'Invalid event cursor.');
@@ -152,13 +171,14 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
         return;
       }
       if (req.method === 'GET' && url.pathname.startsWith('/api/v1/')) {
-        await queue;
+        await scheduler.wait();
         switch (url.pathname) {
           case '/api/v1/snapshot': json(res, app.snapshot()); return;
           case '/api/v1/imports/roots': json(res, { roots: app.imports.listRoots() }); return;
           case '/api/v1/imports/browse': json(res, await app.imports.browse(string(url.searchParams.get('rootId'), 'Root ID'), url.searchParams.get('relativePath') ?? '.')); return;
-          case '/api/v1/lifecycle/status': json(res, app.lifecycleStatus()); return;
+          case '/api/v1/lifecycle/status': json(res, lifecycle ? await lifecycle.status() : app.lifecycleStatus()); return;
         }
+        if (url.pathname === '/api/v1/commands') { json(res, { commands: COMMANDS }); return; }
         if (url.pathname.startsWith('/api/v1/settings/')) {
           json(res, app.settings.read(scope(decodeURIComponent(url.pathname.slice('/api/v1/settings/'.length))))); return;
         }
@@ -166,9 +186,18 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
       }
       if (mutating) {
         const body = await jsonBody(req);
-        const result = await serialized(async () => {
+        const result = await scheduler.run(async () => {
           const p = url.pathname;
-          if (p.startsWith('/api/v1/lifecycle/') || p.startsWith('/api/v1/fixture/')) invariant(app.mode === 'fixture', 'unsupported', 'This live installation does not support simulated lifecycle or work operations.', 501);
+          if (p.startsWith('/api/v1/lifecycle/')) invariant(app.mode === 'fixture' || lifecycle, 'unsupported', 'This live installation has no authorized lifecycle provider.', 501);
+          if (p.startsWith('/api/v1/fixture/')) invariant(app.mode === 'fixture', 'unsupported', 'This live installation does not support simulated lifecycle or work operations.', 501);
+          const metadataRoute = /^\/api\/v1\/projects\/([a-zA-Z0-9._-]+)\/metadata$/.exec(p);
+          if (req.method === 'POST' && metadataRoute) {
+            return mutate('project.metadata-refreshed', () => app.imports.refreshMetadata(metadataRoute[1]), metadataRoute[1]);
+          }
+          const projectRoute = /^\/api\/v1\/projects\/([a-zA-Z0-9._-]+)$/.exec(p);
+          if (req.method === 'PATCH' && projectRoute) {
+            return mutate('project.updated', () => app.updateProject(projectRoute[1], objectInput(body.changes)), projectRoute[1]);
+          }
           if (req.method === 'PATCH' && p.startsWith('/api/v1/settings/')) {
             const selected = scope(decodeURIComponent(p.slice('/api/v1/settings/'.length)));
             const globalRevision = selected === 'global' && body.expectedGlobalRevision === undefined ? undefined : revision(body.expectedGlobalRevision);
@@ -203,9 +232,9 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
               app.settings.ensure(`project:${project.id}`);
               return project;
             });
-            case '/api/v1/lifecycle/plan': return mutate('lifecycle.plan-simulated', () => app.lifecycle.plan(string(body.action, 'Action') as LifecycleAction, revision(body.expectedRevision)));
-            case '/api/v1/lifecycle/stage': return mutate('lifecycle.stage-simulated', () => app.lifecycle.stage(string(body.planId, 'Plan ID'), revision(body.expectedRevision)));
-            case '/api/v1/lifecycle/apply': return mutate('lifecycle.apply-simulated', () => app.lifecycle.apply(string(body.planId, 'Plan ID'), revision(body.expectedRevision)));
+          case '/api/v1/lifecycle/plan': return mutate(lifecycle ? 'lifecycle.plan' : 'lifecycle.plan-simulated', () => lifecycle ? lifecycle.plan(string(body.action, 'Action') as LifecycleAction, revision(body.expectedRevision)) : app.lifecycle.plan(string(body.action, 'Action') as LifecycleAction, revision(body.expectedRevision)));
+          case '/api/v1/lifecycle/stage': return mutate(lifecycle ? 'lifecycle.stage' : 'lifecycle.stage-simulated', () => lifecycle ? lifecycle.stage(string(body.planId, 'Plan ID'), revision(body.expectedRevision)) : app.lifecycle.stage(string(body.planId, 'Plan ID'), revision(body.expectedRevision)));
+          case '/api/v1/lifecycle/apply': return mutate(lifecycle ? 'lifecycle.apply' : 'lifecycle.apply-simulated', () => lifecycle ? lifecycle.apply(string(body.planId, 'Plan ID'), revision(body.expectedRevision)) : app.lifecycle.apply(string(body.planId, 'Plan ID'), revision(body.expectedRevision)));
             case '/api/v1/fixture/advance': return mutate('fixture.work-verified', () => app.advanceFixture(), 'tada-demo');
           }
           const rootRoute = /^\/api\/v1\/setup\/roots\/([a-zA-Z0-9-]+)\/(approve|disable)$/.exec(p);
@@ -266,6 +295,6 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
     async close() {
       for (const stream of streams) stream.end();
       await new Promise<void>((resolve, reject) => { server.close(error => error ? reject(error) : resolve()); server.closeAllConnections(); });
-      await queue;
+      await scheduler.wait();
     } };
 }

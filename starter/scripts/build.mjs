@@ -31,9 +31,11 @@ await Promise.all(assets.map(async ([source, destination]) => {
   await cp(path.join(root, source), target);
 }));
 const sourcePackage = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+const omp = { ...sourcePackage.omp, extensions: ['./starter/src/extension.js'] };
 await writeFile(path.join(dist, 'package.json'), JSON.stringify({
-  name: sourcePackage.name, version: sourcePackage.version, type: 'module', private: true,
-  engines: sourcePackage.engines, bin: { canopy: 'starter/src/cli.js' }, scripts: { start: 'node starter/src/main.js' },
+  name: sourcePackage.name, version: sourcePackage.version, description: sourcePackage.description,
+  type: 'module', engines: sourcePackage.engines, bin: { canopy: 'starter/src/cli.js' }, omp,
+  scripts: { start: 'node starter/src/main.js' },
 }, null, 2) + '\n');
 const files = [];
 async function inventory(directory) {

@@ -1,5 +1,15 @@
+import type { SourceCriterion, SourceEvidence, SourceObservation } from './source-contracts.ts';
+
 /** Proposed Canopy contracts. They are NOT claims about installed OMP APIs. */
-export type WorkStatus = 'pending' | 'active' | 'blocked' | 'done' | 'cancelled';
+export type WorkStatus = 'pending' | 'active' | 'blocked' | 'review' | 'done' | 'cancelled';
+export interface AcceptanceFact {
+  state: 'passed' | 'failed' | 'unknown' | 'not-required';
+  revision: number;
+  sourceId: string;
+  criterionIds: string[];
+  evidenceIds: string[];
+  reasons: string[];
+}
 export interface WorkItem {
   id: string;
   displayId: string;
@@ -15,6 +25,10 @@ export interface WorkItem {
   verification?: { state: 'passed' | 'failed' | 'unverified'; evidenceIds: string[]; scopeRevision: number };
   dependsOn?: string[];
   blocker?: string;
+  sourceId?: string;
+  sourceStatus?: string;
+  contract?: string;
+  acceptance?: AcceptanceFact;
 }
 export interface Progress {
   definedLeaves: number;
@@ -26,20 +40,25 @@ export interface Progress {
   knownScopePercent: number | null;
   overallPercent: number | null;
   allKnownLeavesVerified: boolean;
-  acceptedComplete: null;
+  acceptedComplete: boolean | null;
   milestoneCount: number;
   basis: 'verified-defined-leaves';
 }
 export interface Project {
   id: string;
   name: string;
-  sourceMode: 'fixture' | 'unobserved';
+  sourceMode: 'fixture' | 'unobserved' | 'live';
   sourceLabel: string;
   items: WorkItem[];
   rootId?: string;
   directoryIdentity?: string;
   relativePath?: string;
   metadata?: ProjectMetadata;
+  criteria?: SourceCriterion[];
+  evidence?: SourceEvidence[];
+  sources?: SourceObservation[];
+  sourceOrigins?: Record<string, Record<string, string>>;
+  workers?: Worker[];
 }
 /** Administrative lifecycle and ownership are separate from observed task activity. */
 export interface ProjectMetadata {
@@ -62,11 +81,38 @@ export interface ProjectMetadata {
     logicalBytes: number;
     observedAt: string;
     baselineAt: string | null;
+    baselineFiles: number | null;
+    baselineBytes: number | null;
     deltaFiles: number | null;
     deltaBytes: number | null;
     policyId: string;
     coverage: 'fixture' | 'complete' | 'partial';
   };
+}
+export interface WorkerUsageReceipt {
+  receiptId: string;
+  workerId: string;
+  sourceId: string;
+  observedAt: string;
+  periodStart: string | null;
+  periodEnd: string | null;
+  tokensIn: number | null;
+  tokensOut: number | null;
+  cost: number | null;
+  currency: string | null;
+  coverage: 'complete' | 'partial' | 'unknown';
+}
+export interface UsageSummary {
+  state: 'observed' | 'fixture' | 'unknown';
+  receiptCount: number;
+  sourceIds: string[];
+  periodStart: string | null;
+  periodEnd: string | null;
+  tokensIn: number | null;
+  tokensOut: number | null;
+  cost: number | null;
+  currency: string | null;
+  coverage: 'complete' | 'partial' | 'unknown';
 }
 export interface Worker {
   id: string;
@@ -74,8 +120,9 @@ export interface Worker {
   name: string;
   state: 'running' | 'idle' | 'parked' | 'aborted' | 'unknown';
   itemId: string | null;
-  fixture: true;
-  reportedUsage: null;
+  source: 'observed' | 'fixture' | 'unavailable';
+  fixture: boolean;
+  reportedUsage: WorkerUsageReceipt | null;
 }
 export interface Capability {
   id: string;

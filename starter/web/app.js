@@ -7,14 +7,16 @@ const dialog = document.querySelector('#review');
 let snapshot, stream, scopeId = 'global', selectedRoot = '', relativePath = '.';
 let view = location.pathname.startsWith('/project/') ? 'project' : 'portfolio';
 let projectId = location.pathname.startsWith('/project/') ? decodeURIComponent(location.pathname.slice(9)) : null;
+const projectTabs = new Map();
+const selectedItems = new Map();
+let commandCatalog = [];
 const expanded = new Map();
 let rendering = 0;
-
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
     if (key === 'class') node.className = value;
-    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if (key.startsWith('on')) node.addEventListener(key.slice(2).toLowerCase(), value);
     else if (key === 'text') node.textContent = value;
     else if (key in node && !key.startsWith('aria')) node[key] = value;
     else node.setAttribute(key, value);
@@ -40,7 +42,7 @@ async function api(path, body, method = 'POST') {
   if (!response.ok) throw new Error(data.error?.message ?? `Request failed (${response.status}).`);
   return data;
 }
-async function refresh(draw = true) { snapshot = await api('/snapshot'); if (draw) await render(); }
+async function refresh(draw = true) { [snapshot, commandCatalog] = await Promise.all([api('/snapshot'), api('/commands').then(data => data.commands ?? []).catch(() => [])]); if (draw) await render(); }
 function go(next, id = null) {
   view = next; projectId = id;
   history.pushState({}, '', next === 'project' ? '/project/' + encodeURIComponent(id) : '/');
@@ -67,6 +69,7 @@ function portfolio() {
   if (!snapshot.projects.length && snapshot.setup.state === 'ready') main.append(el('p', { class: 'empty' }, 'Your portfolio is ready. Import your first project when you choose.'));
   if (snapshot.setup.state !== 'ready') main.append(el('section', { class: 'panel' }, el('h2', {}, 'Finish local setup'),
     el('p', {}, 'Approve a base folder, then import a project or choose to skip. Project records survive a global configuration reset.'), button('Continue setup', () => go('setup'), 'primary')));
+  const table = el('div', { class: 'panel table-scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Project'), el('th', {}, 'Owner'), el('th', {}, 'State'), el('th', {}, 'Progress'), el('th', {}, 'Action'))), el('tbody', ...snapshot.projects.map(project => el('tr', {}, el('td', {}, project.name), el('td', {}, project.metadata?.owner ?? 'Unassigned'), el('td', {}, project.metadata?.lifecycleState ?? 'Unknown'), el('td', {}, project.progress?.knownScopePercent === null || !project.progress ? 'Unknown' : `${Math.round(project.progress.knownScopePercent)}%`), el('td', {}, button('Open project →', () => go('project', project.id), 'primary')))))));
   const cards = el('div', { class: 'cards' });
   for (const project of snapshot.projects) {
     cards.append(el('article', { class: 'card' }, el('span', { class: 'badge' }, project.sourceMode === 'fixture' ? 'SAMPLE PROJECT' : 'UNOBSERVED'),
@@ -74,37 +77,98 @@ function portfolio() {
       el('div', { class: 'metric-grid' }, metric('Files', project.metadata?.fileMetrics?.trackedOrIncludedCount), metric('Logical bytes', project.metadata?.fileMetrics?.logicalBytes), metric('Last push', project.metadata?.git?.lastPushAt)),
       button('Open project →', () => go('project', project.id), 'primary')));
   }
-  main.append(cards);
+  main.append(snapshot.preferences?.['layout.projectIndexView'] === 'table' ? table : cards);
 }
 function workRow(item, items, depth = 0) {
   const children = items.filter(child => child.parentId === item.id);
   const contents = [el('code', {}, item.displayId), el('span', { class: 'item-title' }, item.title), el('span', { class: 'status status-' + item.status }, item.status),
     item.decomposition !== 'defined' ? el('span', { class: 'status' }, 'needs breakdown') : null,
+    button('Inspect', () => { selectedItems.set(projectId, item.id); projectTab('inspector'); }),
     button('Why', async () => { const data = await api('/commands', { name: 'why', input: { projectId, itemId: item.id } }); review('Why this work is incomplete', data.result, 'Close', async () => {}); })];
   if (!children.length) return el('div', { class: 'leaf' }, ...contents);
   const node = el('details', { open: expanded.has(item.id) ? expanded.get(item.id) : depth < 2 }, el('summary', {}, ...contents), ...children.map(child => workRow(child, items, depth + 1)));
   node.addEventListener('toggle', () => expanded.set(item.id, node.open));
   return node;
 }
-function project() {
-  const current = snapshot.projects.find(p => p.id === projectId);
-  if (!current) { heading('Project not found', 'Return to the main project index.'); main.append(button('All projects', () => go('portfolio'))); return; }
-  heading(current.name, current.sourceLabel);
-  main.append(el('div', { class: 'toolbar' }, button('← All projects', () => go('portfolio')), button('Project settings', () => { scopeId = `project:${projectId}`; go('settings', projectId); }),
-    button('Next ready work', () => command('next')), button('Workers', () => command('workers')), button('Project changes', () => command('changes'))));
+function projectTab(tab) { projectTabs.set(projectId, tab); render().catch(error => notify(error.message)); }
+function projectNav(current) {
+  const tabs = [['overview', 'Overview'], ['wbs', 'WBS'], ['inspector', 'Inspector'], ['map', 'Work map'], ['readiness', 'Readiness'], ['workers', 'Workers'], ['usage', 'Usage'], ['history', 'History']];
+  return el('nav', { class: 'project-tabs', 'aria-label': 'Project views' }, ...tabs.map(([tab, label]) => el('button', { type: 'button', 'aria-current': (projectTabs.get(current.id) ?? 'overview') === tab ? 'page' : 'false', onClick: () => projectTab(tab) }, label)));
+}
+function projectOverview(current) {
   const m = current.metadata;
-  main.append(el('div', { class: 'split' }, el('section', { class: 'panel' }, el('h2', {}, 'Known work'), progress(current)),
-    el('section', { class: 'panel' }, el('h2', {}, 'Project overview'), el('dl', {},
-      el('dt', {}, 'Owner'), el('dd', {}, m?.owner ?? 'Unassigned'), el('dt', {}, 'Project state'), el('dd', {}, m?.lifecycleState ?? 'Unknown'),
-      el('dt', {}, 'Branch / commit'), el('dd', {}, m?.git ? `${m.git.branch ?? 'Unknown'} / ${m.git.head ?? 'Unknown'}` : 'Unknown'),
-      el('dt', {}, 'Last commit'), el('dd', {}, m?.git?.lastCommitAt ?? 'Unknown'), el('dt', {}, 'Last push'), el('dd', {}, m?.git?.lastPushAt ?? 'Unknown; no provider event'),
-      el('dt', {}, 'Last metadata update'), el('dd', {}, m?.lastUpdateAt ?? 'Unknown'), el('dt', {}, 'Files / logical bytes'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.trackedOrIncludedCount} / ${m.fileMetrics.logicalBytes}` : 'Unknown'),
-      el('dt', {}, 'Change since baseline'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.deltaFiles ?? 'Unknown'} files; ${m.fileMetrics.deltaBytes ?? 'Unknown'} bytes (${m.fileMetrics.baselineAt ?? 'no baseline'})` : 'Unknown')))));
+  const owner = el('input', { type: 'text', value: m?.owner ?? '', 'aria-label': 'Project owner' });
+  const name = el('input', { type: 'text', value: current.name, 'aria-label': 'Project name' });
+  const lifecycle = el('select', { 'aria-label': 'Project lifecycle' }, ...['active', 'paused', 'archived'].map(value => el('option', { value, selected: value === m?.lifecycleState }, value)));
+  return el('div', { class: 'stack' },
+    el('div', { class: 'split' }, el('section', { class: 'panel' }, el('h2', {}, 'Known work'), progress(current)),
+      el('section', { class: 'panel' }, el('h2', {}, 'Project overview'), el('dl', {},
+        el('dt', {}, 'Owner'), el('dd', {}, m?.owner ?? 'Unassigned'), el('dt', {}, 'Project state'), el('dd', {}, m?.lifecycleState ?? 'Unknown'),
+        el('dt', {}, 'Source'), el('dd', {}, current.sourceLabel), el('dt', {}, 'Observation'), el('dd', {}, current.sources?.map(source => `${source.sessionId} · ${source.state}`).join(', ') || 'Unknown'),
+        el('dt', {}, 'Branch / commit'), el('dd', {}, m?.git ? `${m.git.branch ?? 'Unknown'} / ${m.git.head ?? 'Unknown'}` : 'Unknown'),
+        el('dt', {}, 'Last commit'), el('dd', {}, m?.git?.lastCommitAt ?? 'Unknown'), el('dt', {}, 'Last push'), el('dd', {}, m?.git?.lastPushAt ?? 'Unknown; no provider event'),
+        el('dt', {}, 'Files / logical bytes'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.trackedOrIncludedCount} / ${m.fileMetrics.logicalBytes}` : 'Unknown'),
+        el('dt', {}, 'Coverage / baseline'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.coverage} / ${m.fileMetrics.baselineAt ?? 'Unknown'}` : 'Unknown'),
+        el('dt', {}, 'Change since baseline'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.deltaFiles ?? 'Unknown'} files; ${m.fileMetrics.deltaBytes ?? 'Unknown'} bytes` : 'Unknown')))),
+    el('section', { class: 'panel' }, el('h2', {}, 'Edit project identity'), el('p', { class: 'muted' }, 'Administrative fields stay separate from observed work and Git facts.'),
+      el('label', { class: 'form-row' }, 'Name', name), el('label', { class: 'form-row' }, 'Owner', owner), el('label', { class: 'form-row' }, 'Lifecycle', lifecycle),
+      el('div', { class: 'toolbar' }, button('Save project details', async () => { await api(`/projects/${encodeURIComponent(current.id)}`, { changes: { name: name.value, owner: owner.value || null, lifecycleState: lifecycle.value } }, 'PATCH'); await refresh(); notify('Project details saved.'); }, 'primary'),
+        button('Refresh footprint', async () => { await api(`/projects/${encodeURIComponent(current.id)}/metadata`, {}); await refresh(); notify('Footprint refreshed.'); }))));
+}
+function projectWbs(current) {
   const tree = el('section', { class: 'panel wbs', 'aria-label': 'Work breakdown' }, el('h2', {}, 'Work breakdown'));
   if (current.sourceMode === 'unobserved') tree.append(el('p', {}, 'No task observation is available. An empty imported view is not evidence of zero tasks or completed work.'));
   else for (const item of current.items.filter(i => i.parentId === null)) tree.append(workRow(item, current.items));
-  main.append(tree);
-  if (current.id === 'tada-demo') main.append(button('Simulate one verified fixture step', async () => { const result = await api('/fixture/advance', {}); notify(result.message); await refresh(); }));
+  if (current.id === 'tada-demo') tree.append(button('Simulate one verified fixture step', async () => { const result = await api('/fixture/advance', {}); notify(result.message); await refresh(); }));
+  return tree;
+}
+function projectInspector(current) {
+  const selected = selectedItems.get(current.id) ?? current.items[0]?.id;
+  const item = current.items.find(candidate => candidate.id === selected);
+  if (!item) return el('section', { class: 'panel' }, el('h2', {}, 'Inspector'), el('p', {}, 'No observed work item is available.'));
+  return el('section', { class: 'panel inspector' }, el('h2', {}, 'Inspector'), el('p', { class: 'eyebrow' }, item.displayId), el('h3', {}, item.title),
+    el('dl', {}, el('dt', {}, 'Status'), el('dd', {}, item.status), el('dt', {}, 'Observation'), el('dd', {}, item.observation), el('dt', {}, 'Decomposition'), el('dd', {}, item.decomposition),
+      el('dt', {}, 'Acceptance'), el('dd', {}, item.acceptance?.state ?? 'Unknown'), el('dt', {}, 'Evidence'), el('dd', {}, item.acceptance?.evidenceIds?.join(', ') || 'Unknown'),
+      el('dt', {}, 'Dependencies'), el('dd', {}, item.dependsOn?.join(', ') || 'None')),
+    button('Why this state', () => command('why', { itemId: item.id })));
+}
+function projectMap(current) {
+  const rows = current.items.filter(item => item.dependsOn?.length || item.parentId);
+  return el('section', { class: 'panel' }, el('h2', {}, 'Work map'), rows.length ? el('div', { class: 'map-list' }, ...rows.map(item => el('article', { class: 'map-node' }, el('strong', {}, item.displayId), el('span', {}, item.title), el('small', {}, `Depends on ${item.dependsOn?.join(', ') || 'parent scope'}`)))) : el('p', {}, 'No hierarchy or dependency edges are observed.'));
+}
+function projectReadiness(current) {
+  return el('section', { class: 'panel' }, el('h2', {}, 'Readiness'), el('p', {}, 'Next-work recommendations require a current authoritative source and verified prerequisites.'),
+    el('p', { class: 'muted' }, current.progress?.acceptedComplete === true ? 'Accepted completion is verified.' : 'Accepted completion is not established.'),
+    button('Explain next work', () => command('next')), button('Explain readiness', () => command('readiness')));
+}
+function projectWorkers(current) {
+  const workers = snapshot.workers.filter(worker => worker.projectId === current.id);
+  return el('section', { class: 'panel' }, el('h2', {}, 'Workers'), workers.length ? workers.map(worker => el('div', { class: 'form-row' }, el('strong', {}, worker.name), el('span', {}, `${worker.state} · ${worker.itemId ?? 'no selected item'} · ${worker.source}`))) : el('p', {}, snapshot.mode === 'fixture' ? 'No sample worker is assigned to this project.' : 'Worker observations are unavailable until the supported OMP capability is installed.'));
+}
+function projectUsage() {
+  const usage = snapshot.usage;
+  if (!usage || usage.state === 'unknown') return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', {}, 'Usage is unknown.'), el('p', { class: 'muted' }, 'Canopy never converts missing worker or session usage into zero.'));
+  return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', { class: 'muted' }, `${usage.receiptCount} receipts · ${usage.coverage} coverage · ${usage.periodStart ?? 'unknown period'} to ${usage.periodEnd ?? 'unknown period'}`),
+    el('div', { class: 'metric-grid' }, metric('Tokens in', usage.tokensIn), metric('Tokens out', usage.tokensOut), metric('Cost', usage.cost === null ? 'Unknown' : `${usage.cost} ${usage.currency ?? ''}`)));
+}
+async function projectHistory(current) {
+  const result = await api('/commands', { name: 'changes', input: { projectId: current.id } });
+  return el('section', { class: 'panel' }, el('h2', {}, 'History'), result.result.events.length ? result.result.events.map(event => el('details', {}, el('summary', {}, `${event.type} · ${event.occurredAt}`), el('pre', {}, JSON.stringify(event, null, 2)))) : el('p', {}, 'No project changes have been committed.'));
+}
+async function project() {
+  const current = snapshot.projects.find(p => p.id === projectId);
+  if (!current) { heading('Project not found', 'Return to the main project index.'); main.append(button('All projects', () => go('portfolio'))); return; }
+  const tab = projectTabs.get(current.id) ?? 'overview';
+  heading(current.name, current.sourceLabel);
+  main.append(el('div', { class: 'toolbar' }, button('← All projects', () => go('portfolio')), button('Project settings', () => { scopeId = `project:${projectId}`; go('settings', projectId); }), button('Command palette', commandPalette)), projectNav(current));
+  if (tab === 'overview') main.append(projectOverview(current));
+  if (tab === 'wbs') main.append(projectWbs(current));
+  if (tab === 'inspector') main.append(projectInspector(current));
+  if (tab === 'map') main.append(projectMap(current));
+  if (tab === 'readiness') main.append(projectReadiness(current));
+  if (tab === 'workers') main.append(projectWorkers(current));
+  if (tab === 'usage') main.append(projectUsage());
+  if (tab === 'history') main.append(await projectHistory(current));
 }
 async function command(name, input = {}) {
   const result = await api('/commands', { name, input: { ...(projectId ? { projectId } : {}), ...input } });
@@ -202,19 +266,43 @@ async function activity() {
   for (const event of result.result.events) panel.append(el('details', {}, el('summary', {}, `${event.type} · ${event.projectId ?? 'global'} · ${event.occurredAt}`), el('pre', {}, JSON.stringify(event, null, 2))));
   main.append(panel);
 }
+async function lifecycleAction(action, status) {
+  const plan = await api('/lifecycle/plan', { action, expectedRevision: status.revision });
+  review(`Review global ${action}`, plan, action === 'update' ? 'Stage and apply update' : 'Disable and uninstall', async () => {
+    const staged = await api('/lifecycle/stage', { planId: plan.planId, expectedRevision: plan.expectedRevision });
+    const result = await api('/lifecycle/apply', { planId: plan.planId, expectedRevision: staged.expectedRevision });
+    notify(result.message ?? 'Lifecycle action accepted. The service will restart.');
+  });
+}
 async function doctor() {
   const generation = rendering;
-  heading('Doctor', 'Diagnosis is read-only. Proposed fixes are a dry run; this starter cannot repair OMP or project task data.');
+  heading('Doctor', 'Diagnosis is read-only. Safe root reapproval uses the same identity and revision checks as Setup.');
   const data = await api('/commands', { name: 'doctor', input: {} });
   if (generation !== rendering) return;
-  main.append(el('section', { class: 'panel' }, ...snapshot.capabilities.map(c => el('div', { class: 'form-row' }, el('strong', {}, `${c.id} · ${c.state}`), el('span', { class: 'muted' }, c.reason)))),
+  const unavailableRoots = snapshot.roots.filter(root => root.available === false);
+  const rootPanel = el('section', { class: 'panel' }, el('h2', {}, 'Approved roots needing attention'));
+  if (!unavailableRoots.length) rootPanel.append(el('p', { class: 'muted' }, 'No approved root is currently unavailable.'));
+  for (const root of unavailableRoots) rootPanel.append(el('div', { class: 'form-row' }, el('strong', {}, root.label), el('code', {}, root.displayPath), el('span', { class: 'muted' }, 'Identity or access must be rechecked.'), button('Reapprove folder', async () => { await api(`/setup/roots/${root.id}/approve`, { expectedRevision: root.revision }); await refresh(); notify('Root reapproved after identity checks.'); }, 'primary')));
+  main.append(rootPanel, el('section', { class: 'panel' }, ...snapshot.capabilities.map(c => el('div', { class: 'form-row' }, el('strong', {}, `${c.id} · ${c.state}`), el('span', { class: 'muted' }, c.reason)))),
     button('Show proposed fix dry-run', () => command('fix', { dryRun: true })), el('details', { class: 'panel' }, el('summary', {}, 'Diagnostic response'), el('pre', {}, JSON.stringify(data, null, 2))));
 }
-function lifecycle() {
-  const status = snapshot.lifecycle;
+function commandPalette() {
+  dialog.replaceChildren(el('h2', { id: 'review-title' }, 'Command palette'), el('p', {}, 'These actions use the same command registry as the service API.'), el('div', { class: 'stack' }, ...commandCatalog.map(entry => button('/wbs ' + entry.name, async () => { dialog.close(); await command(entry.name); }))));
+  dialog.showModal();
+}
+async function lifecycle() {
+  const status = snapshot.mode === 'fixture' ? snapshot.lifecycle : await api('/lifecycle/status');
   if (!status.simulated) {
+    const activation = status.activation;
+    const activationPanel = activation ? el('section', { class: 'panel' }, el('h2', {}, 'Activation status'), el('p', {}, `Phase: ${activation.phase}`),
+      activation.receipt ? el('dl', {}, el('dt', {}, 'Outcome'), el('dd', {}, activation.receipt.status), el('dt', {}, 'Restart required'), el('dd', {}, activation.receipt.restartRequired ? 'Yes' : 'No'), el('dt', {}, 'Recovery material'), el('dd', {}, activation.receipt.backup ? 'Retained in the owner state directory' : 'None'), el('dt', {}, 'Occurred'), el('dd', {}, activation.receipt.occurredAt)) : el('p', { class: 'muted' }, 'Health verification is still pending.'),
+      activation.error ? el('p', { class: 'error' }, activation.error) : null) : null;
     heading('One global installation', `Installed version: ${status.installedVersion}. Projects share this service.`);
-    main.append(el('section', { class: 'panel' }, el('h2', {}, 'Installation capabilities'), el('p', {}, status.realProvider.reason)));
+    main.append(el('section', { class: 'panel' }, el('h2', {}, status.updateAvailable ? 'Verified update available' : 'Installation is current'),
+      el('p', {}, `Installed: ${status.installedVersion} · candidate: ${status.availableVersion ?? 'none'}`),
+      el('p', { class: 'muted' }, status.realProvider.reason),
+      el('div', { class: 'toolbar' }, status.updateAvailable ? button('Review update', () => lifecycleAction('update', status), 'primary') : null, button('Review uninstall', () => lifecycleAction('uninstall', status), 'danger'), button('Review asset purge', () => lifecycleAction('purge', status), 'danger'))),
+    activationPanel ?? el('section', { class: 'panel' }, el('h2', {}, 'Activation status'), el('p', { class: 'muted' }, 'No lifecycle activation is pending or recorded.')));
     return;
   }
   heading('One global installation', 'All lifecycle actions below are simulations. They never download packages, register extensions, launch commands, or remove files.');
@@ -234,6 +322,8 @@ function lifecycle() {
 async function render() {
   if (!snapshot) return;
   const fixture = snapshot.mode === 'fixture';
+  const theme = snapshot.preferences?.['appearance.theme'];
+  document.documentElement.dataset.theme = theme === 'light' || theme === 'dark' ? theme : 'system';
   document.querySelector('#mode-label').textContent = fixture ? 'FIXTURE STARTER' : 'GLOBAL INSTALLATION';
   document.querySelector('#mode-notice').textContent = fixture ? 'Sample work and workers. Settings, registration and events are real.' : 'Local owner access. Work and usage stay unknown until an authoritative source reports them.';
   document.querySelector('#mode-footer').textContent = fixture ? 'Fixture mode. No OMP or package lifecycle operation is simulated as real.' : 'One global Canopy service. Importing projects never installs project-local packages.';
@@ -242,12 +332,12 @@ async function render() {
   main.replaceChildren();
   for (const node of document.querySelectorAll('nav button')) node.setAttribute('aria-current', node.dataset.view === view ? 'page' : 'false');
   switch (view) {
-    case 'project': project(); break;
+    case 'project': await project(); break;
     case 'setup': await setup(); break;
     case 'settings': await settings(); break;
     case 'activity': await activity(); break;
     case 'doctor': await doctor(); break;
-    case 'lifecycle': lifecycle(); break;
+    case 'lifecycle': await lifecycle(); break;
     default: portfolio();
   }
 }

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { invariant } from './contracts.ts';
-export type LifecycleAction = 'install' | 'update' | 'uninstall';
+export type LifecycleAction = 'install' | 'update' | 'uninstall' | 'purge';
 export interface LifecycleState { mode: 'fixture'; installedVersion: string | null; availableVersion: string; revision: number; lastReceipt: unknown }
 interface Plan { planId: string; action: LifecycleAction; status: 'planned' | 'staged' | 'applied'; expectedRevision: number; expiresAt: number }
 export class FixtureLifecycle {

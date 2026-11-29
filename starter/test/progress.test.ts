@@ -129,7 +129,6 @@ test('next-work eligibility requires an executable leaf with verified prerequisi
     verified('prerequisite'),
     verified('stale-prerequisite', { revision: 2 }),
     item('ready', { dependsOn: ['prerequisite'] }),
-    item('missing-dependency', { dependsOn: ['absent'] }),
     item('stale-dependency', { dependsOn: ['stale-prerequisite'] }),
     item('blocked', { blocker: 'Needs approval' }),
     item('needs-scope', { decomposition: 'needs-breakdown' }),
@@ -144,4 +143,70 @@ test('next-work eligibility requires an executable leaf with verified prerequisi
     item('cancelled-child', { parentId: 'cancelled-parent' }),
   ];
   assert.deepEqual(readyItems(items).map(x => x.id), ['ready', 'child']);
+});
+
+test('dangling and cyclic dependencies are invalid rather than eligible', () => {
+  assert.throws(() => readyItems([item('dangling', { dependsOn: ['absent'] })]), errorCode('orphan_dependency'));
+  assert.throws(() => readyItems([
+    item('a', { dependsOn: ['b'] }),
+    item('b', { dependsOn: ['a'] }),
+  ]), errorCode('cyclic_dependency'));
+});
+
+test('authoritative parent gates control accepted completion independently of leaf percentages', () => {
+  const child = verified('child', { parentId: 'parent' });
+  const base = { kind: 'task' as const, status: 'done' as const, acceptance: {
+    state: 'unknown' as const, revision: 1, sourceId: 'source:1', criterionIds: ['criterion:1'], evidenceIds: ['evidence:1'], reasons: [],
+  } };
+  assert.equal(rollup([item('parent', base), child]).knownScopePercent, 100);
+  assert.equal(rollup([item('parent', base), child]).acceptedComplete, null);
+  assert.equal(rollup([item('parent', { ...base, acceptance: { ...base.acceptance, state: 'failed' } }), child]).acceptedComplete, false);
+  assert.equal(rollup([item('parent', { ...base, acceptance: { ...base.acceptance, state: 'passed' } }), child]).acceptedComplete, true);
+});
+
+test('stale authoritative acceptance never falls back to legacy verification', () => {
+  const stale = verified('stale', {
+    acceptance: { state: 'passed', revision: 2, sourceId: 'source:1', criterionIds: [], evidenceIds: ['old'], reasons: [] },
+  });
+  assert.equal(isVerified(stale), false);
+  assert.equal(rollup([stale]).verifiedLeaves, 0);
+  assert.equal(rollup([stale]).acceptedComplete, null);
+});
+
+test('authoritative acceptance can omit evidence when its contract requires none', () => {
+  const accepted = item('accepted', {
+    status: 'done',
+    contract: 'no-evidence-required',
+    acceptance: { state: 'passed', revision: 1, sourceId: 'source:1', criterionIds: [], evidenceIds: [], reasons: [] },
+  });
+  assert.equal(isVerified(accepted), true);
+  assert.equal(rollup([accepted]).acceptedComplete, true);
+});
+
+test('milestone-only and empty scopes never report 100 percent', () => {
+  const milestone = item('milestone', { kind: 'milestone' });
+  assert.equal(rollup([milestone]).knownScopePercent, null);
+  assert.equal(rollup([milestone]).overallPercent, null);
+  assert.equal(rollup([milestone]).acceptedComplete, null);
+  assert.equal(rollup([]).acceptedComplete, null);
+});
+
+test('stale and disconnected source snapshots retain last-known progress', () => {
+  const source = {
+    sessionId: 'session:1', generation: 'generation:1', revision: 'revision:1',
+    state: 'stale' as const, sourceTime: '2026-11-29T10:00:00Z',
+    receivedAt: '2026-11-29T10:01:00Z', lastSeenAt: '2026-11-29T10:01:00Z', reason: null,
+  };
+  const project = {
+    id: 'live', name: 'Live', sourceMode: 'live' as const, sourceLabel: 'Live source',
+    items: [verified('done')], sources: [source],
+  };
+  const summary = projectSummary(project);
+  assert.equal(summary.observation.state, 'stale');
+  assert.equal(summary.progress?.verifiedLeaves, 1);
+  assert.equal(projectSummary({ ...project, sources: [{ ...source, state: 'disconnected' as const }] }).observation.state, 'disconnected');
+});
+
+test('stale source work is not eligible', () => {
+  assert.deepEqual(readyItems([item('stale', { sourceStatus: 'stale' })]), []);
 });

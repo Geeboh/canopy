@@ -2,14 +2,14 @@
 
 A work breakdown dashboard for Oh My Pi. One user-global installation serves every registered project.
 
-The complete product is being implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **This is not yet the final production release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0) and [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) are published development milestones. Phase 1 adds the global service, OMP bridge, persistent authentication and confined folder import.
+The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.11](https://github.com/Geeboh/canopy/releases/tag/v0.5.11) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
 
 ## Verified behavior
 
 - The Linux installer registers one stable OMP bridge and starts one kernel-locked service.
 - Repeated installation, including repair of a disabled bridge, reuses the running service.
 - Both `OMP_PROFILE` and legacy `PI_PROFILE` are preserved.
-- Actual OMP 19.2.1 discovers `/wbs` in isolated integration profiles.
+- Actual OMP 19.2.1 and 19.3.0 surfaces are verified in isolated integration profiles.
 - Dashboard origin and owner sessions survive service restart.
 - Live mode starts without sample projects or invented work observations.
 - The dashboard approves host folders, previews imports and registers projects without project-local installation.
@@ -17,6 +17,7 @@ The complete product is being implemented through `docs/07-IMPLEMENTATION-PLAN.m
 - Settings inheritance, captured reset/undo, global configuration recovery, SQLite journaling and SSE retain the original domain semantics.
 - Session revocation stops established SSE streams before another private event.
 
+Post-release roadmap: `docs/ROADMAP.md` tracks measured Savings panel and adapters RTK, Headroom, Codegraph, Caveman, Ponytail, local cache and remote cache.
 ## Build and verify
 
 Source builds require Node 24+, Linux x64 and a C compiler with `openat2` headers.
@@ -39,11 +40,11 @@ npm run test:integration
 npm run test:e2e
 ```
 
-Integration tests use actual OMP 19.2.1 and user-systemd with temporary homes, profiles, repositories and uniquely named units. They send command-discovery requests, not inference prompts. Browser tests require Playwright Chromium.
+Integration tests use actual OMP 19.3.0 and user-systemd temporary homes, profiles, repositories and uniquely named units. They send command-discovery requests, not inference prompts. Browser tests require Playwright Chromium.
 
 ## Global installation candidate
 
-The milestone is unsigned. Dashboard updates and uninstall remain unavailable until the lifecycle phase. Do not treat it as the final production release.
+The current artifact has no external release signature. Dashboard lifecycle actions support owner-staged local Ed25519 attestation, durable restart health verification against the owner-only control socket, retained-data uninstall, rollback receipts and explicit bounded application-asset purge. External signed feeds and full state purge remain outside the candidate.
 
 After extracting a compiled artifact, the one-time entry is:
 
@@ -53,7 +54,13 @@ node starter/src/cli.js install
 
 It registers Canopy in the selected OMP profile and installs a user service. `/wbs` opens the shared dashboard. Headless hosts receive a short-lived, one-use owner link.
 
-Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exist for isolated development, not per-project installation.
+Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exist for isolated development, not per-project installation. Stage a verified local candidate with:
+
+```sh
+node starter/src/cli.js stage-release /absolute/path/to/compiled-release
+```
+
+The dashboard reviews and applies a candidate. Update receipts remain pending until the restarted service reports the expected installation identity, release version, loopback origin and new process identity.
 
 ## State and assets
 
@@ -67,9 +74,9 @@ Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exis
 
 `npm run dev` retains the fixture demonstration. Its separate `canopy/demo` state directory can be overridden with `CANOPY_DEMO_DATA_DIR`. Simulated work and lifecycle actions never become live observations.
 
-## Remaining phases
+## Remaining qualification
 
-Authoritative task/worker ingestion, acceptance/gate projection, the complete responsive dashboard, metadata scanners, configuration refinements, supported repairs, signed updates, rollback, dashboard uninstall and final qualification remain required.
+External signed feeds, long-term daemon health, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, runtime syntax checks, durable restart health verification, rollback receipts, bounded application-asset purge, active-session lifecycle deferral and metadata refresh are included.
 
 Read [implementation status](docs/STARTER-STATUS.md), [verification](docs/VERIFICATION.md), [compatibility](docs/COMPATIBILITY.md), and the [acceptance matrix](docs/08-ACCEPTANCE-CRITERIA.md).
 
