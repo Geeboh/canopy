@@ -20,6 +20,7 @@ The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Wor
 - The live lifecycle page reads the authorized provider and renders activation phase and redacted receipt outcome; Chromium, Firefox and WebKit cover the no-recorded-activation state.
 - Cross-browser browser projects are directly configured and passing for Chromium, Firefox and WebKit; screen-reader qualification remains.
 - Playwright ARIA snapshots cover Dashboard navigation names across Chromium, Firefox and WebKit; this is not a real screen-reader run.
+- Reduced-motion media emulation and scroll-behavior assertions pass across Chromium, Firefox and WebKit; this remains separate from full screen-reader qualification.
 
 
 ## Phase 1 implementation verification
