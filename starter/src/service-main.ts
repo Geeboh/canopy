@@ -40,7 +40,7 @@ const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sql
 const scheduler = createMutationScheduler();
 const activeSessions = new Set<string>();
 async function spawnLifecycleRunner(operationId: string) {
-  const child = spawn(installation.node, [path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
+  const child = spawn('/usr/bin/flock', ['--no-fork', '--nonblock', '--conflict-exit-code', '74', path.join(installation.paths.state, 'lifecycle-runner.lock'), installation.node, path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
     detached: true,
     stdio: 'ignore',
     env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
