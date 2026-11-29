@@ -105,7 +105,7 @@ async function footprint(root: string): Promise<ProjectMetadata['fileMetrics']> 
   }
   if (pending.length) complete = false;
   const observedAt = new Date().toISOString();
-  return { trackedOrIncludedCount: count, logicalBytes: bytes, observedAt, baselineAt: null, deltaFiles: null, deltaBytes: null, policyId: 'bounded-filesystem-v1', coverage: complete ? 'complete' : 'partial' };
+  return { trackedOrIncludedCount: count, logicalBytes: bytes, observedAt, baselineAt: observedAt, baselineFiles: count, baselineBytes: bytes, deltaFiles: null, deltaBytes: null, policyId: 'bounded-filesystem-v1', coverage: complete ? 'complete' : 'partial' };
 }
 async function projectMetadata(canonicalPath: string): Promise<ProjectMetadata> {
   const [branch, head, lastCommitAt, remote, aheadBehind] = await Promise.all([
