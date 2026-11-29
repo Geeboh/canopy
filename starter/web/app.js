@@ -290,14 +290,19 @@ function commandPalette() {
   dialog.replaceChildren(el('h2', { id: 'review-title' }, 'Command palette'), el('p', {}, 'These actions use the same command registry as the service API.'), el('div', { class: 'stack' }, ...commandCatalog.map(entry => button('/wbs ' + entry.name, async () => { dialog.close(); await command(entry.name); }))));
   dialog.showModal();
 }
-function lifecycle() {
-  const status = snapshot.lifecycle;
+async function lifecycle() {
+  const status = snapshot.mode === 'fixture' ? snapshot.lifecycle : await api('/lifecycle/status');
   if (!status.simulated) {
+    const activation = status.activation;
+    const activationPanel = activation ? el('section', { class: 'panel' }, el('h2', {}, 'Activation status'), el('p', {}, `Phase: ${activation.phase}`),
+      activation.receipt ? el('dl', {}, el('dt', {}, 'Outcome'), el('dd', {}, activation.receipt.status), el('dt', {}, 'Restart required'), el('dd', {}, activation.receipt.restartRequired ? 'Yes' : 'No'), el('dt', {}, 'Recovery material'), el('dd', {}, activation.receipt.backup ? 'Retained in the owner state directory' : 'None'), el('dt', {}, 'Occurred'), el('dd', {}, activation.receipt.occurredAt)) : el('p', { class: 'muted' }, 'Health verification is still pending.'),
+      activation.error ? el('p', { class: 'error' }, activation.error) : null) : null;
     heading('One global installation', `Installed version: ${status.installedVersion}. Projects share this service.`);
     main.append(el('section', { class: 'panel' }, el('h2', {}, status.updateAvailable ? 'Verified update available' : 'Installation is current'),
       el('p', {}, `Installed: ${status.installedVersion} · candidate: ${status.availableVersion ?? 'none'}`),
       el('p', { class: 'muted' }, status.realProvider.reason),
-      el('div', { class: 'toolbar' }, status.updateAvailable ? button('Review update', () => lifecycleAction('update', status), 'primary') : null, button('Review uninstall', () => lifecycleAction('uninstall', status), 'danger'), button('Review asset purge', () => lifecycleAction('purge', status), 'danger'))));
+      el('div', { class: 'toolbar' }, status.updateAvailable ? button('Review update', () => lifecycleAction('update', status), 'primary') : null, button('Review uninstall', () => lifecycleAction('uninstall', status), 'danger'), button('Review asset purge', () => lifecycleAction('purge', status), 'danger'))),
+    activationPanel ?? el('section', { class: 'panel' }, el('h2', {}, 'Activation status'), el('p', { class: 'muted' }, 'No lifecycle activation is pending or recorded.')));
     return;
   }
   heading('One global installation', 'All lifecycle actions below are simulations. They never download packages, register extensions, launch commands, or remove files.');
@@ -332,7 +337,7 @@ async function render() {
     case 'settings': await settings(); break;
     case 'activity': await activity(); break;
     case 'doctor': await doctor(); break;
-    case 'lifecycle': lifecycle(); break;
+    case 'lifecycle': await lifecycle(); break;
     default: portfolio();
   }
 }
