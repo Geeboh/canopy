@@ -141,10 +141,13 @@ function projectReadiness(current) {
 }
 function projectWorkers(current) {
   const workers = snapshot.workers.filter(worker => worker.projectId === current.id);
-  return el('section', { class: 'panel' }, el('h2', {}, 'Workers'), workers.length ? workers.map(worker => el('div', { class: 'form-row' }, el('strong', {}, worker.name), el('span', {}, `${worker.state} · ${worker.itemId ?? 'no selected item'}`))) : el('p', {}, snapshot.mode === 'fixture' ? 'No sample worker is assigned to this project.' : 'Worker observations are unavailable until the supported OMP capability is installed.'));
+  return el('section', { class: 'panel' }, el('h2', {}, 'Workers'), workers.length ? workers.map(worker => el('div', { class: 'form-row' }, el('strong', {}, worker.name), el('span', {}, `${worker.state} · ${worker.itemId ?? 'no selected item'} · ${worker.source}`))) : el('p', {}, snapshot.mode === 'fixture' ? 'No sample worker is assigned to this project.' : 'Worker observations are unavailable until the supported OMP capability is installed.'));
 }
 function projectUsage() {
-  return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', {}, 'Usage is unknown.'), el('p', { class: 'muted' }, 'Canopy never converts missing worker or session usage into zero.'));
+  const usage = snapshot.usage;
+  if (!usage || usage.state === 'unknown') return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', {}, 'Usage is unknown.'), el('p', { class: 'muted' }, 'Canopy never converts missing worker or session usage into zero.'));
+  return el('section', { class: 'panel' }, el('h2', {}, 'Usage'), el('p', { class: 'muted' }, `${usage.receiptCount} receipts · ${usage.coverage} coverage · ${usage.periodStart ?? 'unknown period'} to ${usage.periodEnd ?? 'unknown period'}`),
+    el('div', { class: 'metric-grid' }, metric('Tokens in', usage.tokensIn), metric('Tokens out', usage.tokensOut), metric('Cost', usage.cost === null ? 'Unknown' : `${usage.cost} ${usage.currency ?? ''}`)));
 }
 async function projectHistory(current) {
   const result = await api('/commands', { name: 'changes', input: { projectId: current.id } });
