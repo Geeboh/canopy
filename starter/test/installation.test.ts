@@ -35,6 +35,12 @@ test('live lifecycle accepts owner-staged releases and preserves a backup on upd
   const rejected = createLifecycleProvider(record, () => { restarted = true; });
   assert.equal((await rejected.status() as { availableVersion: string | null }).availableVersion, null);
   await writeFile(attestationPath, validAttestation);
+  const invalidCandidate = path.join(root, 'candidate-invalid');
+  await mkdir(path.join(invalidCandidate, 'starter/src'), { recursive: true });
+  await writeFile(path.join(invalidCandidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.6.0' }));
+  await writeFile(path.join(invalidCandidate, 'starter/src/service-main.js'), 'const = ;');
+  for (const file of ['extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(invalidCandidate, 'starter/src', file), file);
+  await stageRelease(invalidCandidate, record.paths);
   let activeSessions = 1;
   const provider = createLifecycleProvider(record, () => { restarted = true; }, { activeSessions: () => activeSessions });
   const status = await provider.status() as { availableVersion: string; updateAvailable: boolean };

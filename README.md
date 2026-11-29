@@ -76,7 +76,7 @@ The dashboard then reviews and applies the candidate. Active service restart is 
 
 ## Remaining qualification
 
-External signed feeds, health-gated activation verification, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, rollback receipts, bounded application-asset purge and active-session lifecycle deferral are included.
+External signed feeds, full restart health verification, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, syntax health checks, rollback receipts, bounded application-asset purge, active-session lifecycle deferral and metadata refresh are included.
 
 Read [implementation status](docs/STARTER-STATUS.md), [verification](docs/VERIFICATION.md), [compatibility](docs/COMPATIBILITY.md), and the [acceptance matrix](docs/08-ACCEPTANCE-CRITERIA.md).
 
