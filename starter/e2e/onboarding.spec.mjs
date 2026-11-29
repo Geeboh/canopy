@@ -40,6 +40,10 @@ test('live owner approves a host folder, imports a project and retains it across
     await page.getByLabel('Project owner').fill('Browser owner');
     await page.getByRole('button', { name: 'Save project details', exact: true }).click();
     await expect(page.getByText('Browser owner', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Updates & uninstall', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'One global installation', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Activation status', exact: true })).toBeVisible();
+    await expect(page.getByText('No lifecycle activation is pending or recorded.', { exact: true })).toBeVisible();
     expect(errors).toEqual([]);
     await page.screenshot({ path: testInfo.outputPath('live-project.png'), fullPage: true });
   } finally {
