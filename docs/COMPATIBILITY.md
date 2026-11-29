@@ -2,11 +2,11 @@
 
 ## Observed compatibility
 
-The host reports OMP **19.2.1**, Node **24.22.3**, and installed Pi Tasks **0.3.1**. OMP tag `v19.2.1` resolves to commit `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac`. The executable is `/root/.local/bin/omp`. The current plugin source is npm, with `pi-tasks` resolved to 0.3.1. Canopy is not installed in that profile.
+The host reports OMP **19.3.0**, Node **24.22.3**, and installed Pi Tasks **0.3.1**. Canopy's supported installer versions for this milestone are OMP 19.2.1 and 19.3.0; the current host is 19.3.0. The executable is `/root/.local/bin/omp`; current plugin source is npm and `pi-tasks` resolves to 0.3.1. Canopy is not installed in the user's profile.
 
 | Integration | Verified contract | Qualification |
 | --- | --- | --- |
-| OMP extension | Default factory and `registerCommand` load in OMP 19.2.1 | Actual isolated startup discovers `/wbs`; task/event observation remains a separate phase |
+| OMP extension | Default factory, `registerCommand`, session hooks and event bus surface verified against the 19.2.1 source contract and 19.3.0 installed runtime | Actual isolated startup discovers `/wbs`; task/event observation remains separate phase |
 | OMP events | `session_start`, `session_tree`, `session_before_compact`, `session_shutdown`, `agent_start`, `agent_end`, `turn_start`, `turn_end`, `tool_call`, `tool_result` | Versioned source inspected; no invented worker-control events |
 | Session identity | `ctx.cwd`, `ctx.sessionManager.getSessionId()`, `getBranch()` | Combine registered directory, session identity, and branch-local task identity |
 | Usage | `ctx.sessionManager.getUsageStatistics()` exposes cumulative session usage; `getContextUsage()` measures context occupancy | Do not sum repeated cumulative observations or equate occupancy with spending |
@@ -27,7 +27,7 @@ The host reports OMP **19.2.1**, Node **24.22.3**, and installed Pi Tasks **0.3.
 
 ## Source provenance limits
 
-Pi Tasks 0.3.1 release notes record OMP dogfood through 18.14.1, not 19.2.1. This session successfully used its plan, evidence, and update tools under 19.2.1, but that is not full adapter qualification.
+Pi Tasks 0.3.1 release notes record OMP dogfood through 18.14.1. The installed task plugin successfully ran under the current OMP 19.3.0 integration profile, but upstream Pi Tasks provenance remains separate from the installed runtime.
 
 The installed Pi Tasks build differs from the upstream tag in one inspected constant. Installed `dist/src/semantic-assessment.js` sets `MAX_OMP_CONTEXT_BYTES` to 8,388,608; upstream v0.3.1 source uses 1,048,576. The installed build is runtime authority. Do not assert byte-for-byte upstream provenance.
 

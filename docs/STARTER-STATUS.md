@@ -8,7 +8,7 @@ This matrix describes development source, not a completed production release.
 | 1 | Global Linux installer; stable OMP bridge; systemd/direct launch; kernel lock; persistent auth; stable origin; confined reads; live empty portfolio/import; published prerelease | None for this milestone; later phases remain required |
 | 2 | OMP 19.2.1 session-scoped Pi Tasks bridge; bounded source normalization; stable origins; evidence/acceptance projection; freshness and restart staleness; source disconnect; serialized writes; snapshot/SSE replay; 81 tests and live integration | Worker/usage adapters and full evidence reconciliation remain capability-bound |
 | 3 | Responsive portfolio/project shell; Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views; per-project tab and item selection; command palette; owner/lifecycle editing; Git and bounded footprint metadata with baselines and refresh; light theme path; Chromium journey | Cross-browser/accessibility matrix and richer visual map remain to qualify |
-| 4 | Inheritance, field/section/all restore, captured bulk reset/undo, separate global reset, revision conflicts and doctor dry-run | Safe live repair execution and retained conflict drafts need qualification |
+| 4 | Inheritance, field/section/all restore, captured bulk reset/undo, separate global reset, revision conflicts, Doctor root reapproval and dry-run repairs | Other safe live repairs, retained conflict drafts and broader diagnostics need qualification |
 | 5 | Live owner-staged local release discovery with Ed25519 attestation, syntax health checks, reviewed update staging/apply with state backup, rollback receipts, retained-data uninstall, explicit bounded asset purge and active-session deferral; fixture simulations remain distinct | External signed feeds, full restart health verification, remote transport and production repair execution |
 | 6 | Strict compiler, 85 focused tests, build, direct/systemd OMP integration, smoke and Chromium browser journey | Full acceptance evidence, supported-host qualification, accessibility/cross-browser checks and final release |
 
@@ -24,7 +24,7 @@ These are separate gates. One browser journey does not establish all responsive 
 
 ## Current limits
 
-The qualified target is the observed Linux x64 host, Node 24.22.3 and OMP 19.2.1. Normal supervision requires a running systemd user manager. Other combinations are unqualified. The installer probes the bundled helper before changing OMP registration.
+The qualified target includes the observed Linux x64 host, Node 24.22.3 and OMP 19.3.0; the installer accepts the verified 19.2.1 and 19.3.0 surfaces. Normal supervision requires a running systemd user manager. Other combinations are unqualified. The installer probes the bundled helper before changing OMP registration.
 
 Task worker/usage observations remain unsupported until an authoritative capability is installed. Git and bounded footprint metadata are read-only snapshots with no push-event inference. External signed feeds, health verification, remote transport and production repair execution remain unqualified. Explicit purge currently removes only owner-bounded application assets and retains state by design. Lifecycle updates defer while active observation sessions remain. Fixture mode uses a separate database and cannot silently supply live observations.
 

@@ -266,14 +266,6 @@ async function activity() {
   for (const event of result.result.events) panel.append(el('details', {}, el('summary', {}, `${event.type} · ${event.projectId ?? 'global'} · ${event.occurredAt}`), el('pre', {}, JSON.stringify(event, null, 2))));
   main.append(panel);
 }
-async function doctor() {
-  const generation = rendering;
-  heading('Doctor', 'Diagnosis is read-only. Proposed fixes are a dry run; this starter cannot repair OMP or project task data.');
-  const data = await api('/commands', { name: 'doctor', input: {} });
-  if (generation !== rendering) return;
-  main.append(el('section', { class: 'panel' }, ...snapshot.capabilities.map(c => el('div', { class: 'form-row' }, el('strong', {}, `${c.id} · ${c.state}`), el('span', { class: 'muted' }, c.reason)))),
-    button('Show proposed fix dry-run', () => command('fix', { dryRun: true })), el('details', { class: 'panel' }, el('summary', {}, 'Diagnostic response'), el('pre', {}, JSON.stringify(data, null, 2))));
-}
 async function lifecycleAction(action, status) {
   const plan = await api('/lifecycle/plan', { action, expectedRevision: status.revision });
   review(`Review global ${action}`, plan, action === 'update' ? 'Stage and apply update' : 'Disable and uninstall', async () => {
@@ -281,6 +273,18 @@ async function lifecycleAction(action, status) {
     const result = await api('/lifecycle/apply', { planId: plan.planId, expectedRevision: staged.expectedRevision });
     notify(result.message ?? 'Lifecycle action accepted. The service will restart.');
   });
+}
+async function doctor() {
+  const generation = rendering;
+  heading('Doctor', 'Diagnosis is read-only. Safe root reapproval uses the same identity and revision checks as Setup.');
+  const data = await api('/commands', { name: 'doctor', input: {} });
+  if (generation !== rendering) return;
+  const unavailableRoots = snapshot.roots.filter(root => root.available === false);
+  const rootPanel = el('section', { class: 'panel' }, el('h2', {}, 'Approved roots needing attention'));
+  if (!unavailableRoots.length) rootPanel.append(el('p', { class: 'muted' }, 'No approved root is currently unavailable.'));
+  for (const root of unavailableRoots) rootPanel.append(el('div', { class: 'form-row' }, el('strong', {}, root.label), el('code', {}, root.displayPath), el('span', { class: 'muted' }, 'Identity or access must be rechecked.'), button('Reapprove folder', async () => { await api(`/setup/roots/${root.id}/approve`, { expectedRevision: root.revision }); await refresh(); notify('Root reapproved after identity checks.'); }, 'primary')));
+  main.append(rootPanel, el('section', { class: 'panel' }, ...snapshot.capabilities.map(c => el('div', { class: 'form-row' }, el('strong', {}, `${c.id} · ${c.state}`), el('span', { class: 'muted' }, c.reason)))),
+    button('Show proposed fix dry-run', () => command('fix', { dryRun: true })), el('details', { class: 'panel' }, el('summary', {}, 'Diagnostic response'), el('pre', {}, JSON.stringify(data, null, 2))));
 }
 function commandPalette() {
   dialog.replaceChildren(el('h2', { id: 'review-title' }, 'Command palette'), el('p', {}, 'These actions use the same command registry as the service API.'), el('div', { class: 'stack' }, ...commandCatalog.map(entry => button('/wbs ' + entry.name, async () => { dialog.close(); await command(entry.name); }))));

@@ -10,6 +10,7 @@ import { ensureService, controlRequest } from './control-client.ts';
 import { installationPaths, readInstallation, PACKAGE_NAME, type InstallationRecord } from './installation-paths.ts';
 import type { LifecycleAction } from './lifecycle.ts';
 const execute = promisify(execFile);
+const SUPPORTED_OMP_VERSIONS: Record<string, true> = { 'omp/19.2.1': true, 'omp/19.3.0': true };
 export async function privateDirectory(directory: string) {
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const info = await lstat(directory);
@@ -99,7 +100,7 @@ export async function installLocked(supervision: 'systemd' | 'direct') {
     const omp = await ompExecutable();
     const environment = ompEnvironment();
     const version = (await execute(omp, ['--version'], { env: { PATH: process.env.PATH, ...environment }, timeout: 5000, maxBuffer: 4096 })).stdout.trim();
-    invariant(version === 'omp/19.2.1', 'unsupported_omp', 'This milestone is qualified for OMP 19.2.1 only.', 501);
+    invariant(SUPPORTED_OMP_VERSIONS[version] === true, 'unsupported_omp', 'This milestone is qualified for OMP 19.2.1 and 19.3.0 only.', 501);
     const release = path.join(paths.assets, 'releases', manifest.version);
     await cp(source, release, { recursive: true, force: false, errorOnExist: false });
     const bridge = path.join(paths.assets, 'bridge');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { request } from 'node:http';
@@ -123,4 +123,18 @@ test('failed persistence restores memory and cannot publish a phantom event', as
   assert.deepEqual(service.app.settings.read('global'), before);
   assert.equal(journal.cursor(), cursor);
   journal.commit = commit;
+});
+test('root reapproval rejects replacement identity and succeeds after restoration', async t => {
+  const { post } = await harness(t);
+  const folder = await mkdtemp(path.join(os.tmpdir(), 'canopy-doctor-'));
+  t.after(async () => { await rm(folder, { recursive: true, force: true }); });
+  const response = await post('/api/v1/setup/roots', { absolutePath: folder, label: 'Doctor root' });
+  const root = await response.json();
+  const moved = folder + '-moved';
+  await rename(folder, moved);
+  await mkdir(folder);
+  assert.equal((await post(`/api/v1/setup/roots/${root.id}/approve`, { expectedRevision: root.revision })).status, 409);
+  await rm(folder, { recursive: true, force: true });
+  await rename(moved, folder);
+  assert.equal((await post(`/api/v1/setup/roots/${root.id}/approve`, { expectedRevision: root.revision })).status, 200);
 });
