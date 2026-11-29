@@ -1,6 +1,6 @@
 # Package verification
 
-**Verified:** 29 November 2026.
+**Verified:** 30 November 2026.
 **Runtime:** Node v24.22.3; Python 3.12.14 for packaging and concept-plate generation.
 
 ## Current implementation verification
@@ -8,12 +8,12 @@
 - `npm test` passes 86 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage and metadata baselines.
 - `npm run check` passes strict TypeScript compilation.
 - `npm run build` compiles package, native helper and relocated dashboard assets.
-- `npm run test:integration` passes direct/systemd installation, project-scoped live Pi Tasks persistence and direct/systemd lifecycle update plus rollback.
+- `npm run test:integration` passes standard OMP package linking, direct/systemd installation, project-scoped live Pi Tasks persistence and direct/systemd lifecycle update plus rollback in 6 tests.
 - `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
 - `npm run test:e2e` passes Chromium, Firefox and WebKit onboarding/import/reload, project tabs, owner editing, 320px lifecycle status, keyboard activation and light-theme checks.
 
 The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, long-term daemon health, worker/usage providers and remote transport remain unqualified.
-- Published stable [`v0.5.10`](https://github.com/Geeboh/canopy/releases/tag/v0.5.10) archive `starter/geeboh-canopy-0.5.10.tgz` SHA-256 `5f0043e105e60f2d05e3fffa95e78dbd78e7f2f6a2d409cbd7d133e08a0620ac`; GitHub asset API digest matched after publication.
+- Published stable [`v0.5.11`](https://github.com/Geeboh/canopy/releases/tag/v0.5.11) npm-compatible OMP archive `starter/geeboh-canopy-0.5.11.tgz` SHA-256 `adb41c383ba3f1cfe309fe61f7119804c261e8363ed60eca482bcbea381f08a8`; package metadata declares `omp.extensions` and the artifact contains 36 files.
 - Startup recovery resumes a matching activated lifecycle operation after a service restart without terminating the recovered target service.
 - Lifecycle runner dispatch uses an owner-state flock lock to avoid duplicate recovery runners during restart races.
 - Stale lifecycle runners now reject newer operation ownership before writing receipts; integration covers startup recovery before update and rollback.
