@@ -43,6 +43,16 @@ test('live owner approves a host folder, imports a project and retains it across
     await expect(page.getByRole('heading', { name: 'One global installation', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Activation status', exact: true })).toBeVisible();
     await expect(page.getByText('No lifecycle activation is pending or recorded.', { exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Dashboard' })).toMatchAriaSnapshot(`
+      - navigation "Dashboard":
+        - button "Projects"
+        - button "Setup & folders"
+        - button "Settings"
+        - button "Changes"
+        - button "Doctor"
+        - button "Updates & uninstall"
+        - link "Full design reference · simulated data"
+    `);
     await page.setViewportSize({ width: 320, height: 720 });
     await page.reload();
     await page.getByRole('button', { name: 'Updates & uninstall', exact: true }).click();
