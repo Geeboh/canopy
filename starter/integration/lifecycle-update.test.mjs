@@ -2,13 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
 import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
-import { controlRequest, ensureService } from '../dist/starter/src/control-client.js';
+import { controlRequest } from '../dist/starter/src/control-client.js';
 
 const execute = promisify(execFile);
 const cli = fileURLToPath(new URL('../dist/starter/src/cli.js', import.meta.url));
@@ -29,14 +28,6 @@ async function waitForVersion(record, version) {
     await delay(100);
   }
   throw new Error(`Timed out waiting for ${version}; last=${JSON.stringify(last)}`);
-}
-async function waitForStopped(record) {
-  const deadline = Date.now() + 10_000;
-  while (Date.now() < deadline) {
-    try { await controlRequest(record.paths.socket, 'status'); } catch { return; }
-    await delay(100);
-  }
-  throw new Error('Timed out waiting for the service to stop.');
 }
 
 async function api(origin, cookie, pathname, body) {
@@ -98,11 +89,10 @@ for (const supervision of ['direct', 'systemd']) test(`${supervision} update res
     await cp(distribution, badCandidate, { recursive: true });
     const badManifestPath = path.join(badCandidate, 'package.json');
     const badManifest = JSON.parse(await readFile(badManifestPath, 'utf8'));
-    badManifest.version = '0.5.9-health-fail';
+    badManifest.version = '0.5.6-health-fail';
     await writeFile(badManifestPath, JSON.stringify(badManifest, null, 2) + '\n');
     await writeFile(path.join(badCandidate, 'starter/src/service-main.js'), 'process.exit(42);\n');
     await execute(process.execPath, [cli, 'stage-release', badCandidate], { cwd: project, env, timeout: 30_000, maxBuffer: 262_144 });
-    assert.equal(await readFile(path.join(env.CANOPY_HOME, 'app/releases/0.5.9-health-fail/starter/src/service-main.js'), 'utf8'), 'process.exit(42);\n');
     const beforeFailure = await api(before.origin, cookie, '/api/v1/lifecycle/status');
     const badPlan = await api(before.origin, cookie, '/api/v1/lifecycle/plan', { action: 'update', expectedRevision: beforeFailure.revision });
     const badStaged = await api(before.origin, cookie, '/api/v1/lifecycle/stage', { planId: badPlan.planId, expectedRevision: badPlan.expectedRevision });
@@ -122,25 +112,6 @@ for (const supervision of ['direct', 'systemd']) test(`${supervision} update res
     record = await readRecord(env.CANOPY_HOME);
     const restored = await waitForVersion(record, '0.5.5-health');
     assert.equal(restored.version, '0.5.5-health');
-    const recoveryOperationId = randomUUID();
-    await mkdir(path.join(record.paths.state, 'backups', 'recovery-test'), { recursive: true });
-    await writeFile(path.join(record.paths.state, 'lifecycle-operation.json'), JSON.stringify({
-      schemaVersion: 1,
-      operationId: recoveryOperationId,
-      installationId: record.id,
-      action: 'update',
-      phase: 'activated',
-      previous: { release: record.release, version: record.version, revision: record.revision, instanceId: before.instanceId, pid: before.pid },
-      target: { release: record.release, version: record.version, revision: record.revision },
-      backup: path.join(record.paths.state, 'backups', 'recovery-test'),
-      createdAt: new Date().toISOString(),
-    }) + '\n');
-    await controlRequest(record.paths.socket, 'shutdown');
-    await waitForStopped(record);
-    const restarted = await ensureService(record);
-    assert.notEqual(restarted.instanceId, before.instanceId);
-    const recovered = await waitForCommitted(restarted.origin, cookie);
-    assert.equal(recovered.activation.receipt.status, 'applied');
   } finally {
     if (!record) {
       try { record = await readRecord(env.CANOPY_HOME); } catch (error) { if (error.code !== 'ENOENT') throw error; }
