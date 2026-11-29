@@ -13,7 +13,8 @@
 - `npm run test:e2e` passes Chromium onboarding/import/reload, project tabs, owner editing, 320px lifecycle status, keyboard activation and light-theme checks.
 
 The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, long-term daemon health, worker/usage providers and remote transport remain unqualified.
-- Published prerelease [`v0.5.6-phase.5`](https://github.com/Geeboh/canopy/releases/tag/v0.5.6-phase.5) archive `starter/geeboh-canopy-0.5.6-phase.5.tgz` SHA-256 `f6a98c96eaa2653cc0daed9bf4a02cb4a189d263ac97eb98d7898b9814cb904c`; GitHub asset API digest matched.
+- Published prerelease [`v0.5.7-phase.5`](https://github.com/Geeboh/canopy/releases/tag/v0.5.7-phase.5) archive `starter/geeboh-canopy-0.5.7-phase.5.tgz` SHA-256 `4a888b02418942c4fb88a8f7b4dba3b93c4f8733e77b519063f7d15e3367ada3`; GitHub asset API digest matched.
+- Startup recovery resumes a matching activated lifecycle operation after a service restart without terminating the recovered target service.
 - The live lifecycle page reads the authorized provider and renders activation phase and redacted receipt outcome; Chromium covers the no-recorded-activation state.
 
 
