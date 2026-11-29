@@ -63,15 +63,26 @@ The installer verifies Node, Linux x64, the native helper and OMP 19.2.1 before 
 
 One service owns all projects. Import never installs packages or writes project configuration. Repeated installation reuses the service and restores a disabled bridge. `/wbs` opens the dashboard. Other WBS arguments dispatch shared read-only application handlers.
 
+The dashboard owns real update, uninstall, repair and purge operations. OMP package removal is not a substitute for dashboard uninstall because OMP exposes no package uninstall hook.
+
 ## OMP package management
 
-The v0.5.12 package is not published to npm. Local development uses:
+For a published release, use OMP's user-scope npm package commands:
+
+```sh
+omp plugin install @geeboh/canopy@0.5.11
+omp plugin list
+omp plugin upgrade @geeboh/canopy
+omp plugin uninstall @geeboh/canopy
+```
+
+For a local build, use the development link flow:
 
 ```sh
 omp plugin link /absolute/path/to/starter/dist
 ```
 
-The link is development-only. The release bootstrap above is the supported zero-build installation path. Use Administration or the release script for service lifecycle actions.
+The link is development-only. It does not replace the global installer or dashboard lifecycle. Use Administration for service updates, uninstall, repair and explicit application-asset purge.
 
 ## Authentication and filesystem boundaries
 
