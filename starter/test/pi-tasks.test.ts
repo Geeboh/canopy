@@ -249,6 +249,14 @@ test('dependencies remain edges and blocker state stays separate from source sta
   assert.equal(projection.items.some((candidate) => candidate.kind === 'milestone'), false);
 });
 
+test('observed workers remain separate from work acceptance', () => {
+  const projection = normalizePiTasks(snapshot({ T1: sourceTask() }, { workers: [{ id: 'worker-1', name: 'Worker one', state: 'running', itemId: 'T1' }] }), identity());
+  const withoutWorkers = normalizePiTasks(snapshot({ T1: sourceTask() }), identity());
+  assert.equal(projection.workers.length, 1);
+  assert.equal(projection.workers[0]?.state, 'running');
+  assert.equal(projection.workers[0]?.usage, null);
+  assert.equal(projection.items.find(item => item.displayId === 'T1')?.acceptance?.state, withoutWorkers.items.find(item => item.displayId === 'T1')?.acceptance?.state);
+});
 test('metadata-only source changes keep contract revisions but advance projection revision', () => {
   const first = normalizePiTasks(snapshot({ T1: sourceTask() }), identity());
   const second = normalizePiTasks(snapshot({ T1: sourceTask('T1', { tags: ['metadata-only'] }) }, { lastUpdatedAt: observedAt }), identity());
