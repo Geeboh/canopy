@@ -1,7 +1,7 @@
 {
   "name": "@geeboh/canopy",
-  "version": "0.5.10-phase.5",
-  "private": true,
+  "version": "0.5.11",
+  "description": "Global work breakdown dashboard for Oh My Pi.",
   "type": "module",
   "files": ["dist", "README.md"],
   "bin": { "canopy": "dist/starter/src/cli.js" },

@@ -13,7 +13,7 @@
 - `npm run test:e2e` passes Chromium, Firefox and WebKit onboarding/import/reload, project tabs, owner editing, 320px lifecycle status, keyboard activation and light-theme checks.
 
 The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, long-term daemon health, worker/usage providers and remote transport remain unqualified.
-- Published prerelease [`v0.5.10-phase.5`](https://github.com/Geeboh/canopy/releases/tag/v0.5.10-phase.5) archive `starter/geeboh-canopy-0.5.10-phase.5.tgz` SHA-256 `9b99070477a2926041ebe660f1dd70eb304f438483c2b30994906bc30d080600`; GitHub asset API digest matched.
+- Published stable [`v0.5.10`](https://github.com/Geeboh/canopy/releases/tag/v0.5.10) archive `starter/geeboh-canopy-0.5.10.tgz` SHA-256 `5f0043e105e60f2d05e3fffa95e78dbd78e7f2f6a2d409cbd7d133e08a0620ac`; GitHub asset API digest matched after publication.
 - Startup recovery resumes a matching activated lifecycle operation after a service restart without terminating the recovered target service.
 - Lifecycle runner dispatch uses an owner-state flock lock to avoid duplicate recovery runners during restart races.
 - Stale lifecycle runners now reject newer operation ownership before writing receipts; integration covers startup recovery before update and rollback.
