@@ -13,7 +13,8 @@
 - `npm run test:e2e` passes Chromium onboarding/import/reload journey plus project tabs and owner editing.
 
 The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, long-term daemon health, worker/usage providers and remote transport remain unqualified.
-- Published prerelease [`v0.5.5-phase.5`](https://github.com/Geeboh/canopy/releases/tag/v0.5.5-phase.5) archive `starter/geeboh-canopy-0.5.5-phase.5.tgz` SHA-256 `a4d0240a2afd5fca205e1ed68547c6fbb6eab668fc12bf136d58ddf03d808ead`; GitHub asset API digest matched.
+- Published prerelease [`v0.5.6-phase.5`](https://github.com/Geeboh/canopy/releases/tag/v0.5.6-phase.5) archive `starter/geeboh-canopy-0.5.6-phase.5.tgz` SHA-256 `f6a98c96eaa2653cc0daed9bf4a02cb4a189d263ac97eb98d7898b9814cb904c`; GitHub asset API digest matched.
+- The live lifecycle page reads the authorized provider and renders activation phase and redacted receipt outcome; Chromium covers the no-recorded-activation state.
 
 
 ## Phase 1 implementation verification
