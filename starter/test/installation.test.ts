@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lstat, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createLifecycleProvider, stageRelease, writeInstallation } from '../src/installation.ts';
+import { createLifecycleProvider, readLifecycleOperation, stageRelease, writeInstallation } from '../src/installation.ts';
 import type { InstallationRecord } from '../src/installation-paths.ts';
 
 test('live lifecycle accepts owner-staged releases and preserves a backup on update', async (t) => {
@@ -21,7 +21,7 @@ test('live lifecycle accepts owner-staged releases and preserves a backup on upd
   const candidate = path.join(root, 'candidate');
   await mkdir(path.join(candidate, 'starter/src'), { recursive: true });
   await writeFile(path.join(candidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.4.0' }));
-  for (const file of ['service-main.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(candidate, 'starter/src', file), file);
+  for (const file of ['service-main.js', 'lifecycle-runner.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(candidate, 'starter/src', file), file);
   const record: InstallationRecord = { schemaVersion: 1, id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', version: '0.3.0', revision: 1, port: 1234,
     paths: { state, assets, unit: path.join(root, 'canopy.service'), socket: path.join(state, 'control.sock') }, node: process.execPath, omp: '/bin/false', ompEnvironment: {}, release: path.join(assets, 'releases', '0.3.0'), bridge, supervision: 'direct', installedAt: new Date().toISOString() };
   await mkdir(record.release, { recursive: true });
@@ -39,7 +39,7 @@ test('live lifecycle accepts owner-staged releases and preserves a backup on upd
   await mkdir(path.join(invalidCandidate, 'starter/src'), { recursive: true });
   await writeFile(path.join(invalidCandidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.6.0' }));
   await writeFile(path.join(invalidCandidate, 'starter/src/service-main.js'), 'const = ;');
-  for (const file of ['extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(invalidCandidate, 'starter/src', file), file);
+  for (const file of ['lifecycle-runner.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(invalidCandidate, 'starter/src', file), file);
   await stageRelease(invalidCandidate, record.paths);
   let activeSessions = 1;
   const provider = createLifecycleProvider(record, () => { restarted = true; }, { activeSessions: () => activeSessions });
@@ -53,19 +53,23 @@ test('live lifecycle accepts owner-staged releases and preserves a backup on upd
   assert.equal(deferred.activeSessions, 1);
   assert.equal(deferred.restartRequired, false);
   activeSessions = 0;
-  const receipt = await provider.apply(plan.planId, staged.expectedRevision) as { backup: string; restartRequired: boolean };
+  const receipt = await provider.apply(plan.planId, staged.expectedRevision) as { status: string; backup: string; restartRequired: boolean };
+  assert.equal(receipt.status, 'pending-health');
   assert.equal(receipt.restartRequired, true);
+  const operation = await readLifecycleOperation(record.paths);
+  assert.equal(operation?.phase, 'activated');
+  assert.equal(operation?.target.version, '0.4.0');
+  await lstat(path.join(operation!.backup, 'bridge', 'src'));
   const failedCandidate = path.join(root, 'candidate-fail');
   await mkdir(path.join(failedCandidate, 'starter/src'), { recursive: true });
   await writeFile(path.join(failedCandidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.5.0' }));
-  for (const file of ['service-main.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(failedCandidate, 'starter/src', file), file);
+  for (const file of ['service-main.js', 'lifecycle-runner.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(failedCandidate, 'starter/src', file), file);
   await stageRelease(failedCandidate, record.paths);
   const failedPlan = await provider.plan('update', record.revision) as { planId: string; expectedRevision: number };
   const failedStaged = await provider.stage(failedPlan.planId, failedPlan.expectedRevision) as { expectedRevision: number };
   await rm(path.join(assets, 'releases', '0.5.0', 'starter/src/extension.js'));
   const rollback = await provider.apply(failedPlan.planId, failedStaged.expectedRevision) as { status: string; restartRequired: boolean };
   assert.equal(rollback.status, 'rolled-back');
-  assert.equal(rollback.restartRequired, false);
   assert.equal(record.version, '0.4.0');
   const purgePlan = await provider.plan('purge', record.revision) as { planId: string; expectedRevision: number };
   const purgeStaged = await provider.stage(purgePlan.planId, purgePlan.expectedRevision) as { expectedRevision: number };

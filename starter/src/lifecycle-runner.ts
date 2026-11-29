@@ -19,11 +19,6 @@ type ServiceStatus = Record<string, unknown>;
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message.slice(0, 512) : String(error).slice(0, 512);
 }
-async function writeOwnedOperation(record: InstallationRecord, operation: LifecycleOperation) {
-  const current = await readLifecycleOperation(record.paths);
-  invariant(current?.operationId === operation.operationId, 'stale_lifecycle_operation', 'A newer lifecycle operation owns the installation.', 409);
-  await writeLifecycleOperation(record, operation);
-}
 
 function statusMatches(status: ServiceStatus, record: InstallationRecord, version: string, previousInstanceId: string | null, previousPid: number | null) {
   invariant(status.installationId === record.id, 'health_identity_mismatch', 'The service reported a different installation identity.', 409);
@@ -127,7 +122,7 @@ async function run(operationId: string) {
   const deadline = Date.now() + OPERATION_TIMEOUT;
   await waitForOldServiceToStop(target.paths.socket, operation.previous.instanceId, deadline);
   operation = { ...operation, phase: 'checking' };
-  await writeOwnedOperation(target, operation);
+  await writeLifecycleOperation(target, operation);
   let targetIdentity: { instanceId: string; pid: number } | null = null;
   let targetProcess: ChildProcess | undefined;
   try {
@@ -137,14 +132,12 @@ async function run(operationId: string) {
     targetIdentity = await waitForHealthy(target, operation.target.version, operation.previous.instanceId, operation.previous.pid, Math.min(deadline, Date.now() + SERVICE_HEALTH_TIMEOUT), targetProcess);
     targetProcess?.unref();
     const receipt: LifecycleReceipt = { receiptId: randomUUID(), action: 'update', status: 'applied', simulated: false, revision: operation.target.revision, backup: operation.backup, retainedData: true, restartRequired: false, occurredAt: new Date().toISOString() };
-    await writeOwnedOperation(target, { ...operation, phase: 'committed', receipt, error: undefined });
+    await writeLifecycleOperation(target, { ...operation, phase: 'committed', receipt, error: undefined });
     return;
   } catch (error) {
-    const current = await readLifecycleOperation(target.paths);
     const failure = errorMessage(error);
-    invariant(current?.operationId === operation.operationId, 'stale_lifecycle_operation', 'A newer lifecycle operation owns the installation.', 409);
     operation = { ...operation, phase: 'rollback-started', error: failure };
-    await writeOwnedOperation(target, operation);
+    await writeLifecycleOperation(target, operation);
     try {
       await stopCandidate(target, operation.target.version, targetIdentity?.instanceId ?? null, targetProcess);
       const previous = await restore(target, operation);
@@ -152,10 +145,10 @@ async function run(operationId: string) {
       await ensureService(previous);
       await waitForHealthy(previous, previous.version, targetIdentity?.instanceId ?? operation.previous.instanceId, null, Date.now() + 10_000);
       const receipt: LifecycleReceipt = { receiptId: randomUUID(), action: 'update', status: 'rolled-back', simulated: false, revision: previous.revision, backup: operation.backup, retainedData: true, restartRequired: false, occurredAt: new Date().toISOString(), error: failure };
-      await writeOwnedOperation(previous, { ...operation, phase: 'rolled-back', receipt, error: failure });
+      await writeLifecycleOperation(previous, { ...operation, phase: 'rolled-back', receipt, error: failure });
     } catch (rollbackError) {
       const receipt: LifecycleReceipt = { receiptId: randomUUID(), action: 'update', status: 'failed', simulated: false, revision: target.revision, backup: operation.backup, retainedData: true, restartRequired: false, occurredAt: new Date().toISOString(), error: `${failure}; rollback: ${errorMessage(rollbackError)}`.slice(0, 512) };
-      try { await writeOwnedOperation(target, { ...operation, phase: 'rollback-failed', receipt, error: receipt.error }); } catch { /* A newer operation remains authoritative. */ }
+      await writeLifecycleOperation(target, { ...operation, phase: 'rollback-failed', receipt, error: receipt.error });
       throw rollbackError;
     }
   }

@@ -5,14 +5,14 @@
 
 ## Current implementation verification
 
-- `npm test` passes 85 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation/rollback/purge, worker usage and metadata baselines.
+- `npm test` passes 86 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage and metadata baselines.
 - `npm run check` passes strict TypeScript compilation.
-- `npm run build` compiles the package, native helper and relocated dashboard assets.
-- `npm run test:integration` passes direct installation, systemd installation and project-scoped live Pi Tasks persistence after service restart.
+- `npm run build` compiles package, native helper and relocated dashboard assets.
+- `npm run test:integration` passes direct/systemd installation, project-scoped live Pi Tasks persistence and direct/systemd lifecycle update plus rollback.
 - `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
-- `npm run test:e2e` passes the Chromium onboarding/import/reload journey plus project tabs and owner editing.
+- `npm run test:e2e` passes Chromium onboarding/import/reload journey plus project tabs and owner editing.
 
-The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, return rollback receipts, retain state by default, offer bounded application-asset purge and defer updates while active observation sessions remain. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, health verification, worker/usage providers and remote transport remain unqualified.
+The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, long-term daemon health, worker/usage providers and remote transport remain unqualified.
 
 
 ## Phase 1 implementation verification
