@@ -153,12 +153,18 @@ async function attestRelease(record: InstallationRecord, release: string) {
   const keyId = createHash('sha256').update(publicKey).digest('hex').slice(0, 16);
   await writeFile(path.join(release, '.canopy-attestation.json'), JSON.stringify({ algorithm: 'ed25519', keyId, signature }) + '\n', { mode: 0o600, flag: 'wx' });
 }
+async function verifyReleaseRuntime(record: InstallationRecord, release: string) {
+  for (const relative of ATTESTATION_FILES) {
+    await execute(record.node, ['--check', path.join(release, relative)], { cwd: release, timeout: 5_000, maxBuffer: 16_384 });
+  }
+}
 async function verifyRelease(record: InstallationRecord, release: string) {
   const { publicKey } = await releaseKeys(record);
   const raw = objectInput(JSON.parse(await readFile(path.join(release, '.canopy-attestation.json'), 'utf8')));
   invariant(raw.algorithm === 'ed25519' && typeof raw.signature === 'string', 'invalid_release_signature', 'The release attestation is invalid.', 409);
   const keyId = createHash('sha256').update(publicKey).digest('hex').slice(0, 16);
   invariant(raw.keyId === keyId && verify(null, Buffer.from(await releasePayload(release)), publicKey, Buffer.from(raw.signature, 'base64')), 'invalid_release_signature', 'The release attestation does not match this installation.', 409);
+  await verifyReleaseRuntime(record, release);
 }
 export async function stageRelease(sourcePath: string, paths = installationPaths()) {
   invariant(path.isAbsolute(sourcePath), 'invalid_release_path', 'Release staging requires an absolute path.');
