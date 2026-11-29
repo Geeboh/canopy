@@ -111,6 +111,22 @@ test('browse, preview and register preserve files and import only unobserved pro
   assert.equal(project.relativePath, 'sample');
   assert.deepEqual(await treeSnapshot(root), before);
 });
+test('metadata refresh preserves baseline and suppresses cross-policy deltas', async t => {
+  const { root, registry, configured } = await fixture(t);
+  const preview = await registry.preview(configured.id, 'sample');
+  const project = await registry.register(preview.previewId);
+  assert.equal(project.metadata?.fileMetrics?.baselineFiles, 2);
+  assert.equal(project.metadata?.fileMetrics?.deltaFiles, null);
+  await writeFile(path.join(root, 'sample', 'new.txt'), 'new file\n');
+  const refreshed = await registry.refreshMetadata(project.id);
+  assert.equal(refreshed.fileMetrics?.trackedOrIncludedCount, 3);
+  assert.equal(refreshed.fileMetrics?.baselineFiles, 2);
+  assert.equal(refreshed.fileMetrics?.deltaFiles, 1);
+  registry.registered[0]!.metadata!.fileMetrics!.policyId = 'different-policy';
+  await writeFile(path.join(root, 'sample', 'newer.txt'), 'newer file\n');
+  const changedPolicy = await registry.refreshMetadata(project.id);
+  assert.equal(changedPolicy.fileMetrics?.deltaFiles, null);
+});
 
 test('inaccessible approved roots are labeled after identity loss', async t => {
   const { root, registry, configured } = await fixture(t);

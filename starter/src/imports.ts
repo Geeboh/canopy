@@ -105,7 +105,7 @@ async function footprint(root: string): Promise<ProjectMetadata['fileMetrics']> 
   }
   if (pending.length) complete = false;
   const observedAt = new Date().toISOString();
-  return { trackedOrIncludedCount: count, logicalBytes: bytes, observedAt, baselineAt: null, deltaFiles: null, deltaBytes: null, policyId: 'bounded-filesystem-v1', coverage: complete ? 'complete' : 'partial' };
+  return { trackedOrIncludedCount: count, logicalBytes: bytes, observedAt, baselineAt: observedAt, baselineFiles: count, baselineBytes: bytes, deltaFiles: null, deltaBytes: null, policyId: 'bounded-filesystem-v1', coverage: complete ? 'complete' : 'partial' };
 }
 async function projectMetadata(canonicalPath: string): Promise<ProjectMetadata> {
   const [branch, head, lastCommitAt, remote, aheadBehind] = await Promise.all([
@@ -241,5 +241,25 @@ export class ImportRegistry {
     this.registered.push(project);
     this.previews.delete(previewId);
     return structuredClone(project);
+  }
+  async refreshMetadata(projectId: string) {
+    const project = this.registered.find(candidate => candidate.id === projectId);
+    invariant(project, 'missing_project', 'Project not found.', 404);
+    invariant(project.rootId && project.directoryIdentity, 'unobserved_metadata', 'The project has no registered filesystem binding.', 409);
+    const resolved = await this.resolve(project.rootId, project.relativePath ?? '.');
+    invariant(resolved.directoryIdentity === project.directoryIdentity, 'project_changed', 'The registered project directory identity changed.', 409);
+    const previous = project.metadata?.fileMetrics;
+    const nextMetadata = await projectMetadata(resolved.canonicalPath);
+    const next = nextMetadata.fileMetrics;
+    invariant(next, 'metadata_unavailable', 'The footprint scan returned no metrics.', 409);
+    const comparable = previous && previous.policyId === next.policyId && previous.coverage === 'complete' && next.coverage === 'complete'
+      && previous.baselineFiles !== null && previous.baselineBytes !== null;
+    next.baselineAt = previous?.baselineAt ?? previous?.observedAt ?? next.observedAt;
+    next.baselineFiles = previous?.baselineFiles ?? previous?.trackedOrIncludedCount ?? next.trackedOrIncludedCount;
+    next.baselineBytes = previous?.baselineBytes ?? previous?.logicalBytes ?? next.logicalBytes;
+    next.deltaFiles = comparable ? next.trackedOrIncludedCount - next.baselineFiles : null;
+    next.deltaBytes = comparable ? next.logicalBytes - next.baselineBytes : null;
+    project.metadata = { ...project.metadata, ...nextMetadata, fileMetrics: next, lastUpdateAt: new Date().toISOString() };
+    return structuredClone(project.metadata);
   }
 }

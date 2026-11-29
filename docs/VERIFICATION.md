@@ -5,14 +5,14 @@
 
 ## Current implementation verification
 
-- `npm test` passes 81 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation/rollback/purge and project metadata.
+- `npm test` passes 85 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation/rollback/purge, worker usage and metadata baselines.
 - `npm run check` passes strict TypeScript compilation.
 - `npm run build` compiles the package, native helper and relocated dashboard assets.
 - `npm run test:integration` passes direct installation, systemd installation and project-scoped live Pi Tasks persistence after service restart.
 - `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
 - `npm run test:e2e` passes the Chromium onboarding/import/reload journey plus project tabs and owner editing.
 
-The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, return rollback receipts, retain state by default, offer bounded application-asset purge and defer updates while active observation sessions remain. External signed feeds, health verification, worker/usage providers and remote transport remain unqualified.
+The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, return rollback receipts, retain state by default, offer bounded application-asset purge and defer updates while active observation sessions remain. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, health verification, worker/usage providers and remote transport remain unqualified.
 
 
 ## Phase 1 implementation verification

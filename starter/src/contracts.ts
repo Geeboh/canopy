@@ -81,6 +81,8 @@ export interface ProjectMetadata {
     logicalBytes: number;
     observedAt: string;
     baselineAt: string | null;
+    baselineFiles: number | null;
+    baselineBytes: number | null;
     deltaFiles: number | null;
     deltaBytes: number | null;
     policyId: string;
