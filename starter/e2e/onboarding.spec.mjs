@@ -44,6 +44,22 @@ test('live owner approves a host folder, imports a project and retains it across
     await expect(page.getByRole('heading', { name: 'One global installation', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Activation status', exact: true })).toBeVisible();
     await expect(page.getByText('No lifecycle activation is pending or recorded.', { exact: true })).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.reload();
+    await page.getByRole('button', { name: 'Updates & uninstall', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Activation status', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    const lifecycleButton = page.getByRole('button', { name: 'Updates & uninstall', exact: true });
+    await lifecycleButton.focus();
+    await expect(lifecycleButton).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Activation status', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByLabel('appearance.theme').selectOption('light');
+    await page.getByRole('button', { name: 'Save override', exact: true }).first().click();
+    await page.getByRole('button', { name: 'Updates & uninstall', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.getByRole('heading', { name: 'Activation status', exact: true })).toBeVisible();
     expect(errors).toEqual([]);
     await page.screenshot({ path: testInfo.outputPath('live-project.png'), fullPage: true });
   } finally {
