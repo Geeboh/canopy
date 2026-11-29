@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { chmod, lstat, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { spawn } from 'node:child_process';
 import { OwnerAuth } from './auth.ts';
 import { EventJournal } from './journal.ts';
 import { createMutationScheduler, startServer } from './server.ts';
@@ -38,7 +39,24 @@ try {
 const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sqlite'));
 const scheduler = createMutationScheduler();
 const activeSessions = new Set<string>();
-const lifecycle = createLifecycleProvider(installation, () => { stop().catch(error => { console.error(String(error)); process.exitCode = 1; }); }, { activeSessions: () => activeSessions.size });
+async function dispatchRestart(operationId: string | null) {
+  if (operationId) {
+    const child = spawn(installation.node, [path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
+      detached: true,
+      stdio: 'ignore',
+      env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
+    });
+    const started = Promise.withResolvers<void>();
+    child.once('spawn', started.resolve);
+    child.once('error', started.reject);
+    await started.promise;
+    child.unref();
+    setImmediate(() => { void stop().then(() => process.exit(75)).catch(error => { console.error(String(error)); process.exit(1); }); });
+    return;
+  }
+  setImmediate(() => { void stop().then(() => process.exit(0)).catch(error => { console.error(String(error)); process.exit(1); }); });
+}
+const lifecycle = createLifecycleProvider(installation, dispatchRestart, { activeSessions: () => activeSessions.size, serviceIdentity: () => ({ instanceId, pid: process.pid }) });
 const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, port: installation.port });
 if (installation.port === 0) {
   installation.port = Number(new URL(web.origin).port);
