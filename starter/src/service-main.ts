@@ -7,12 +7,19 @@ import { OwnerAuth } from './auth.ts';
 import { EventJournal } from './journal.ts';
 import { createMutationScheduler, startServer } from './server.ts';
 import { readInstallation } from './installation-paths.ts';
-import { createLifecycleProvider, writeInstallation } from './installation.ts';
+import { createLifecycleProvider, readLifecycleOperation, writeInstallation } from './installation.ts';
 import { controlRequest } from './control-client.ts';
 import { COMMANDS, type CommandName } from './commands.ts';
 import { DomainError, invariant, objectInput } from './contracts.ts';
 
 const installation = await readInstallation();
+const lifecycleOperation = await readLifecycleOperation(installation.paths);
+const recoveryOperationId = lifecycleOperation?.phase === 'activated'
+  && lifecycleOperation.installationId === installation.id
+  && lifecycleOperation.target.version === installation.version
+  && lifecycleOperation.target.release === installation.release
+  ? lifecycleOperation.operationId
+  : null;
 const instanceId = randomUUID();
 const auth = await OwnerAuth.open(installation.paths.state);
 try {
@@ -31,18 +38,21 @@ try {
 const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sqlite'));
 const scheduler = createMutationScheduler();
 const activeSessions = new Set<string>();
+async function spawnLifecycleRunner(operationId: string) {
+  const child = spawn(installation.node, [path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
+    detached: true,
+    stdio: 'ignore',
+    env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
+  });
+  const started = Promise.withResolvers<void>();
+  child.once('spawn', started.resolve);
+  child.once('error', started.reject);
+  await started.promise;
+  child.unref();
+}
 async function dispatchRestart(operationId: string | null) {
   if (operationId) {
-    const child = spawn(installation.node, [path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
-      detached: true,
-      stdio: 'ignore',
-      env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
-    });
-    const started = Promise.withResolvers<void>();
-    child.once('spawn', started.resolve);
-    child.once('error', started.reject);
-    await started.promise;
-    child.unref();
+    await spawnLifecycleRunner(operationId);
     setImmediate(() => { void stop().then(() => process.exit(75)).catch(error => { console.error(String(error)); process.exit(1); }); });
     return;
   }
@@ -165,6 +175,7 @@ control.listen(installation.paths.socket, listening.resolve);
 await listening.promise;
 await chmod(installation.paths.socket, 0o600);
 console.log(JSON.stringify({ event: 'canopy.ready', origin: web.origin, installationId: installation.id, version: installation.version }));
+if (recoveryOperationId) void spawnLifecycleRunner(recoveryOperationId).catch(error => { console.error(`Lifecycle recovery failed: ${String(error)}`); });
 async function stop() {
   if (stopping) return;
   stopping = true;
