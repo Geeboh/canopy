@@ -17,14 +17,15 @@ interface OmpExtension {
 }
 const execute = promisify(execFile);
 async function boundInstallation() {
+  let binding: unknown;
   try {
-    const binding: unknown = JSON.parse(await readFile(new URL('../binding.json', import.meta.url), 'utf8'));
-    if (!binding || typeof binding !== 'object' || !('state' in binding) || typeof binding.state !== 'string' || !path.isAbsolute(binding.state)) throw new Error('Canopy installation binding is invalid.');
-    return readInstallation({ ...installationPaths(), state: binding.state, socket: path.join(binding.state, 'control.sock') });
+    binding = JSON.parse(await readFile(new URL('../binding.json', import.meta.url), 'utf8'));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
     return readInstallation();
   }
+  if (!binding || typeof binding !== 'object' || !('state' in binding) || typeof binding.state !== 'string' || !path.isAbsolute(binding.state)) throw new Error('Canopy installation binding is invalid.');
+  return readInstallation({ ...installationPaths(), state: binding.state, socket: path.join(binding.state, 'control.sock') });
 }
 export default function canopy(omp: OmpExtension) {
   let observationWarningShown = false;
