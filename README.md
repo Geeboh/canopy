@@ -2,7 +2,7 @@
 
 A work breakdown dashboard for Oh My Pi. One user-global installation serves every registered project.
 
-The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.12](https://github.com/Geeboh/canopy/releases/tag/v0.5.12) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
+The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **This is not yet a final production release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and the current [phase 5 candidate](https://github.com/Geeboh/canopy/releases/tag/v0.5.5-phase.5) are published development milestones. Phase 1 adds global service, OMP bridge, persistent authentication and confined folder import.
 
 ## Verified behavior
 
