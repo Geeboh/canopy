@@ -10,7 +10,7 @@
 - `npm run build` compiles package, native helper and relocated dashboard assets.
 - `npm run test:integration` passes direct/systemd installation, project-scoped live Pi Tasks persistence and direct/systemd lifecycle update plus rollback.
 - `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
-- `npm run test:e2e` passes Chromium onboarding/import/reload journey plus project tabs and owner editing.
+- `npm run test:e2e` passes Chromium onboarding/import/reload, project tabs, owner editing, 320px lifecycle status, keyboard activation and light-theme checks.
 
 The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, long-term daemon health, worker/usage providers and remote transport remain unqualified.
 - Published prerelease [`v0.5.6-phase.5`](https://github.com/Geeboh/canopy/releases/tag/v0.5.6-phase.5) archive `starter/geeboh-canopy-0.5.6-phase.5.tgz` SHA-256 `f6a98c96eaa2653cc0daed9bf4a02cb4a189d263ac97eb98d7898b9814cb904c`; GitHub asset API digest matched.
