@@ -108,10 +108,12 @@ function projectOverview(current) {
         el('dt', {}, 'Branch / commit'), el('dd', {}, m?.git ? `${m.git.branch ?? 'Unknown'} / ${m.git.head ?? 'Unknown'}` : 'Unknown'),
         el('dt', {}, 'Last commit'), el('dd', {}, m?.git?.lastCommitAt ?? 'Unknown'), el('dt', {}, 'Last push'), el('dd', {}, m?.git?.lastPushAt ?? 'Unknown; no provider event'),
         el('dt', {}, 'Files / logical bytes'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.trackedOrIncludedCount} / ${m.fileMetrics.logicalBytes}` : 'Unknown'),
+        el('dt', {}, 'Coverage / baseline'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.coverage} / ${m.fileMetrics.baselineAt ?? 'Unknown'}` : 'Unknown'),
         el('dt', {}, 'Change since baseline'), el('dd', {}, m?.fileMetrics ? `${m.fileMetrics.deltaFiles ?? 'Unknown'} files; ${m.fileMetrics.deltaBytes ?? 'Unknown'} bytes` : 'Unknown')))),
     el('section', { class: 'panel' }, el('h2', {}, 'Edit project identity'), el('p', { class: 'muted' }, 'Administrative fields stay separate from observed work and Git facts.'),
       el('label', { class: 'form-row' }, 'Name', name), el('label', { class: 'form-row' }, 'Owner', owner), el('label', { class: 'form-row' }, 'Lifecycle', lifecycle),
-      button('Save project details', async () => { await api(`/projects/${encodeURIComponent(current.id)}`, { changes: { name: name.value, owner: owner.value || null, lifecycleState: lifecycle.value } }, 'PATCH'); await refresh(); notify('Project details saved.'); }, 'primary')));
+      el('div', { class: 'toolbar' }, button('Save project details', async () => { await api(`/projects/${encodeURIComponent(current.id)}`, { changes: { name: name.value, owner: owner.value || null, lifecycleState: lifecycle.value } }, 'PATCH'); await refresh(); notify('Project details saved.'); }, 'primary'),
+        button('Refresh footprint', async () => { await api(`/projects/${encodeURIComponent(current.id)}/metadata`, {}); await refresh(); notify('Footprint refreshed.'); }))));
 }
 function projectWbs(current) {
   const tree = el('section', { class: 'panel wbs', 'aria-label': 'Work breakdown' }, el('h2', {}, 'Work breakdown'));
