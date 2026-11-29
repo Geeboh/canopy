@@ -286,14 +286,6 @@ async function doctor() {
   main.append(rootPanel, el('section', { class: 'panel' }, ...snapshot.capabilities.map(c => el('div', { class: 'form-row' }, el('strong', {}, `${c.id} · ${c.state}`), el('span', { class: 'muted' }, c.reason)))),
     button('Show proposed fix dry-run', () => command('fix', { dryRun: true })), el('details', { class: 'panel' }, el('summary', {}, 'Diagnostic response'), el('pre', {}, JSON.stringify(data, null, 2))));
 }
-async function lifecycleAction(action, status) {
-  const plan = await api('/lifecycle/plan', { action, expectedRevision: status.revision });
-  review(`Review global ${action}`, plan, action === 'update' ? 'Stage and apply update' : 'Disable and uninstall', async () => {
-    const staged = await api('/lifecycle/stage', { planId: plan.planId, expectedRevision: plan.expectedRevision });
-    const result = await api('/lifecycle/apply', { planId: plan.planId, expectedRevision: staged.expectedRevision });
-    notify(result.message ?? 'Lifecycle action accepted. The service will restart.');
-  });
-}
 function commandPalette() {
   dialog.replaceChildren(el('h2', { id: 'review-title' }, 'Command palette'), el('p', {}, 'These actions use the same command registry as the service API.'), el('div', { class: 'stack' }, ...commandCatalog.map(entry => button('/wbs ' + entry.name, async () => { dialog.close(); await command(entry.name); }))));
   dialog.showModal();
