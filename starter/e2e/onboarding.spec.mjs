@@ -15,6 +15,7 @@ test('live owner approves a host folder, imports a project and retains it across
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   try {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(await service.ownerLink());
     await expect(page.getByRole('heading', { name: 'Set up once. Use every project.' })).toBeVisible();
     await expect(page.locator('#mode-label')).toHaveText('GLOBAL INSTALLATION');
@@ -43,6 +44,8 @@ test('live owner approves a host folder, imports a project and retains it across
     await expect(page.getByRole('heading', { name: 'One global installation', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Activation status', exact: true })).toBeVisible();
     await expect(page.getByText('No lifecycle activation is pending or recorded.', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
     await expect(page.getByRole('navigation', { name: 'Dashboard' })).toMatchAriaSnapshot(`
       - navigation "Dashboard":
         - button "Projects"
