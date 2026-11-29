@@ -1,11 +1,16 @@
 {
   "name": "@geeboh/canopy",
-  "version": "0.5.10-phase.5",
-  "private": true,
+  "version": "0.5.11",
+  "description": "Global work breakdown dashboard for Oh My Pi.",
   "type": "module",
   "files": ["dist", "README.md"],
   "bin": { "canopy": "dist/starter/src/cli.js" },
   "engines": { "node": ">=24.0.0" },
+  "omp": {
+    "name": "Canopy",
+    "description": "Global work breakdown dashboard and project portfolio for Oh My Pi.",
+    "extensions": ["./dist/starter/src/extension.js"]
+  },
   "scripts": {
     "dev": "node src/main.ts",
     "pretest": "node scripts/build-native.mjs",

@@ -11,6 +11,8 @@ import { controlRequest, ensureService } from '../dist/starter/src/control-clien
 
 const execute = promisify(execFile);
 const cli = fileURLToPath(new URL('../dist/starter/src/cli.js', import.meta.url));
+const packageDirectory = fileURLToPath(new URL('../dist/', import.meta.url));
+const omp = process.env.OMP_BIN ?? 'omp';
 async function stopped(socket) {
   const deadline = Date.now() + 3000;
   while (Date.now() < deadline) {
@@ -53,6 +55,30 @@ async function commandInventory(omp, env, cwd, sessions) {
     clearTimeout(kill);
   }
 }
+
+test('standard OMP package manifest links in an isolated user profile', { timeout: 30_000 }, async () => {
+  const folder = await mkdtemp(path.join(tmpdir(), 'cnp-package-'));
+  const home = path.join(folder, 'home');
+  await mkdir(home);
+  const env = {
+    PATH: process.env.PATH,
+    HOME: home,
+    PI_CONFIG_DIR: path.join(folder, 'omp'),
+    OMP_PROFILE: 'canopy-package',
+    PI_PROFILE: 'canopy-package',
+  };
+  try {
+    await execute(omp, ['plugin', 'link', packageDirectory], { env, cwd: folder, timeout: 15_000, maxBuffer: 65_536 });
+    const inventory = JSON.parse((await execute(omp, ['plugin', 'list', '--json'], { env, cwd: folder, timeout: 15_000, maxBuffer: 262_144 })).stdout);
+    const plugin = inventory.npm.find(value => value?.name === '@geeboh/canopy');
+    assert.ok(plugin, 'OMP must list the linked Canopy package.');
+    assert.equal(plugin.enabled, true);
+    assert.deepEqual(plugin.manifest.extensions, ['./starter/src/extension.js']);
+  } finally {
+    await execute(omp, ['plugin', 'uninstall', '@geeboh/canopy'], { env, cwd: folder, timeout: 15_000, maxBuffer: 65_536 }).catch(() => {});
+    await rm(folder, { recursive: true, force: true });
+  }
+});
 
 for (const supervision of ['direct', 'systemd']) test(`${supervision} global install serves two launches and registers wbs in actual OMP`, { timeout: 60_000 }, async () => {
   const folder = await mkdtemp(path.join(tmpdir(), 'cnp-'));

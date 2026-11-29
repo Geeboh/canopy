@@ -1,6 +1,6 @@
 # Canopy service and dashboard
 
-The current development milestone adds a real global installer and OMP command bridge. Authoritative work ingestion, the complete dashboard and installation lifecycle remain in progress.
+The release is a standard OMP npm plugin with one global Canopy service. The package manager owns extension installation; the Canopy dashboard owns service lifecycle and retained-data policy.
 
 ## Build
 
@@ -42,7 +42,26 @@ The installer verifies Node, Linux x64, the native helper and OMP 19.2.1 before 
 
 One service owns all projects. Import never installs packages or writes project configuration. Repeated installation reuses the service and restores a disabled bridge. `/wbs` opens the dashboard. Other WBS arguments dispatch shared read-only application handlers.
 
-This milestone is unsigned. Dashboard updates and uninstall are not implemented yet. Do not use it as the final production release.
+The dashboard owns real update, uninstall, repair and purge operations. OMP package removal is not a substitute for dashboard uninstall because OMP exposes no package uninstall hook.
+
+## OMP package management
+
+For a published release, use OMP's user-scope npm package commands:
+
+```sh
+omp plugin install @geeboh/canopy@0.5.11
+omp plugin list
+omp plugin upgrade @geeboh/canopy
+omp plugin uninstall @geeboh/canopy
+```
+
+For a local build, use the development link flow:
+
+```sh
+omp plugin link /absolute/path/to/starter/dist
+```
+
+The link is development-only. It does not replace the global installer or dashboard lifecycle. Use Administration for service updates, uninstall, repair and explicit application-asset purge.
 
 ## Authentication and filesystem boundaries
 
