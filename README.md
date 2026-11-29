@@ -9,7 +9,7 @@ The complete product is being implemented through `docs/07-IMPLEMENTATION-PLAN.m
 - The Linux installer registers one stable OMP bridge and starts one kernel-locked service.
 - Repeated installation, including repair of a disabled bridge, reuses the running service.
 - Both `OMP_PROFILE` and legacy `PI_PROFILE` are preserved.
-- Actual OMP 19.2.1 discovers `/wbs` in isolated integration profiles.
+- Actual OMP 19.2.1 and 19.3.0 surfaces are verified in isolated integration profiles.
 - Dashboard origin and owner sessions survive service restart.
 - Live mode starts without sample projects or invented work observations.
 - The dashboard approves host folders, previews imports and registers projects without project-local installation.
@@ -17,7 +17,7 @@ The complete product is being implemented through `docs/07-IMPLEMENTATION-PLAN.m
 - Settings inheritance, captured reset/undo, global configuration recovery, SQLite journaling and SSE retain the original domain semantics.
 - Session revocation stops established SSE streams before another private event.
 
-Post-release roadmap: `docs/ROADMAP.md` tracks the measured Savings panel and adapters for RTK, Headroom, Codegraph, Caveman, Ponytail, local cache and remote cache.
+Post-release roadmap: `docs/ROADMAP.md` tracks measured Savings panel and adapters RTK, Headroom, Codegraph, Caveman, Ponytail, local cache and remote cache.
 ## Build and verify
 
 Source builds require Node 24+, Linux x64 and a C compiler with `openat2` headers.
@@ -40,11 +40,11 @@ npm run test:integration
 npm run test:e2e
 ```
 
-Integration tests use actual OMP 19.2.1 and user-systemd with temporary homes, profiles, repositories and uniquely named units. They send command-discovery requests, not inference prompts. Browser tests require Playwright Chromium.
+Integration tests use actual OMP 19.3.0 and user-systemd temporary homes, profiles, repositories and uniquely named units. They send command-discovery requests, not inference prompts. Browser tests require Playwright Chromium.
 
 ## Global installation candidate
 
-The current artifact has no external release signature. Dashboard lifecycle actions support owner-staged local Ed25519 attestation, retained-data uninstall, rollback receipts and explicit bounded application-asset purge. External signed feeds, health verification and full state purge remain outside this candidate.
+The current artifact has no external release signature. Dashboard lifecycle actions support owner-staged local Ed25519 attestation, durable restart health verification against the owner-only control socket, retained-data uninstall, rollback receipts and explicit bounded application-asset purge. External signed feeds and full state purge remain outside the candidate.
 
 After extracting a compiled artifact, the one-time entry is:
 
@@ -60,7 +60,7 @@ Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exis
 node starter/src/cli.js stage-release /absolute/path/to/compiled-release
 ```
 
-The dashboard then reviews and applies the candidate. Active service restart is explicit in the lifecycle receipt.
+The dashboard reviews and applies a candidate. Update receipts remain pending until the restarted service reports the expected installation identity, release version, loopback origin and new process identity.
 
 ## State and assets
 
@@ -76,7 +76,7 @@ The dashboard then reviews and applies the candidate. Active service restart is 
 
 ## Remaining qualification
 
-External signed feeds, full restart health verification, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, syntax health checks, rollback receipts, bounded application-asset purge, active-session lifecycle deferral and metadata refresh are included.
+External signed feeds, long-term daemon health, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, runtime syntax checks, durable restart health verification, rollback receipts, bounded application-asset purge, active-session lifecycle deferral and metadata refresh are included.
 
 Read [implementation status](docs/STARTER-STATUS.md), [verification](docs/VERIFICATION.md), [compatibility](docs/COMPATIBILITY.md), and the [acceptance matrix](docs/08-ACCEPTANCE-CRITERIA.md).
 
