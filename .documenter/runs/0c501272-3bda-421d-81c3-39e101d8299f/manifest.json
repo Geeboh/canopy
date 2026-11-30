@@ -1,0 +1,953 @@
+{
+  "schemaVersion": 2,
+  "runId": "0c501272-3bda-421d-81c3-39e101d8299f",
+  "setId": "default",
+  "mode": "plan",
+  "status": "active",
+  "baselineCommit": "2eef7ace27ec515752f441ec0c097ec396e9ea3f",
+  "expectedSnapshot": "aaea9a617708c5a4f594be66d1460b4a6f5a35f7ca49a94f6c68ec9836aceab8",
+  "scopePolicyHash": "e4c992404a2d842063770628e93008450b66a66bc5330d6bf4124aa680783935",
+  "expectedDocumentHashes": {
+    "README.md": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+    "design/README.md": "99099c8d10104570e23fd90e6db7630e63f7f1a6d72f0d3ead67e70fc7d50098",
+    "starter/README.md": "dcce3f58667355d9038d282bb9c9955a79749fe9d2368cd7f8a87cc8e825a228",
+    "starter/dist/starter/fixtures/import-example/README.md": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+    "starter/fixtures/import-example/README.md": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+    "docs/01-PRODUCT-SPEC.md": "22ff918d6bbd42acb6fb048111aa980371390cb4ccf06090b034344b3d11cd78",
+    "docs/02-ARCHITECTURE.md": "d1b2396f88efa43f26eaf271ab32e73eda88894e73a492e8a039cc751f53b9b9",
+    "docs/03-DOMAIN-AND-PROGRESS.md": "3fedc51cd4aa62d21ca07b10ee2ab9d1c2ad72b951ee0a29db3e3559505e5463",
+    "docs/04-UI-AND-INTERACTION.md": "84aa105b126bd769925c2243db2a38f4b49d9b017be258f24758c5f8f51a5d0f",
+    "docs/05-SETTINGS-AND-ADMINISTRATION.md": "c0eb52b5571e4d261b51d61a19c0ff9731562e13775fc90d20491a6c7ae87021",
+    "docs/06-COMMAND-CATALOG.md": "e2361e20cc585d0a0587bd2f552673ba9523f64919fe529f8b4f419e53033871",
+    "docs/07-IMPLEMENTATION-PLAN.md": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113",
+    "docs/08-ACCEPTANCE-CRITERIA.md": "4cb9b9dfa8b12ab4da1b3a2ec4a06cca6659afd26b4ccd8c6dece099dcede55d",
+    "docs/09-SOURCE-REGISTER.md": "f63252d9e12770152487d479e2d95965263dc59459e2b28a1f9b8737667c5695",
+    "docs/10-PROJECT-DETAILS.md": "cfdec84aebc167541f5bfbd5aa737f38564ec203bf251a4ca5796a0f69d023ef",
+    "docs/API-CONTRACT.md": "907b48b0bc89e989232675a88a828bec79fb5efc2fe69da5e9da2b2658914471",
+    "docs/COMPATIBILITY.md": "878cb52e872414e1fa4abe4f40761ba57daf0227ca74cdd70f59ca99147df7a6",
+    "docs/DECISIONS.md": "14524487a383a942b5ddb5f0b29ba1aac90aa6156e987ad48c2ff5e292bd217a",
+    "docs/documenter/00-index.md": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+    "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+    "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+    "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+    "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+    "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+    "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+    "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+    "docs/documenter/09-troubleshooting.md": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+    "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+    "docs/documenter/11-contributing.md": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+    "docs/documenter/12-glossary.md": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+    "docs/documenter/coverage.md": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+    "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+    "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+    "docs/GLOBAL-SERVICE-DESIGN.md": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf",
+    "docs/LIFECYCLE.md": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384",
+    "docs/OMP-SOURCE-CONTRACT.md": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce",
+    "docs/RELEASE-PHASE-0.md": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755",
+    "docs/RELEASE-PHASE-1.md": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e",
+    "docs/RELEASE-PHASE-2.md": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd",
+    "docs/RELEASE-PHASE-3.md": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f",
+    "docs/RELEASE-PHASE-5.md": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8",
+    "docs/ROADMAP.md": "b9599fbe4446bb366a6d00a44c5b2a69e541a426d79472103acf994eaf33eb19",
+    "docs/SECURITY-AND-OPERATIONS.md": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146",
+    "docs/STARTER-STATUS.md": "e5de4f4c43b29ef8312689d17f7507e053a65d2db4485f0ea823baa9c52b5abc",
+    "docs/VERIFICATION.md": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520"
+  },
+  "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2",
+  "destination": "docs",
+  "frontpagePolicy": "all",
+  "previousDestination": "docs",
+  "previousGenerationId": "0a3e0c2a-cb23-4042-80e1-67a61c15bd3b",
+  "scope": {
+    "frontpages": [
+      "README.md",
+      "design/README.md",
+      "starter/README.md",
+      "starter/dist/starter/fixtures/import-example/README.md",
+      "starter/fixtures/import-example/README.md"
+    ],
+    "selectedDocuments": [
+      "README.md",
+      "design/README.md",
+      "starter/README.md",
+      "starter/dist/starter/fixtures/import-example/README.md",
+      "starter/fixtures/import-example/README.md",
+      "docs/01-PRODUCT-SPEC.md",
+      "docs/02-ARCHITECTURE.md",
+      "docs/03-DOMAIN-AND-PROGRESS.md",
+      "docs/04-UI-AND-INTERACTION.md",
+      "docs/05-SETTINGS-AND-ADMINISTRATION.md",
+      "docs/06-COMMAND-CATALOG.md",
+      "docs/07-IMPLEMENTATION-PLAN.md",
+      "docs/08-ACCEPTANCE-CRITERIA.md",
+      "docs/09-SOURCE-REGISTER.md",
+      "docs/10-PROJECT-DETAILS.md",
+      "docs/API-CONTRACT.md",
+      "docs/COMPATIBILITY.md",
+      "docs/DECISIONS.md",
+      "docs/documenter/00-index.md",
+      "docs/documenter/01-overview.md",
+      "docs/documenter/02-setup.md",
+      "docs/documenter/04-architecture.md",
+      "docs/documenter/05-workflows.md",
+      "docs/documenter/06-reference/packaging.md",
+      "docs/documenter/07-operations.md",
+      "docs/documenter/08-security.md",
+      "docs/documenter/09-troubleshooting.md",
+      "docs/documenter/10-testing.md",
+      "docs/documenter/11-contributing.md",
+      "docs/documenter/12-glossary.md",
+      "docs/documenter/coverage.md",
+      "docs/documenter/evidence.md",
+      "docs/documenter/unknowns.md",
+      "docs/GLOBAL-SERVICE-DESIGN.md",
+      "docs/LIFECYCLE.md",
+      "docs/OMP-SOURCE-CONTRACT.md",
+      "docs/RELEASE-PHASE-0.md",
+      "docs/RELEASE-PHASE-1.md",
+      "docs/RELEASE-PHASE-2.md",
+      "docs/RELEASE-PHASE-3.md",
+      "docs/RELEASE-PHASE-5.md",
+      "docs/ROADMAP.md",
+      "docs/SECURITY-AND-OPERATIONS.md",
+      "docs/STARTER-STATUS.md",
+      "docs/VERIFICATION.md"
+    ],
+    "topics": {
+      "repository-discovery": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "overview-users": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "architecture-data-flow": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "setup-dependencies": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "configuration": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "user-workflows": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "code-api-reference": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "operations": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "examples": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "troubleshooting": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "testing": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "security": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "licensing-notices": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "compliance-information": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "contribution": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "release-process": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "changelog-history": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "glossary": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "index-navigation": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "evidence-coverage-unknowns": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      }
+    }
+  },
+  "qualityDimensions": {
+    "integrity": "pending",
+    "freshness": "pending",
+    "coverage": "pending",
+    "uncertainty": "pending",
+    "editorial": "pending",
+    "publicationReadiness": "pending"
+  },
+  "stagedFiles": [
+    {
+      "path": "README.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/README.md",
+      "sha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+      "bytes": 5157,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "design/README.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/design/README.md",
+      "sha256": "99099c8d10104570e23fd90e6db7630e63f7f1a6d72f0d3ead67e70fc7d50098",
+      "bytes": 2659,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "starter/README.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/starter/README.md",
+      "sha256": "dcce3f58667355d9038d282bb9c9955a79749fe9d2368cd7f8a87cc8e825a228",
+      "bytes": 5014,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "starter/dist/starter/fixtures/import-example/README.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/starter/dist/starter/fixtures/import-example/README.md",
+      "sha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "bytes": 241,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "starter/fixtures/import-example/README.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/starter/fixtures/import-example/README.md",
+      "sha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "bytes": 241,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/01-PRODUCT-SPEC.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/01-PRODUCT-SPEC.md",
+      "sha256": "22ff918d6bbd42acb6fb048111aa980371390cb4ccf06090b034344b3d11cd78",
+      "bytes": 12563,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/02-ARCHITECTURE.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/02-ARCHITECTURE.md",
+      "sha256": "d1b2396f88efa43f26eaf271ab32e73eda88894e73a492e8a039cc751f53b9b9",
+      "bytes": 9109,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/03-DOMAIN-AND-PROGRESS.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/03-DOMAIN-AND-PROGRESS.md",
+      "sha256": "3fedc51cd4aa62d21ca07b10ee2ab9d1c2ad72b951ee0a29db3e3559505e5463",
+      "bytes": 6677,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/04-UI-AND-INTERACTION.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/04-UI-AND-INTERACTION.md",
+      "sha256": "84aa105b126bd769925c2243db2a38f4b49d9b017be258f24758c5f8f51a5d0f",
+      "bytes": 10100,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/05-SETTINGS-AND-ADMINISTRATION.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/05-SETTINGS-AND-ADMINISTRATION.md",
+      "sha256": "c0eb52b5571e4d261b51d61a19c0ff9731562e13775fc90d20491a6c7ae87021",
+      "bytes": 7074,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/06-COMMAND-CATALOG.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/06-COMMAND-CATALOG.md",
+      "sha256": "e2361e20cc585d0a0587bd2f552673ba9523f64919fe529f8b4f419e53033871",
+      "bytes": 3776,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/07-IMPLEMENTATION-PLAN.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/07-IMPLEMENTATION-PLAN.md",
+      "sha256": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113",
+      "bytes": 6279,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/08-ACCEPTANCE-CRITERIA.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/08-ACCEPTANCE-CRITERIA.md",
+      "sha256": "4cb9b9dfa8b12ab4da1b3a2ec4a06cca6659afd26b4ccd8c6dece099dcede55d",
+      "bytes": 7658,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/09-SOURCE-REGISTER.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/09-SOURCE-REGISTER.md",
+      "sha256": "f63252d9e12770152487d479e2d95965263dc59459e2b28a1f9b8737667c5695",
+      "bytes": 6129,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/10-PROJECT-DETAILS.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/10-PROJECT-DETAILS.md",
+      "sha256": "cfdec84aebc167541f5bfbd5aa737f38564ec203bf251a4ca5796a0f69d023ef",
+      "bytes": 8198,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/API-CONTRACT.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/API-CONTRACT.md",
+      "sha256": "907b48b0bc89e989232675a88a828bec79fb5efc2fe69da5e9da2b2658914471",
+      "bytes": 26467,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/COMPATIBILITY.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/COMPATIBILITY.md",
+      "sha256": "878cb52e872414e1fa4abe4f40761ba57daf0227ca74cdd70f59ca99147df7a6",
+      "bytes": 5897,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/DECISIONS.md",
+      "sha256": "14524487a383a942b5ddb5f0b29ba1aac90aa6156e987ad48c2ff5e292bd217a",
+      "bytes": 3671,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/00-index.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/00-index.md",
+      "sha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "bytes": 1505,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/01-overview.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/01-overview.md",
+      "sha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+      "bytes": 3202,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/02-setup.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/02-setup.md",
+      "sha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "bytes": 2148,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/04-architecture.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/04-architecture.md",
+      "sha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+      "bytes": 2354,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/05-workflows.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/05-workflows.md",
+      "sha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+      "bytes": 2271,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/06-reference/packaging.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/06-reference/packaging.md",
+      "sha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "bytes": 1909,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/07-operations.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/07-operations.md",
+      "sha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+      "bytes": 2543,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/08-security.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/08-security.md",
+      "sha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+      "bytes": 2064,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/09-troubleshooting.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/09-troubleshooting.md",
+      "sha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+      "bytes": 2180,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/10-testing.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/10-testing.md",
+      "sha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "bytes": 2080,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/11-contributing.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/11-contributing.md",
+      "sha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+      "bytes": 1589,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/12-glossary.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/12-glossary.md",
+      "sha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+      "bytes": 1592,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/coverage.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/coverage.md",
+      "sha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+      "bytes": 2026,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/evidence.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/evidence.md",
+      "sha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+      "bytes": 1981,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/unknowns.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/documenter/unknowns.md",
+      "sha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "bytes": 2493,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/GLOBAL-SERVICE-DESIGN.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/GLOBAL-SERVICE-DESIGN.md",
+      "sha256": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf",
+      "bytes": 3259,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/LIFECYCLE.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/LIFECYCLE.md",
+      "sha256": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384",
+      "bytes": 21938,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/OMP-SOURCE-CONTRACT.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/OMP-SOURCE-CONTRACT.md",
+      "sha256": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce",
+      "bytes": 2662,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-0.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/RELEASE-PHASE-0.md",
+      "sha256": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755",
+      "bytes": 2299,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-1.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/RELEASE-PHASE-1.md",
+      "sha256": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e",
+      "bytes": 2328,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-2.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/RELEASE-PHASE-2.md",
+      "sha256": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd",
+      "bytes": 1293,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-3.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/RELEASE-PHASE-3.md",
+      "sha256": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f",
+      "bytes": 1213,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-5.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/RELEASE-PHASE-5.md",
+      "sha256": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8",
+      "bytes": 1288,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/ROADMAP.md",
+      "sha256": "b9599fbe4446bb366a6d00a44c5b2a69e541a426d79472103acf994eaf33eb19",
+      "bytes": 1118,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/SECURITY-AND-OPERATIONS.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/SECURITY-AND-OPERATIONS.md",
+      "sha256": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146",
+      "bytes": 16371,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/STARTER-STATUS.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/STARTER-STATUS.md",
+      "sha256": "e5de4f4c43b29ef8312689d17f7507e053a65d2db4485f0ea823baa9c52b5abc",
+      "bytes": 4525,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "stagePath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/staged/docs/VERIFICATION.md",
+      "sha256": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520",
+      "bytes": 9191,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    }
+  ],
+  "workers": [],
+  "validationReceiptId": "b49d44c3-2945-4c47-b50b-58642fe9633c",
+  "idempotencyKey": "0c501272-3bda-421d-81c3-39e101d8299f",
+  "testFaultAt": null,
+  "preStateEntries": [
+    {
+      "path": "config.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/config.json",
+      "sha256": "44990d84c9ab776b465df8ada611abec9751a9a4debfcdf6e5ed21641ee1e946",
+      "bytes": 952
+    },
+    {
+      "path": "indexes.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/indexes.json",
+      "sha256": "165de09ba9b7727ba777b27b76264ea8d92126610b6b4c77437ff76edbcbc334",
+      "bytes": 1694
+    },
+    {
+      "path": "inventory.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/inventory.json",
+      "sha256": "8058a0675f5e110d470b277d85a55a6931e2a6656a97f004ecfa2e2f2a9535ef",
+      "bytes": 33197
+    },
+    {
+      "path": "ledger.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/ledger.json",
+      "sha256": "ca541d240375b28661e875d11866ae3ee2e46e8edb4888695f5a393e0735b5da",
+      "bytes": 84696
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/manifest.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/manifest.json",
+      "sha256": "ad99435cec5833306087a2c6a4ba54ee110b79beeadfdb7b105d1b74c1403de2",
+      "bytes": 471
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/config.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/config.json",
+      "sha256": "4596a849370d72986fd5f1fc81825aaec2a10f1fa896e99e05cc3ebd000b622c",
+      "bytes": 235
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/inventory.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/inventory.json",
+      "sha256": "3286dc9d21f1ba264caabf63712fee5f0176553c4eeb3d76252f382ffff7813f",
+      "bytes": 33208
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/rollback.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/rollback.json",
+      "sha256": "b85a3a56f713bc5ab9c8852b352633645e14aa518872b8203f2393e92ed49dc3",
+      "bytes": 135
+    },
+    {
+      "path": "sets.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/sets.json",
+      "sha256": "1554cf2a14a40bb852c3cf0e6e64071364eb55460a0649592eb6ce9d4c29a967",
+      "bytes": 481
+    },
+    {
+      "path": "sets/default/config.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/sets/default/config.json",
+      "sha256": "d296f4fda877a8f24750e97b2badb456ecd083ea6ab154cae1fcd741493d867f",
+      "bytes": 376
+    },
+    {
+      "path": "sets/default/generations/0a3e0c2a-cb23-4042-80e1-67a61c15bd3b/manifest.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/sets/default/generations/0a3e0c2a-cb23-4042-80e1-67a61c15bd3b/manifest.json",
+      "sha256": "9376af1a5d86fd0126723b2d89e33148ce428ce5077ee72ff57774a429bce739",
+      "bytes": 10076
+    },
+    {
+      "path": "sets/default/pages.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/sets/default/pages.json",
+      "sha256": "aa39b8d085862af133a498b3e443d6e6dfe1895403d9d9cb82459f5808dfbc47",
+      "bytes": 3699
+    },
+    {
+      "path": "styles/4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2.json",
+      "snapshotPath": ".documenter/runs/0c501272-3bda-421d-81c3-39e101d8299f/prestate/styles/4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2.json",
+      "sha256": "5732926ef200b7357e6344f54e7cec0e4bcba017794a0b61d22407e5a583437c",
+      "bytes": 2546
+    }
+  ],
+  "createdAt": "2026-11-30T02:52:26.477Z",
+  "updatedAt": "2026-11-30T02:54:45.696Z",
+  "journal": [
+    {
+      "path": "README.md",
+      "state": "committed",
+      "beforeSha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+      "afterSha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f"
+    },
+    {
+      "path": "design/README.md",
+      "state": "committed",
+      "beforeSha256": "99099c8d10104570e23fd90e6db7630e63f7f1a6d72f0d3ead67e70fc7d50098",
+      "afterSha256": "99099c8d10104570e23fd90e6db7630e63f7f1a6d72f0d3ead67e70fc7d50098"
+    },
+    {
+      "path": "starter/README.md",
+      "state": "committed",
+      "beforeSha256": "dcce3f58667355d9038d282bb9c9955a79749fe9d2368cd7f8a87cc8e825a228",
+      "afterSha256": "dcce3f58667355d9038d282bb9c9955a79749fe9d2368cd7f8a87cc8e825a228"
+    },
+    {
+      "path": "starter/dist/starter/fixtures/import-example/README.md",
+      "state": "committed",
+      "beforeSha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "afterSha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8"
+    },
+    {
+      "path": "starter/fixtures/import-example/README.md",
+      "state": "committed",
+      "beforeSha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "afterSha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8"
+    },
+    {
+      "path": "docs/01-PRODUCT-SPEC.md",
+      "state": "committed",
+      "beforeSha256": "22ff918d6bbd42acb6fb048111aa980371390cb4ccf06090b034344b3d11cd78",
+      "afterSha256": "22ff918d6bbd42acb6fb048111aa980371390cb4ccf06090b034344b3d11cd78"
+    },
+    {
+      "path": "docs/02-ARCHITECTURE.md",
+      "state": "committed",
+      "beforeSha256": "d1b2396f88efa43f26eaf271ab32e73eda88894e73a492e8a039cc751f53b9b9",
+      "afterSha256": "d1b2396f88efa43f26eaf271ab32e73eda88894e73a492e8a039cc751f53b9b9"
+    },
+    {
+      "path": "docs/03-DOMAIN-AND-PROGRESS.md",
+      "state": "committed",
+      "beforeSha256": "3fedc51cd4aa62d21ca07b10ee2ab9d1c2ad72b951ee0a29db3e3559505e5463",
+      "afterSha256": "3fedc51cd4aa62d21ca07b10ee2ab9d1c2ad72b951ee0a29db3e3559505e5463"
+    },
+    {
+      "path": "docs/04-UI-AND-INTERACTION.md",
+      "state": "committed",
+      "beforeSha256": "84aa105b126bd769925c2243db2a38f4b49d9b017be258f24758c5f8f51a5d0f",
+      "afterSha256": "84aa105b126bd769925c2243db2a38f4b49d9b017be258f24758c5f8f51a5d0f"
+    },
+    {
+      "path": "docs/05-SETTINGS-AND-ADMINISTRATION.md",
+      "state": "committed",
+      "beforeSha256": "c0eb52b5571e4d261b51d61a19c0ff9731562e13775fc90d20491a6c7ae87021",
+      "afterSha256": "c0eb52b5571e4d261b51d61a19c0ff9731562e13775fc90d20491a6c7ae87021"
+    },
+    {
+      "path": "docs/06-COMMAND-CATALOG.md",
+      "state": "committed",
+      "beforeSha256": "e2361e20cc585d0a0587bd2f552673ba9523f64919fe529f8b4f419e53033871",
+      "afterSha256": "e2361e20cc585d0a0587bd2f552673ba9523f64919fe529f8b4f419e53033871"
+    },
+    {
+      "path": "docs/07-IMPLEMENTATION-PLAN.md",
+      "state": "committed",
+      "beforeSha256": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113",
+      "afterSha256": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113"
+    },
+    {
+      "path": "docs/08-ACCEPTANCE-CRITERIA.md",
+      "state": "committed",
+      "beforeSha256": "4cb9b9dfa8b12ab4da1b3a2ec4a06cca6659afd26b4ccd8c6dece099dcede55d",
+      "afterSha256": "4cb9b9dfa8b12ab4da1b3a2ec4a06cca6659afd26b4ccd8c6dece099dcede55d"
+    },
+    {
+      "path": "docs/09-SOURCE-REGISTER.md",
+      "state": "committed",
+      "beforeSha256": "f63252d9e12770152487d479e2d95965263dc59459e2b28a1f9b8737667c5695",
+      "afterSha256": "f63252d9e12770152487d479e2d95965263dc59459e2b28a1f9b8737667c5695"
+    },
+    {
+      "path": "docs/10-PROJECT-DETAILS.md",
+      "state": "committed",
+      "beforeSha256": "cfdec84aebc167541f5bfbd5aa737f38564ec203bf251a4ca5796a0f69d023ef",
+      "afterSha256": "cfdec84aebc167541f5bfbd5aa737f38564ec203bf251a4ca5796a0f69d023ef"
+    },
+    {
+      "path": "docs/API-CONTRACT.md",
+      "state": "committed",
+      "beforeSha256": "907b48b0bc89e989232675a88a828bec79fb5efc2fe69da5e9da2b2658914471",
+      "afterSha256": "907b48b0bc89e989232675a88a828bec79fb5efc2fe69da5e9da2b2658914471"
+    },
+    {
+      "path": "docs/COMPATIBILITY.md",
+      "state": "committed",
+      "beforeSha256": "878cb52e872414e1fa4abe4f40761ba57daf0227ca74cdd70f59ca99147df7a6",
+      "afterSha256": "878cb52e872414e1fa4abe4f40761ba57daf0227ca74cdd70f59ca99147df7a6"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "state": "committed",
+      "beforeSha256": "14524487a383a942b5ddb5f0b29ba1aac90aa6156e987ad48c2ff5e292bd217a",
+      "afterSha256": "14524487a383a942b5ddb5f0b29ba1aac90aa6156e987ad48c2ff5e292bd217a"
+    },
+    {
+      "path": "docs/documenter/00-index.md",
+      "state": "committed",
+      "beforeSha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "afterSha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef"
+    },
+    {
+      "path": "docs/documenter/01-overview.md",
+      "state": "committed",
+      "beforeSha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+      "afterSha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+    },
+    {
+      "path": "docs/documenter/02-setup.md",
+      "state": "committed",
+      "beforeSha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "afterSha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
+    },
+    {
+      "path": "docs/documenter/04-architecture.md",
+      "state": "committed",
+      "beforeSha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+      "afterSha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
+    },
+    {
+      "path": "docs/documenter/05-workflows.md",
+      "state": "committed",
+      "beforeSha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+      "afterSha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+    },
+    {
+      "path": "docs/documenter/06-reference/packaging.md",
+      "state": "committed",
+      "beforeSha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "afterSha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
+    },
+    {
+      "path": "docs/documenter/07-operations.md",
+      "state": "committed",
+      "beforeSha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+      "afterSha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
+    },
+    {
+      "path": "docs/documenter/08-security.md",
+      "state": "committed",
+      "beforeSha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+      "afterSha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+    },
+    {
+      "path": "docs/documenter/09-troubleshooting.md",
+      "state": "committed",
+      "beforeSha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+      "afterSha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d"
+    },
+    {
+      "path": "docs/documenter/10-testing.md",
+      "state": "committed",
+      "beforeSha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "afterSha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+    },
+    {
+      "path": "docs/documenter/11-contributing.md",
+      "state": "committed",
+      "beforeSha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+      "afterSha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182"
+    },
+    {
+      "path": "docs/documenter/12-glossary.md",
+      "state": "committed",
+      "beforeSha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+      "afterSha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf"
+    },
+    {
+      "path": "docs/documenter/coverage.md",
+      "state": "committed",
+      "beforeSha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+      "afterSha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd"
+    },
+    {
+      "path": "docs/documenter/evidence.md",
+      "state": "committed",
+      "beforeSha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+      "afterSha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
+    },
+    {
+      "path": "docs/documenter/unknowns.md",
+      "state": "committed",
+      "beforeSha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "afterSha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+    },
+    {
+      "path": "docs/GLOBAL-SERVICE-DESIGN.md",
+      "state": "committed",
+      "beforeSha256": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf",
+      "afterSha256": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf"
+    },
+    {
+      "path": "docs/LIFECYCLE.md",
+      "state": "committed",
+      "beforeSha256": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384",
+      "afterSha256": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384"
+    },
+    {
+      "path": "docs/OMP-SOURCE-CONTRACT.md",
+      "state": "committed",
+      "beforeSha256": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce",
+      "afterSha256": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-0.md",
+      "state": "committed",
+      "beforeSha256": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755",
+      "afterSha256": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-1.md",
+      "state": "committed",
+      "beforeSha256": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e",
+      "afterSha256": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-2.md",
+      "state": "committed",
+      "beforeSha256": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd",
+      "afterSha256": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-3.md",
+      "state": "committed",
+      "beforeSha256": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f",
+      "afterSha256": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-5.md",
+      "state": "committed",
+      "beforeSha256": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8",
+      "afterSha256": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "state": "committed",
+      "beforeSha256": "b9599fbe4446bb366a6d00a44c5b2a69e541a426d79472103acf994eaf33eb19",
+      "afterSha256": "b9599fbe4446bb366a6d00a44c5b2a69e541a426d79472103acf994eaf33eb19"
+    },
+    {
+      "path": "docs/SECURITY-AND-OPERATIONS.md",
+      "state": "committed",
+      "beforeSha256": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146",
+      "afterSha256": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146"
+    },
+    {
+      "path": "docs/STARTER-STATUS.md",
+      "state": "committed",
+      "beforeSha256": "e5de4f4c43b29ef8312689d17f7507e053a65d2db4485f0ea823baa9c52b5abc",
+      "afterSha256": "e5de4f4c43b29ef8312689d17f7507e053a65d2db4485f0ea823baa9c52b5abc"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "state": "committed",
+      "beforeSha256": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520",
+      "afterSha256": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520"
+    }
+  ],
+  "conflicts": [],
+  "nextAction": null,
+  "manifestHash": "731f043158d1820decb2036a0228625381bad80e527ce0492f05da479373101e",
+  "archiveId": "20a049ac-c3c3-4b00-bf2d-81f5feddc974",
+  "candidateGenerationId": "f1f28e50-86e3-4d5c-ab0c-74b41b6ad239"
+}

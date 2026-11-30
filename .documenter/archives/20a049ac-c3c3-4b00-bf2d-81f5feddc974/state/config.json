@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "defaultSetId": "default",
+  "limits": {
+    "maxInputBytes": 2097152,
+    "maxDiagnosticItems": 100,
+    "maxResultBytes": 65536,
+    "maxFiles": 100000,
+    "maxStylePages": 100,
+    "maxStyleBytes": 16777216,
+    "maxPageBytes": 16777216,
+    "maxRetainedDetails": 100,
+    "maxStyleDepth": 8,
+    "maxStyleRedirects": 3,
+    "styleTimeoutMs": 15000,
+    "maxOutputBytes": 65536
+  },
+  "parallel": {
+    "mode": "auto",
+    "maxWorkers": 3,
+    "maxTasks": 3,
+    "maxContextBytes": 65536,
+    "modelPolicy": "host-roles"
+  },
+  "gitPolicy": {
+    "branchMode": "manual",
+    "branchPrefix": "docs/",
+    "uncommittedSource": "include-with-hashes",
+    "automaticRemoteWrites": false,
+    "hooksForInspection": false
+  },
+  "adapterPolicy": {
+    "defaultRenderer": "github-markdown",
+    "unavailable": "report-gap",
+    "externalDestinations": false,
+    "semanticSearch": false,
+    "automaticSectionMerge": false
+  }
+}

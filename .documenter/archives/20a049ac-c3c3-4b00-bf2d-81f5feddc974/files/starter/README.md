@@ -1,0 +1,104 @@
+# Canopy service and dashboard
+
+The release is a standard OMP npm plugin with one global Canopy service. The package manager owns extension installation; the Canopy dashboard owns service lifecycle and retained-data policy.
+
+## Build
+
+Use Node 24+, Linux x64 and a C compiler with Linux `openat2` headers.
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run build
+```
+
+The build emits a relocatable ESM package in `dist/`, including dashboard assets, the design reference, native helper, executable CLI and SHA-256 manifest. Runtime packages have no third-party npm dependencies.
+
+## Fixture demonstration
+
+```sh
+npm run dev
+```
+
+Open the one-use owner link. The fixture service uses `127.0.0.1:4317` by default. Set `CANOPY_DEMO_PORT=0` for an ephemeral port and `CANOPY_DEMO_DATA_DIR` for isolated state.
+
+Without an override, demo state lives under `$XDG_STATE_HOME/canopy/demo`, or `~/.local/state/canopy/demo`. Rebuilding does not delete it. Sample work, workers and lifecycle operations remain labeled simulations.
+
+## Global installation
+
+From the repository build:
+
+```sh
+node dist/starter/src/cli.js install
+```
+
+From an extracted artifact:
+
+```sh
+node starter/src/cli.js install
+```
+
+The installer verifies Node, Linux x64, the native helper and OMP 19.2.1 before registration. It captures the actual profile environment, including `PI_PROFILE`, and refuses to overwrite another Canopy integration.
+
+One service owns all projects. Import never installs packages or writes project configuration. Repeated installation reuses the service and restores a disabled bridge. `/wbs` opens the dashboard. Other WBS arguments dispatch shared read-only application handlers.
+
+The dashboard owns real update, uninstall, repair and purge operations. OMP package removal is not a substitute for dashboard uninstall because OMP exposes no package uninstall hook.
+
+## OMP package management
+
+For a published release, use OMP's user-scope npm package commands:
+
+```sh
+omp plugin install @geeboh/canopy@0.5.11
+omp plugin list
+omp plugin upgrade @geeboh/canopy
+omp plugin uninstall @geeboh/canopy
+```
+
+For a local build, use the development link flow:
+
+```sh
+omp plugin link /absolute/path/to/starter/dist
+```
+
+The link is development-only. It does not replace the global installer or dashboard lifecycle. Use Administration for service updates, uninstall, repair and explicit application-asset purge.
+
+## Authentication and filesystem boundaries
+
+The live server binds loopback. It uses persistent hashed sessions, expiring single-use pairing, exact Host/Origin checks, HttpOnly SameSite cookies and a mutation header. SSE delivery rechecks expiry and revocation.
+
+Approved roots are global boundaries. The Linux helper uses `openat2`, pinned identity and bounded reads. It rejects escapes, special files and unsupported confinement. Listings examine at most 500 raw entries. Reads are capped at 1 MiB. The client limits concurrency to eight helpers and each operation to five seconds.
+
+Root availability is unknown after restart until checked. Failed access marks it unavailable; successful identity-checked access restores it. Root removal retains projects and history.
+
+## Progress and settings
+
+Progress counts verified defined leaves once. Parents and milestones do not inflate the denominator. Scope gaps, unknown observations and accepted completion remain separate. Worker activity never approves work.
+
+Inheritance is the absence of an override. False, zero and equal-to-global values remain explicit overrides. Field, section and project restoration remove keys. Bulk reset captures project membership and revisions; guarded undo preserves later edits. Only the separate global configuration reset reopens setup.
+
+## Verification
+
+```sh
+npm test
+npm run smoke
+npm run test:integration
+npm run test:e2e
+```
+
+- `check` performs strict source and TypeScript test validation.
+- `test` builds the native helper and runs domain, filesystem, authentication and HTTP tests.
+- `smoke` relocates the compiled package and checks hashes, authentication, assets and retained state.
+- `test:integration` uses actual OMP and user-systemd with temporary profiles and isolated unit names. No inference prompts are sent.
+- `test:e2e` runs live onboarding/import in Chromium.
+
+Build before compiled integration and browser tests. Install Chromium into Playwright's browser cache before browser testing.
+
+## Implementation boundaries
+
+`CanopyApp` owns shared application semantics. `server.ts` provides HTTP/SSE. `service-main.ts` provides local control and live startup. `installation.ts` manages global registration. `extension.ts` registers `/wbs`. `auth.ts` owns credentials. `rooted.ts` and `native/rooted.c` own confined reads.
+
+`CANOPY_HOME` and `install --direct` are isolated-development controls. Production browser settings cannot select executables, shell commands, installation paths or arbitrary release URLs.
+
+See `../docs/STARTER-STATUS.md` and `../docs/VERIFICATION.md` for measured progress and remaining gates.
+

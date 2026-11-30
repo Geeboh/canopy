@@ -20,7 +20,7 @@
     "start": "node dist/starter/src/main.js",
     "smoke": "node scripts/smoke.mjs",
     "test:integration": "node --test integration/*.test.mjs",
-    "test:e2e": "playwright test --project=chromium"
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

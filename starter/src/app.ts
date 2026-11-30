@@ -79,7 +79,7 @@ export class CanopyApp {
       realProvider: { status: 'unsupported', reason: 'Release update and uninstall operations are not yet available in this milestone.' } };
   }
   commit(type: string, payload: unknown, projectId?: string) { return this.journal.commit(type, payload, this.storedState(), projectId); }
-  command(name: CommandName, input: Record<string, unknown>) { return executeCommand({ mode: this.mode, projects: this.projects(), workers: this.mode === 'fixture' ? fixtureWorkers() : [], capabilities: this.capabilities, recentEvents: this.journal.recent() }, name, input); }
+  command(name: CommandName, input: Record<string, unknown>) { return executeCommand({ mode: this.mode, projects: this.projects(), workers: this.mode === 'fixture' ? fixtureWorkers() : this.projects().flatMap(project => project.workers ?? []), capabilities: this.capabilities, recentEvents: this.journal.recent() }, name, input); }
   observePiTasks(projectId: string, sessionId: unknown, snapshot: unknown) {
     invariant(this.mode === 'live', 'live_only', 'Authoritative observations are available only in live mode.', 409);
     const project = this.imports.registered.find(candidate => candidate.id === projectId);
