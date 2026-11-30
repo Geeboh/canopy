@@ -33,6 +33,7 @@ printf '%s  %s\n' "$expected" "$temporary/$archive" | sha256sum --check --status
 tar -xzf "$temporary/$archive" -C "$temporary"
 release="$temporary/package/dist"
 case "$ACTION" in
-  install|update) node "$release/starter/src/cli.js" "$ACTION" --release "$release" ;;
+  install) node "$release/starter/src/cli.js" install ;;
+  update) node "$release/starter/src/cli.js" update --release "$release" ;;
   uninstall|open|status) node "$release/starter/src/cli.js" "$ACTION" ;;
 esac
