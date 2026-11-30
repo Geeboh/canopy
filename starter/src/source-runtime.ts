@@ -23,6 +23,76 @@ function boundedString(value: unknown, label: string, max: number): string {
   invariant(typeof value === 'string' && value.length > 0 && value.length <= max, 'invalid_source', `${label} is invalid.`);
   return value;
 }
+export type RuntimeWorkerState = 'running' | 'idle' | 'aborted' | 'unknown';
+const MAX_WORKER_NAME = 200;
+const RUNTIME_WORKER_ID_PREFIX = 'runtime:';
+
+function workerName(value: unknown): string {
+  const name = boundedString(value, 'worker name', MAX_WORKER_NAME);
+  invariant(!/[\u0000-\u001f\u007f]/u.test(name), 'invalid_source', 'Worker name contains control characters.');
+  return name;
+}
+
+function workerState(value: unknown): RuntimeWorkerState {
+  invariant(value === 'running' || value === 'idle' || value === 'aborted' || value === 'unknown', 'invalid_source', 'Worker state is invalid.');
+  return value;
+}
+
+export function runtimeWorkerId(projectId: string, sessionId: unknown): string {
+  const session = boundedString(sessionId, 'worker session id', MAX_SESSION_ID);
+  const identity = createHash('sha256').update(`${projectId}\0${session}`).digest('hex');
+  return `${projectId}:worker:${RUNTIME_WORKER_ID_PREFIX}${identity}`;
+}
+
+function isRuntimeWorker(projectId: string, workerId: string): boolean {
+  return workerId.startsWith(`${projectId}:worker:${RUNTIME_WORKER_ID_PREFIX}`);
+}
+
+export function observeRuntimeWorker(project: Project, sessionId: unknown, name: unknown, state: unknown): { changed: boolean; worker: Worker } {
+  const session = boundedString(sessionId, 'worker session id', MAX_SESSION_ID);
+  const worker = workerName(name);
+  const nextState = workerState(state);
+  const id = runtimeWorkerId(project.id, session);
+  const existing = project.workers?.find(candidate => candidate.id === id);
+  if (existing && existing.source === 'observed' && (existing.itemId !== null || existing.reportedUsage !== null)) {
+    return { changed: false, worker: structuredClone(existing) };
+  }
+  const next: Worker = {
+    id,
+    projectId: project.id,
+    name: worker,
+    state: nextState,
+    itemId: null,
+    source: nextState === 'unknown' ? 'unavailable' : 'observed',
+    fixture: false,
+    reportedUsage: null,
+  };
+  const unchanged = existing
+    && existing.name === next.name
+    && existing.state === next.state
+    && existing.itemId === next.itemId
+    && existing.source === next.source
+    && existing.fixture === next.fixture
+    && existing.reportedUsage === next.reportedUsage;
+  if (!unchanged) project.workers = [...(project.workers ?? []).filter(candidate => candidate.id !== id), next];
+  const result = unchanged && existing ? existing : next;
+  return { changed: !unchanged, worker: structuredClone(result) };
+
+}
+export function disconnectRuntimeWorker(project: Project, sessionId: unknown): { changed: boolean; worker: Worker | null } {
+  const id = runtimeWorkerId(project.id, sessionId);
+  const existing = project.workers?.find(candidate => candidate.id === id);
+  if (!existing) return { changed: false, worker: null };
+  if (existing.source === 'observed' && (existing.itemId !== null || existing.reportedUsage !== null)) {
+    return { changed: false, worker: structuredClone(existing) };
+  }
+  const next: Worker = { ...existing, state: 'unknown', source: 'unavailable', itemId: null, reportedUsage: null };
+  const unchanged = existing.state === next.state && existing.source === next.source && existing.itemId === next.itemId && existing.reportedUsage === next.reportedUsage;
+  if (!unchanged) project.workers = [...(project.workers ?? []).filter(candidate => candidate.id !== id), next];
+  return { changed: !unchanged, worker: structuredClone(unchanged ? existing : next) };
+}
+
+
 
 function sourceGeneration(project: Project, sessionId: string): string {
   return createHash('sha256').update(`${project.id}\0${sessionId}`).digest('hex');
@@ -93,7 +163,8 @@ export function observePiTasks(project: Project, sessionId: unknown, snapshot: u
   project.items = structuredClone(projection.items);
   project.criteria = structuredClone(projection.criteria);
   project.evidence = structuredClone(projection.evidence);
-  project.workers = observedWorkers(project.id, projection.workers);
+  const runtime = project.workers?.filter(worker => isRuntimeWorker(project.id, worker.id)) ?? [];
+  project.workers = [...observedWorkers(project.id, projection.workers), ...runtime];
   const nextSources = [
     ...(project.sources ?? []).filter((entry) => entry.sessionId !== session),
     observation,
@@ -117,5 +188,8 @@ export function disconnectSource(project: Project, sessionId: unknown, reason: s
   project.sources = sources.map((entry) => entry.sessionId === session
     ? { ...entry, state: 'disconnected', lastSeenAt: now, reason }
     : entry);
-  project.workers = project.workers?.map(worker => ({ ...worker, state: 'unknown', source: 'unavailable', reportedUsage: null }));
+  disconnectRuntimeWorker(project, session);
+  project.workers = project.workers?.map(worker => isRuntimeWorker(project.id, worker.id)
+    ? worker
+    : { ...worker, state: 'unknown', source: 'unavailable', reportedUsage: null });
 }

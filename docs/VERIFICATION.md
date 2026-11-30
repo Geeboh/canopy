@@ -17,6 +17,7 @@
 - Published stable [`v0.5.15`](https://github.com/Geeboh/canopy/releases/tag/v0.5.15) zero-build OMP archive `starter/geeboh-canopy-0.5.15.tgz` SHA-256 `6375bc577dc5e0bcff8f2ceeb90c0fac5068a84fcff6263a80f4d4e1abbd2e89`; the release includes automatic direct-supervision fallback for hosts without user-systemd.
 - Published stable [`v0.5.16`](https://github.com/Geeboh/canopy/releases/tag/v0.5.16) zero-build OMP archive `starter/geeboh-canopy-0.5.16.tgz` SHA-256 `f69c6b7538d3369ab88840fc17c870ddd5e86ea31c8f40c57e08a3f3edd04bdb`; the release preserves automatic direct-supervision fallback and bounded rollback diagnostics.
 - Published stable [`v0.5.17`](https://github.com/Geeboh/canopy/releases/tag/v0.5.17) zero-build OMP archive `starter/geeboh-canopy-0.5.17.tgz` SHA-256 `86817088312571f948041bc4689a52a8449891fc9ffa0d81c0a9e59e84f85aef`; it activates the current compiled release before retained-service startup.
+- Published stable [`v0.5.18`](https://github.com/Geeboh/canopy/releases/tag/v0.5.18) adds qualified runtime worker observations from OMP `agent_start` and `agent_end` events. SHA-256 `b52f7debd1923197552ac15633d4b647d945d5482e566a444967ed825986efca`.
 - Lifecycle runner dispatch uses an owner-state flock lock to avoid duplicate recovery runners during restart races.
 - Stale lifecycle runners now reject newer operation ownership before writing receipts; integration covers startup recovery before update and rollback.
 - The live lifecycle page reads the authorized provider and renders activation phase and redacted receipt outcome; Chromium, Firefox and WebKit cover the no-recorded-activation state.
@@ -24,6 +25,8 @@
 - Playwright ARIA snapshots cover Dashboard navigation names across Chromium, Firefox and WebKit; this is not a real screen-reader run.
 - Reduced-motion media emulation and scroll-behavior assertions pass across Chromium, Firefox and WebKit; this remains separate from full screen-reader qualification.
 - Readiness review, command-palette item guards, and live worker command output are covered by current source and focused tests.
+- Runtime worker adapter focus: `node --test test/worker-runtime.test.ts test/source-runtime.test.ts` passes 4 tests.
+- Runtime worker projection focus with application commands: `node --test test/app.test.ts test/source-runtime.test.ts test/worker-runtime.test.ts` passes 10 tests.
 
 
 ## Phase 1 implementation verification

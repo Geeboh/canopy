@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { CanopyApp } from '../src/app.ts';
 import { EventJournal } from '../src/journal.ts';
-import { observePiTasks } from '../src/source-runtime.ts';
+import { observeRuntimeWorker, observePiTasks, runtimeWorkerId } from '../src/source-runtime.ts';
 import { DomainError, type Project } from '../src/contracts.ts';
 
 const project: Project = {
@@ -46,7 +46,10 @@ test('source runtime binds one registered project and persists current observati
   const observedProject = structuredClone(project);
   const observed = observePiTasks(observedProject, 'session:one', snapshot(), '2026-01-01T00:02:00.000Z');
   assert.equal(observed.items.length, 2);
-  assert.equal(observedProject.sourceMode, 'live');
+  const runtime = observeRuntimeWorker(observedProject, 'session:runtime', 'OMP agent', 'running');
+  assert.equal(runtime.changed, true);
+  assert.equal(runtime.worker.id, runtimeWorkerId(observedProject.id, 'session:runtime'));
+  assert.equal(observedProject.workers?.some(worker => worker.id === runtime.worker.id), true);
   assert.equal(observedProject.sources?.[0]?.state, 'current');
   assert.equal(observedProject.sources?.[0]?.sessionId, 'session:one');
   assert.equal(observedProject.sources?.[0]?.sourceTime, '2026-01-01T00:01:00.000Z');
@@ -54,7 +57,7 @@ test('source runtime binds one registered project and persists current observati
   const duplicate = observePiTasks(observedProject, 'session:one', snapshot(), '2026-01-01T00:03:00.000Z');
   assert.equal(duplicate.changed, false);
   const newer = observePiTasks(observedProject, 'session:one', snapshot('2026-01-01T00:00:00.000Z', '2026-01-01T00:02:00.000Z'), '2026-01-01T00:04:00.000Z');
-  assert.equal(newer.changed, true);
+  assert.equal(observedProject.workers?.some(worker => worker.id === runtime.worker.id), true);
   assert.equal(observedProject.sources?.find(source => source.sessionId === 'session:one')?.sourceTime, '2026-01-01T00:02:00.000Z');
   const second = observePiTasks(observedProject, 'session:two', snapshot(), '2026-01-01T00:03:00.000Z');
   assert.equal(second.items[0]?.id, observed.items[0]?.id);

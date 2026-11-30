@@ -25,7 +25,7 @@ The maintained test sources contain 51 focused cases across domain, persistence,
 
 ## Recorded release results
 
-`docs/VERIFICATION.md` records 94 unit tests, seven integration tests, build, smoke, and three-browser results for the v0.5.17 release environment. This page does not rerun those commands.
+`docs/VERIFICATION.md` records 97 unit tests, seven integration tests, build, smoke, and three-browser results for the v0.5.18 release environment. This page does not rerun those commands.
 
 ## Source evidence
 

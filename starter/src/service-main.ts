@@ -50,7 +50,7 @@ async function dispatchRestart(operationId: string | null) {
   setImmediate(() => { void stop().then(() => process.exit(0)).catch(error => { console.error(String(error)); process.exit(1); }); });
 }
 const lifecycle = createLifecycleProvider(installation, dispatchRestart, { activeSessions: () => activeSessions.size, serviceIdentity: () => ({ instanceId, pid: process.pid }) });
-const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, network: installation.network });
+const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, ompWorkerObservationInstalled: true, network: installation.network });
 if (installation.network.port === 0) {
   installation.network = { ...installation.network, port: Number(new URL(web.origin).port) };
   installation.revision++;
@@ -70,19 +70,26 @@ function mutate<T>(type: string, action: () => T | Promise<T>, projectId?: strin
     return result;
   });
 }
+function controlString(value: unknown, label: string, max: number): string {
+  invariant(typeof value === 'string' && value.length > 0 && value.length <= max, 'invalid_source', `${label} is invalid.`);
+  invariant(!/[\u0000-\u001f\u007f]/u.test(value), 'invalid_source', `${label} contains control characters.`);
+  return value;
+}
+
 async function projectForCwd(cwd: string) {
-  invariant(path.isAbsolute(cwd), 'invalid_source', 'A source workspace must use an absolute cwd.');
+  const workspace = controlString(cwd, 'A source workspace', 4096);
+  invariant(path.isAbsolute(workspace), 'invalid_source', 'A source workspace must use an absolute cwd.');
   const project = web.app.imports.registered.find(candidate => {
     const root = web.app.imports.roots.find(entry => entry.id === candidate.rootId);
-    return root && path.resolve(root.canonicalPath, candidate.relativePath ?? '.') === path.resolve(cwd);
+    return root && path.resolve(root.canonicalPath, candidate.relativePath ?? '.') === path.resolve(workspace);
   });
   invariant(project, 'unbound_source', 'The source workspace is not a registered Canopy project.', 409);
   const root = web.app.imports.roots.find(entry => entry.id === project.rootId);
   invariant(root, 'missing_root', 'The project base folder is missing.', 409);
-  const relative = path.relative(root.canonicalPath, cwd) || '.';
+  const relative = path.relative(root.canonicalPath, workspace) || '.';
   const resolved = await web.app.imports.resolve(root.id, relative.split(path.sep).join('/'));
   invariant(resolved.directoryIdentity === project.directoryIdentity, 'project_changed', 'The registered project directory identity changed.', 409);
-  invariant(path.resolve(resolved.canonicalPath) === path.resolve(cwd), 'project_changed', 'The observed cwd does not match the registered project.', 409);
+  invariant(path.resolve(resolved.canonicalPath) === path.resolve(workspace), 'project_changed', 'The observed cwd does not match the registered project.', 409);
   return project;
 }
 const control = createServer(async (req, res) => {
@@ -117,6 +124,38 @@ const control = createServer(async (req, res) => {
         );
         activeSessions.add(sessionId);
         result = { projectId: project.id, revision: projection.revision, sourceTime: projection.sourceTime, itemCount: projection.items.length, evidenceCount: projection.evidence.length, warningCount: projection.warnings.length };
+        break;
+      }
+      case '/worker-observation': {
+        const cwd = controlString(input.cwd, 'A source workspace', 4096);
+        invariant(path.isAbsolute(cwd), 'invalid_source', 'A source workspace must use an absolute cwd.');
+        const sessionId = controlString(input.sessionId, 'Worker session id', 512);
+        const state = input.state;
+        invariant(state === 'running' || state === 'idle' || state === 'aborted' || state === 'unknown', 'invalid_source', 'Worker state is invalid.');
+        const name = input.name === undefined ? null : controlString(input.name, 'Worker name', 200);
+        const project = await projectForCwd(cwd);
+        if (state === 'unknown') {
+          const projection = await mutate(
+            'worker.disconnected',
+            () => web.app.disconnectRuntimeWorker(project.id, sessionId),
+            project.id,
+            value => value.changed,
+            value => ({ workerId: value.worker?.id ?? null, sessionId }),
+          );
+          activeSessions.delete(sessionId);
+          result = { projectId: project.id, workerId: projection.worker?.id ?? null, sessionId, state: projection.worker?.state ?? 'unknown', changed: projection.changed };
+          break;
+        }
+        invariant(name !== null, 'invalid_source', 'A worker observation requires a name.');
+        const projection = await mutate(
+          'worker.observed',
+          () => web.app.observeRuntimeWorker(project.id, sessionId, name, state),
+          project.id,
+          value => value.changed,
+          value => ({ workerId: value.worker.id, sessionId, name: value.worker.name, state: value.worker.state }),
+        );
+        activeSessions.add(sessionId);
+        result = { projectId: project.id, workerId: projection.worker.id, sessionId, name: projection.worker.name, state: projection.worker.state, changed: projection.changed };
         break;
       }
       case '/disconnect': {

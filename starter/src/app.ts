@@ -10,11 +10,11 @@ import { projectSummary, sourceIsCurrent } from './progress.ts';
 import { executeCommand, type CommandName } from './commands.ts';
 import { aggregateUsage } from './usage.ts';
 import { invariant, type Project, type SetupState, type Capability } from './contracts.ts';
-import { observePiTasks as applyPiTasksObservation, disconnectSource } from './source-runtime.ts';
+import { observePiTasks as applyPiTasksObservation, disconnectSource, observeRuntimeWorker as applyRuntimeWorkerObservation, disconnectRuntimeWorker as applyRuntimeWorkerDisconnect } from './source-runtime.ts';
 
 interface ConfigurationPreview { previewId: string; expectedSetupRevision: number; expectedGlobalRevision: number; roots: BaseRoot[]; beforeSetup: SetupState; expiresAt: number }
 interface ConfigurationUndo { undoId: string; settingsUndoId: string; roots: BaseRoot[]; expectedRoots: BaseRoot[]; beforeSetup: SetupState; expectedSetupRevision: number }
-export interface AppOptions { mode?: 'fixture' | 'live'; version?: string; ompCommandsInstalled?: boolean }
+export interface AppOptions { mode?: 'fixture' | 'live'; version?: string; ompCommandsInstalled?: boolean; ompWorkerObservationInstalled?: boolean }
 interface PersistedState { schemaVersion: 1; mode?: 'fixture' | 'live'; settings: Record<string, ScopeRecord>; settingsRuntime?: SettingsRuntime; roots: BaseRoot[]; registered: Project[]; fixtures: Project[]; setup: SetupState; lifecycle: LifecycleState; configurationPreviews?: ConfigurationPreview[]; configurationUndos?: ConfigurationUndo[] }
 export class CanopyApp {
   journal: EventJournal;
@@ -34,7 +34,7 @@ export class CanopyApp {
     this.version = options.version ?? '0.1.0-demo';
     this.capabilities = [{ id: 'dashboard', state: 'available', reason: 'Portfolio, project views, settings and journal are available.' },
       ...(this.mode === 'fixture' ? [{ id: 'fixture.telemetry', state: 'fixture' as const, reason: 'Bundled sample observations only.' }] : []),
-      ...ompCapabilities(options.ompCommandsInstalled)];
+      ...ompCapabilities(options.ompCommandsInstalled, options.ompWorkerObservationInstalled)];
     const saved = journal.loadSnapshot<PersistedState>();
     invariant(!saved || saved.schemaVersion === 1, 'schema_migration_required', 'Stored data needs a migration before this version can open it.', 409);
     invariant(!saved || (saved.mode ?? 'fixture') === this.mode, 'mode_mismatch', 'Fixture and live services must use separate databases.', 409);
@@ -62,6 +62,7 @@ export class CanopyApp {
   storedState(): PersistedState { return structuredClone({ schemaVersion: 1, mode: this.mode, settings: this.settings.exportState(), settingsRuntime: this.settings.exportRuntime(), roots: this.imports.roots, registered: this.imports.registered, fixtures: this.fixtures, setup: this.setup, lifecycle: this.lifecycle.state, configurationPreviews: [...this.configurationPreviews.values()], configurationUndos: [...this.configurationUndos.values()] }); }
   snapshot() {
     const workers = this.mode === 'fixture' ? fixtureWorkers() : this.projects().flatMap(project => project.workers ?? []);
+    const workerCapability = this.capabilities.find(capability => capability.id === 'omp.worker-observation');
     const usage = aggregateUsage(workers.flatMap(worker => worker.reportedUsage ? [worker.reportedUsage] : []), this.mode);
     return { schemaVersion: 1, mode: this.mode, liveOmpConnected: this.mode === 'live' && this.projects().some(project => project.sources?.some(sourceIsCurrent) === true), runtimeObserved: this.mode === 'fixture' || this.projects().some(project => project.sources?.some(sourceIsCurrent) === true), cursor: this.journal.cursor(), setup: this.setup,
       preferences: this.settings.read('global').effective,
@@ -70,7 +71,10 @@ export class CanopyApp {
       demo: this.mode === 'fixture' ? { suggestedRootPath: fileURLToPath(new URL('../fixtures/', import.meta.url)) } : null,
       undoReceipts: [...[...this.settings.undoRecords.values()].filter(u => !u.used && ![...this.configurationUndos.values()].some(c => c.settingsUndoId === u.undoId)).map(u => ({ undoId: u.undoId, kind: 'settings', scopes: Object.keys(u.before) })),
         ...[...this.configurationUndos.values()].map(u => ({ undoId: u.undoId, kind: 'configuration', scopes: ['global-configuration'] }))].slice(-10),
-      limitations: this.mode === 'fixture' ? ['OMP, pi-tasks and MCP are not connected.', 'Sample worker activity is not live.', 'Registered directories have no invented task state.', 'Lifecycle actions are simulations.'] : ['Worker observations and the update provider remain unavailable until their capabilities are installed.', 'A current source snapshot is required before progress or next-work recommendations are available.'] };
+      limitations: this.mode === 'fixture' ? ['OMP, pi-tasks and MCP are not connected.', 'Sample worker activity is not live.', 'Registered directories have no invented task state.', 'Lifecycle actions are simulations.'] : [
+        ...(workerCapability?.state === 'available' ? [] : ['Worker observations remain unavailable until the live OMP bridge registers its lifecycle handlers.']),
+        'A current source snapshot is required before progress or next-work recommendations are available.',
+      ] };
   }
   lifecycleStatus() {
     if (this.mode === 'fixture') return this.lifecycle.status();
@@ -85,6 +89,20 @@ export class CanopyApp {
     const project = this.imports.registered.find(candidate => candidate.id === projectId);
     invariant(project, 'missing_project', 'Project not found.', 404);
     return applyPiTasksObservation(project, sessionId, snapshot);
+  }
+  observeRuntimeWorker(projectId: string, sessionId: unknown, name: unknown, state: unknown) {
+    invariant(this.mode === 'live', 'live_only', 'Authoritative observations are available only in live mode.', 409);
+    const capability = this.capabilities.find(candidate => candidate.id === 'omp.worker-observation');
+    invariant(capability?.state === 'available', 'capability_unavailable', 'Runtime worker observations are not connected.', 501);
+    const project = this.imports.registered.find(candidate => candidate.id === projectId);
+    invariant(project, 'missing_project', 'Project not found.', 404);
+    return applyRuntimeWorkerObservation(project, sessionId, name, state);
+  }
+  disconnectRuntimeWorker(projectId: string, sessionId: unknown) {
+    invariant(this.mode === 'live', 'live_only', 'Authoritative observations are available only in live mode.', 409);
+    const project = this.imports.registered.find(candidate => candidate.id === projectId);
+    invariant(project, 'missing_project', 'Project not found.', 404);
+    return applyRuntimeWorkerDisconnect(project, sessionId);
   }
   disconnectSource(projectId: string, sessionId: unknown, reason: string) {
     invariant(this.mode === 'live', 'live_only', 'Authoritative observations are available only in live mode.', 409);

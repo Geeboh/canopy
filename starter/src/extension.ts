@@ -12,7 +12,7 @@ interface CommandContext {
 }
 interface OmpExtension {
   registerCommand(name: string, command: { description: string; handler(args: string, context: CommandContext): Promise<void> }): void;
-  on(event: 'session_start' | 'session_shutdown', handler: (event: unknown, context: CommandContext) => Promise<void>): void;
+  on(event: 'session_start' | 'session_shutdown' | 'agent_start' | 'agent_end', handler: (event: unknown, context: CommandContext) => Promise<void>): void;
   events: { on(channel: string, handler: (data: unknown) => void): () => boolean };
 }
 const execute = promisify(execFile);
@@ -27,6 +27,40 @@ async function boundInstallation() {
   if (!binding || typeof binding !== 'object' || !('state' in binding) || typeof binding.state !== 'string' || !path.isAbsolute(binding.state)) throw new Error('Canopy installation binding is invalid.');
   return readInstallation({ ...installationPaths(), state: binding.state, socket: path.join(binding.state, 'control.sock') });
 }
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function eventWorkerName(event: unknown): string {
+  const record = isRecord(event) ? event : {};
+  const nested = isRecord(record.agent) ? record.agent : {};
+  for (const value of [record.name, record.agentName, record.agentId, nested.name, nested.id]) {
+    if (typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\u0000-\u001f\u007f]/u.test(value)) return value;
+  }
+  return 'OMP agent';
+}
+
+function eventProvesError(event: unknown): boolean {
+  if (!isRecord(event)) return false;
+  const error = event.error;
+  if (error !== undefined && error !== null && error !== false && error !== '') return true;
+  if (event.status === 'error' || event.stopReason === 'error') return true;
+  if (!Array.isArray(event.messages)) return false;
+  return event.messages.some(message => isRecord(message) && (message.error !== undefined && message.error !== null && message.error !== false && message.error !== '' || message.stopReason === 'error' || message.status === 'error'));
+}
+
+type WorkerObservationState = 'running' | 'idle' | 'aborted';
+async function sendWorkerObservation(event: unknown, context: CommandContext, state: WorkerObservationState): Promise<void> {
+  const installation = await boundInstallation();
+  await ensureService(installation);
+  await controlRequest(installation.paths.socket, 'worker-observation', {
+    cwd: context.cwd,
+    sessionId: context.sessionManager.getSessionId(),
+    name: eventWorkerName(event),
+    state,
+  });
+}
+
 export default function canopy(omp: OmpExtension) {
   let observationWarningShown = false;
   omp.registerCommand('wbs', {
@@ -58,6 +92,26 @@ export default function canopy(omp: OmpExtension) {
       } catch (error) { context.ui.notify(error instanceof Error ? error.message : String(error), 'error'); }
     },
   });
+  omp.on('agent_start', async (event, context) => {
+    try {
+      await sendWorkerObservation(event, context, 'running');
+    } catch (error) {
+      if (!observationWarningShown) {
+        observationWarningShown = true;
+        context.ui.notify(error instanceof Error ? `Canopy worker observation unavailable: ${error.message}` : 'Canopy worker observation unavailable.', 'warning');
+      }
+    }
+  });
+  omp.on('agent_end', async (event, context) => {
+    try {
+      await sendWorkerObservation(event, context, eventProvesError(event) ? 'aborted' : 'idle');
+    } catch (error) {
+      if (!observationWarningShown) {
+        observationWarningShown = true;
+        context.ui.notify(error instanceof Error ? `Canopy worker observation unavailable: ${error.message}` : 'Canopy worker observation unavailable.', 'warning');
+      }
+    }
+  });
   omp.on('session_start', async (_event, context) => {
     try {
       const installation = await boundInstallation();
@@ -82,9 +136,15 @@ export default function canopy(omp: OmpExtension) {
   omp.on('session_shutdown', async (_event, context) => {
     try {
       const installation = await boundInstallation();
+      const sessionId = context.sessionManager.getSessionId();
+      await controlRequest(installation.paths.socket, 'worker-observation', {
+        cwd: context.cwd,
+        sessionId,
+        state: 'unknown',
+      }).catch(() => {});
       await controlRequest(installation.paths.socket, 'disconnect', {
         cwd: context.cwd,
-        sessionId: context.sessionManager.getSessionId(),
+        sessionId,
         reason: 'OMP session ended.',
       });
     } catch {

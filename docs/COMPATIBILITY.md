@@ -6,15 +6,15 @@ The host reports OMP **19.3.0**, Node **24.22.3**, and installed Pi Tasks **0.3.
 
 | Integration | Verified contract | Qualification |
 | --- | --- | --- |
-| OMP extension | Default factory, `registerCommand`, session hooks and event bus surface verified against the 19.2.1 source contract and 19.3.0 installed runtime | Actual isolated startup discovers `/wbs`; task/event observation remains separate phase |
-| OMP events | `session_start`, `session_tree`, `session_before_compact`, `session_shutdown`, `agent_start`, `agent_end`, `turn_start`, `turn_end`, `tool_call`, `tool_result` | Versioned source inspected; no invented worker-control events |
-| Session identity | `ctx.cwd`, `ctx.sessionManager.getSessionId()`, `getBranch()` | Combine registered directory, session identity, and branch-local task identity |
+| OMP extension | Default factory, `registerCommand`, session hooks, lifecycle hooks and event bus surface verified against the 19.2.1 source contract and 19.3.0 installed runtime | The live bridge forwards Pi Tasks snapshots and agent lifecycle observations to the registered project |
+| OMP events | `session_start`, `session_tree`, `session_before_compact`, `session_shutdown`, `agent_start`, `agent_end`, `turn_start`, `turn_end`, `tool_call`, `tool_result` | `agent_start` reports `running`; `agent_end` reports `idle` or `aborted` only when the payload proves an error; shutdown reports `unknown` before source disconnect |
+| Session identity | `ctx.cwd`, `ctx.sessionManager.getSessionId()`, `getBranch()` | Worker IDs derive from the registered project and session identity; task IDs remain branch-local |
 | Usage | `ctx.sessionManager.getUsageStatistics()` exposes cumulative session usage; `getContextUsage()` measures context occupancy | Do not sum repeated cumulative observations or equate occupancy with spending |
 | Pi Tasks storage | Append-only `pi-tasks:event` custom entries in the current session branch | External observer never edits session files |
 | Pi Tasks snapshots | `pi.events.on('pi-tasks:state', handler)` receives a cloned state without raw event history | Read-only observation; source remains acceptance authority |
 | Pi Tasks identity | Task and step IDs are branch-local; no project ID or global revision counter | Canopy must qualify IDs and derive its own observation revision |
 | Pi Tasks mutation | Registered `task_update`, `task_evidence`, `task_complete` tools enforce source gates | No public direct mutation API; Canopy does not manufacture acceptance |
-| Worker controls | No Pi Tasks cross-worker orchestration contract | Unsupported until an actual OMP control contract is qualified |
+| Worker controls | No Pi Tasks cross-worker orchestration contract | Runtime worker observation is read-only lifecycle data; cross-worker control remains unsupported |
 | Plugin loading | `omp.extensions` and compatible `pi.extensions`; imported modules remain loaded for the session | New bridge modules require a new session unless a verified API says otherwise |
 | Plugin link | `omp plugin link ABSOLUTE_DIRECTORY` is a user-profile local development link | Must be labeled controlled-link provenance, never npm or marketplace installation |
 | Plugin install | Exact npm spec uses `omp plugin install PACKAGE@VERSION` | `upgrade` selects latest and is not an exact-version activation API |
