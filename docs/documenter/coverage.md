@@ -1,12 +1,12 @@
 # Documentation coverage
 
-The current Documenter scan for `/code/helpers/canopy-codex-package` records snapshot `323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab`. It found 78 eligible source files, 24 acknowledged exclusions, six binary gaps, and no nested repository boundary. The overhaul destination is `docs` with fresh style and all configured front pages.
+The current Documenter scan for `/code/helpers/canopy-codex-package` records snapshot `9728932a21de53f09551d7bd3351a251da537e146d22866a97075a55b3931d35`. It found 103 eligible text files, 24 acknowledged exclusions, six binary gaps, and no nested repository boundary.
 
 ## Current measures
 
-- Reviewed source files: 62/78.
-- Files mapped to maintained pages: 10/78.
-- Maintained documentation pages reviewed: 40/40.
+- Reviewed source files: 39/103.
+- Files mapped to maintained pages: 10/103.
+- Maintained documentation pages reviewed: 12/12.
 - Current supported claims: 8.
 - Open factual unknowns: 0.
 - Declared symbols: 13; not exhaustive.
@@ -29,7 +29,7 @@ The current pass expanded source review across packaging, lifecycle, service, pe
 | Workflows | Partial, documented in [Workflows](05-workflows.md). |
 | Security | Partial, documented in [Security](08-security.md). |
 | Testing | Partial, documented in [Testing](10-testing.md). |
-| Troubleshooting and contribution | Complete in [Troubleshooting](09-troubleshooting.md) and [Contributing](11-contributing.md). |
+| Troubleshooting and contribution | Missing dedicated maintained pages. |
 | Evidence and findings | Current pages exist; current ledger has no open unknowns. |
 
 This is a coverage report, not a claim of complete repository documentation.
