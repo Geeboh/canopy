@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T09:17:28.011Z",
-  "snapshot": "630fa625f95584ef1b1f3798aeb4d2cdd67830a19074763e92935091048bd705",
-  "observationSnapshot": "36cafe301ed42542f63fe39bc205ed2d219fcac40f5117c3670a24eaa1b31b78",
-  "documentSnapshot": "4c7249a1bf50e3106e57c6405aea1a6086b907b341d2dcc8c7ea9fdf5eb74fd2",
+  "generatedAt": "2026-11-30T11:55:03.953Z",
+  "snapshot": "8e25401e395fd59b0be5d4463d171acd152a56601d89faeaae3b40f56ebab33e",
+  "observationSnapshot": "4b7af4f3a4371a3a7908b82ff84dc09293afe2a40b8e5481563a449c5bd038e8",
+  "documentSnapshot": "f0bfae547584d20d47868ffba6273917d78738d0cbe12b741d35df98e476a528",
   "git": {
     "available": true,
-    "head": "571da45b636a90d43968a326dab28eec1dcb46fc",
+    "head": "0900375ac0ff4701febaf44b9239066bd7de9a11",
     "branch": "main"
   },
   "files": [
@@ -177,9 +177,9 @@
     {
       "path": "README.md",
       "eligible": true,
-      "sha256": "b8120ae37cae5e0c16caaf02da9179105910f461e03f9c0e8fb77cdef8f6cfa2",
-      "bytes": 6680,
-      "lines": 95,
+      "sha256": "ae47452113b84c9f5d7f5b28a6d81668084d660152e808ee6ef107867bb628f1",
+      "bytes": 6866,
+      "lines": 96,
       "kind": "documentation"
     },
     {
@@ -263,6 +263,14 @@
       "kind": "source-or-configuration"
     },
     {
+      "path": "starter/geeboh-canopy-0.5.17.tgz.sha256",
+      "eligible": true,
+      "sha256": "0884211487b7d4257f48d53e0bdffbb27bf0cacad355bb21240427cb88241a75",
+      "bytes": 91,
+      "lines": 1,
+      "kind": "source-or-configuration"
+    },
+    {
       "path": "starter/integration/global.test.mjs",
       "eligible": true,
       "sha256": "428a748c89cb81fff04e801dc382f1d79f657cda57cf0b162aae99d8756e8ef6",
@@ -297,7 +305,7 @@
     {
       "path": "starter/package-lock.json",
       "eligible": true,
-      "sha256": "3aab4c06de9f38cb3df519290469853001699c347d5eb339e82520aa56ecac98",
+      "sha256": "1799f89b4ae0e9170e36f6eeea9d0beedaedd2c034a948be2a5e315cb7f477e1",
       "bytes": 2925,
       "lines": 95,
       "kind": "source-or-configuration"
@@ -305,7 +313,7 @@
     {
       "path": "starter/package.json",
       "eligible": true,
-      "sha256": "e65eb28f8d2205c7540df9119af110a8996523392415ed60a95585fb604ff598",
+      "sha256": "678b3aba8d3db863383c617e1f23a1ab3417fe61bdb85400e51847f8f99d7fda",
       "bytes": 968,
       "lines": 30,
       "kind": "source-or-configuration"
@@ -321,7 +329,7 @@
     {
       "path": "starter/README.md",
       "eligible": true,
-      "sha256": "96a0369661a3e9977a8f7eedf91a4bdf66ecd93d7b5a32a66c3366137870f962",
+      "sha256": "ed205abf389f12bcae763d32176ff1a9c338be70ea3a0a07b3a98cfeec2709cc",
       "bytes": 7155,
       "lines": 125,
       "kind": "documentation"
@@ -433,9 +441,9 @@
     {
       "path": "starter/src/control-client.ts",
       "eligible": true,
-      "sha256": "3edf06b6c5c09a7d12cddaab2d9b029ad26e53cd6003e1710635044bbac27aab",
-      "bytes": 3865,
-      "lines": 68,
+      "sha256": "2ae344cf5f9258326a617683b13ee5170b1896f27a1e471312e5671b508f023f",
+      "bytes": 3916,
+      "lines": 69,
       "kind": "source-or-configuration"
     },
     {
@@ -465,9 +473,9 @@
     {
       "path": "starter/src/installation.ts",
       "eligible": true,
-      "sha256": "1b317c298945c322051fd7d114036949679add7a31527da4874a9aff1f6c626b",
-      "bytes": 35632,
-      "lines": 519,
+      "sha256": "29eb7c706d189eb6eae5b6fa41b1845c06fd33aeb45cbff43249510cd6ff54e0",
+      "bytes": 39462,
+      "lines": 591,
       "kind": "source-or-configuration"
     },
     {
@@ -609,9 +617,9 @@
     {
       "path": "starter/test/installation.test.ts",
       "eligible": true,
-      "sha256": "b86b9f599f33abcf8070b931fb4e2db82dec5841dbdfd6719d05cabd861783d0",
-      "bytes": 7266,
-      "lines": 92,
+      "sha256": "885aac87e0e5fff66cfe37814d77de64f8cf9a2942ba4d4fab3697b1d96f670c",
+      "bytes": 9415,
+      "lines": 119,
       "kind": "source-or-configuration"
     },
     {
@@ -851,7 +859,7 @@
     {
       "path": "docs/documenter/00-index.md",
       "eligible": true,
-      "sha256": "977f06e3f0eb63acefff5303896a2a85dc1cb0ea88381a82c004861ca13b2c94",
+      "sha256": "90af52b1e4bc41595de889d27b3d71543f637cb18e86d2b7ad8af6340924046b",
       "bytes": 1505,
       "lines": 20,
       "kind": "documentation"
@@ -867,7 +875,7 @@
     {
       "path": "docs/documenter/02-setup.md",
       "eligible": true,
-      "sha256": "acc2c6f091d11c8ebdb641a6308113a67c31cb30a61349ec647950ec35066c02",
+      "sha256": "92bba9cdcbbb976e970f862734da0664d7fa5819fc0687c5041a1f3f14139b89",
       "bytes": 2282,
       "lines": 60,
       "kind": "documentation"
@@ -891,7 +899,7 @@
     {
       "path": "docs/documenter/06-reference/packaging.md",
       "eligible": true,
-      "sha256": "420d1be09f42479bc60a9d14ffb7b20ff07c7a061235b2edc8a749bfccd847e6",
+      "sha256": "ad12fd77a7f343274bf75b12ec58f3b938e4645fa95799a9fd5f87947f893a2c",
       "bytes": 2128,
       "lines": 34,
       "kind": "documentation"
@@ -923,7 +931,7 @@
     {
       "path": "docs/documenter/10-testing.md",
       "eligible": true,
-      "sha256": "806db1367c4594673f90097ae66896ec0dd60def6740c4d144e82ac4e5b77f3d",
+      "sha256": "c9d653b9f3caf756536182b41298eda6db299ebdc0b1f1a395793c23af627fd2",
       "bytes": 2082,
       "lines": 32,
       "kind": "documentation"
@@ -963,7 +971,7 @@
     {
       "path": "docs/documenter/unknowns.md",
       "eligible": true,
-      "sha256": "075be1f9cdd2c7618512301daf0dbc8f80d59105e7f985055db610f6db3d8987",
+      "sha256": "b3eda7091b164bf2d748b418fd6ade9ba421df56de69654813792331f0e8626e",
       "bytes": 2418,
       "lines": 23,
       "kind": "documentation"
@@ -979,9 +987,9 @@
     {
       "path": "docs/LIFECYCLE.md",
       "eligible": true,
-      "sha256": "cc91435134583a0edb88dc2235af9b55423f5f7b396ded8a7080e6a072fe2577",
-      "bytes": 23229,
-      "lines": 258,
+      "sha256": "749c26bf44283150c148d7f8015434eafe7f9b7564ec0388d1bf85ec5a913302",
+      "bytes": 23606,
+      "lines": 260,
       "kind": "documentation"
     },
     {
@@ -1059,9 +1067,9 @@
     {
       "path": "docs/VERIFICATION.md",
       "eligible": true,
-      "sha256": "720ccdf0fe6d44f6d9e19287c24a1952331c9b4c3748a1623c9b34af054a7565",
-      "bytes": 9545,
-      "lines": 99,
+      "sha256": "46b2ec1c24dcf58aaa7daf566084d990113c4f0039ee98a136ce4216c2c8a541",
+      "bytes": 9840,
+      "lines": 100,
       "kind": "documentation"
     }
   ],
@@ -1158,6 +1166,11 @@
     },
     {
       "path": "starter/geeboh-canopy-0.5.16.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.17.tgz",
       "reason": "git-ignored",
       "acknowledged": true
     },
