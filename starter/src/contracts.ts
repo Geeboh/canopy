@@ -102,6 +102,7 @@ export interface WorkerUsageReceipt {
   currency: string | null;
   coverage: 'complete' | 'partial' | 'unknown';
 }
+export type WorkerUsageObservation = Omit<WorkerUsageReceipt, 'workerId'>;
 export interface UsageSummary {
   state: 'observed' | 'fixture' | 'unknown';
   receiptCount: number;

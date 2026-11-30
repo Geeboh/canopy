@@ -10,7 +10,7 @@ import { createLifecycleProvider, readLifecycleOperation, writeInstallation } fr
 import { controlRequest } from './control-client.ts';
 import { spawnLifecycleRunner as spawnLifecycleRunnerProcess } from './lifecycle-dispatch.ts';
 import { COMMANDS, type CommandName } from './commands.ts';
-import { DomainError, invariant, objectInput } from './contracts.ts';
+import { DomainError, invariant, objectInput, type WorkerUsageObservation } from './contracts.ts';
 
 const installation = await readInstallation();
 const lifecycleOperation = await readLifecycleOperation(installation.paths);
@@ -50,7 +50,7 @@ async function dispatchRestart(operationId: string | null) {
   setImmediate(() => { void stop().then(() => process.exit(0)).catch(error => { console.error(String(error)); process.exit(1); }); });
 }
 const lifecycle = createLifecycleProvider(installation, dispatchRestart, { activeSessions: () => activeSessions.size, serviceIdentity: () => ({ instanceId, pid: process.pid }) });
-const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, ompWorkerObservationInstalled: true, network: installation.network });
+const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, ompWorkerObservationInstalled: true, ompUsageObservationInstalled: true, network: installation.network });
 if (installation.network.port === 0) {
   installation.network = { ...installation.network, port: Number(new URL(web.origin).port) };
   installation.revision++;
@@ -74,6 +74,37 @@ function controlString(value: unknown, label: string, max: number): string {
   invariant(typeof value === 'string' && value.length > 0 && value.length <= max, 'invalid_source', `${label} is invalid.`);
   invariant(!/[\u0000-\u001f\u007f]/u.test(value), 'invalid_source', `${label} contains control characters.`);
   return value;
+}
+function controlUsage(value: unknown): WorkerUsageObservation {
+  const input = objectInput(value);
+  const controlDate = (raw: unknown, label: string): string | null => {
+    if (raw === null) return null;
+    const value = controlString(raw, label, 64);
+    invariant(Number.isFinite(Date.parse(value)), 'invalid_source', `${label} is invalid.`);
+    return value;
+  };
+  const receiptId = controlString(input.receiptId, 'Usage receipt id', 256);
+  const sourceId = controlString(input.sourceId, 'Usage source id', 1024);
+  const observedAt = controlDate(input.observedAt, 'Usage observedAt');
+  const tokens = (raw: unknown, label: string): number => {
+    invariant(typeof raw === 'number' && Number.isSafeInteger(raw) && raw >= 0, 'invalid_source', `${label} is invalid.`);
+    return raw;
+  };
+  invariant(observedAt !== null, 'invalid_source', 'Usage observedAt is required.');
+  invariant(input.cost === null && input.currency === null, 'invalid_source', 'OMP message usage cannot claim cost or currency.');
+  invariant(input.coverage === 'partial' || input.coverage === 'unknown', 'invalid_source', 'OMP message usage coverage is invalid.');
+  return {
+    receiptId,
+    sourceId,
+    observedAt,
+    periodStart: controlDate(input.periodStart, 'Usage periodStart'),
+    periodEnd: controlDate(input.periodEnd, 'Usage periodEnd'),
+    tokensIn: tokens(input.tokensIn, 'Usage tokensIn'),
+    tokensOut: tokens(input.tokensOut, 'Usage tokensOut'),
+    cost: null,
+    currency: null,
+    coverage: input.coverage,
+  };
 }
 
 async function projectForCwd(cwd: string) {
@@ -132,9 +163,11 @@ const control = createServer(async (req, res) => {
         const sessionId = controlString(input.sessionId, 'Worker session id', 512);
         const state = input.state;
         invariant(state === 'running' || state === 'idle' || state === 'aborted' || state === 'unknown', 'invalid_source', 'Worker state is invalid.');
+        const usage = input.usage === undefined || input.usage === null ? null : controlUsage(input.usage);
         const name = input.name === undefined ? null : controlString(input.name, 'Worker name', 200);
         const project = await projectForCwd(cwd);
         if (state === 'unknown') {
+          invariant(usage === null, 'invalid_source', 'A disconnected worker cannot carry usage.');
           const projection = await mutate(
             'worker.disconnected',
             () => web.app.disconnectRuntimeWorker(project.id, sessionId),
@@ -149,13 +182,13 @@ const control = createServer(async (req, res) => {
         invariant(name !== null, 'invalid_source', 'A worker observation requires a name.');
         const projection = await mutate(
           'worker.observed',
-          () => web.app.observeRuntimeWorker(project.id, sessionId, name, state),
+          () => web.app.observeRuntimeWorker(project.id, sessionId, name, state, usage),
           project.id,
           value => value.changed,
-          value => ({ workerId: value.worker.id, sessionId, name: value.worker.name, state: value.worker.state }),
+          value => ({ workerId: value.worker.id, sessionId, name: value.worker.name, state: value.worker.state, receiptId: value.worker.reportedUsage?.receiptId ?? null }),
         );
-        activeSessions.add(sessionId);
-        result = { projectId: project.id, workerId: projection.worker.id, sessionId, name: projection.worker.name, state: projection.worker.state, changed: projection.changed };
+        if (projection.changed) activeSessions.add(sessionId);
+        result = { projectId: project.id, workerId: projection.worker.id, sessionId, name: projection.worker.name, state: projection.worker.state, receiptId: projection.worker.reportedUsage?.receiptId ?? null, changed: projection.changed };
         break;
       }
       case '/disconnect': {

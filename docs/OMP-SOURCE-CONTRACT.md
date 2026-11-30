@@ -4,9 +4,9 @@ Canopy treats each OMP session as a separate source observation.
 
 ## Qualified host facts
 
-OMP 19.2.1 creates an `EventBus` per `AgentSession` when no bus is supplied. The SDK passes that bus while loading and binding extensions. Extension factories are rebound for child sessions, so an extension instance and its event subscriptions are session-bound. Canopy must not use `pi.events` as a global cross-session source.
+OMP 19.2.1 creates an `EventBus` per `AgentSession` when no bus is supplied. SDK passes bus while loading and binding extensions. Extension factories rebound child sessions, so extension instance and its event subscriptions are session-bound. Canopy must not use `pi.events` global cross-session source.
 
-The extension receives `ctx.sessionManager.getSessionId()`, `ctx.sessionManager.getBranch()`, `ctx.sessionManager.getUsageStatistics()`, `ctx.cwd`, and `ctx.agent`. These values identify the observation session, source branch, cumulative session usage, recorded workspace and runtime agent identity. Usage snapshots are cumulative. Canopy stores deltas per session and never sums the same cumulative snapshot twice.
+The extension receives `ctx.sessionManager.getSessionId()`, `ctx.sessionManager.getBranch()`, `ctx.cwd`, and `ctx.agent`. Completed assistant `message_end` events carry per-message `message.usage.input` and `message.usage.output` token counts. Canopy stores a stable receipt for each verified message identity and leaves cost and currency unknown. Cumulative usage snapshots and context occupancy are not spending receipts.
 
 The Pi Tasks state event is `pi-tasks:state`, version `1`, with reasons `session_start`, `session_tree`, and `task_mutation`. Its payload contains a snapshot of task state without the event journal. Canopy accepts this event only after validating the widget, version, payload bounds, task origins, hierarchy and evidence ownership.
 

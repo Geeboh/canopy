@@ -2,7 +2,7 @@
 
 A work breakdown dashboard for Oh My Pi. One user-global installation serves every registered project.
 
-The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.18](https://github.com/Geeboh/canopy/releases/tag/v0.5.18) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
+The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.20](https://github.com/Geeboh/canopy/releases/tag/v0.5.20) published milestones. Optional external feeds, remote transport, provider billing and complete usage history remain explicitly unsupported.
 
 ## Verified behavior
 
@@ -88,7 +88,7 @@ The dashboard reviews and applies a candidate. Update receipts remain pending un
 
 ## Remaining qualification
 
-External signed feeds, long-term daemon health, full Canopy-state purge, remote transport and production worker/usage adapters still require qualification. Local Ed25519 attestation, runtime syntax checks, durable restart health verification, rollback receipts, bounded application-asset purge, active-session lifecycle deferral and metadata refresh are included.
+External signed feeds, long-term daemon health, full Canopy-state purge, remote transport, provider billing and complete usage history remain unqualified. Local Ed25519 attestation, runtime syntax checks, durable restart health verification, rollback receipts, bounded application-asset purge, active-session lifecycle deferral and metadata refresh included.
 
 Read [implementation status](docs/STARTER-STATUS.md), [verification](docs/VERIFICATION.md), [compatibility](docs/COMPATIBILITY.md), and the [acceptance matrix](docs/08-ACCEPTANCE-CRITERIA.md).
 

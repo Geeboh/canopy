@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { parseOmpMessageUsage } from './adapters/omp.ts';
 import { controlRequest, ensureService } from './control-client.ts';
 import { readInstallation, installationPaths } from './installation-paths.ts';
 import { readFile } from 'node:fs/promises';
@@ -12,7 +13,7 @@ interface CommandContext {
 }
 interface OmpExtension {
   registerCommand(name: string, command: { description: string; handler(args: string, context: CommandContext): Promise<void> }): void;
-  on(event: 'session_start' | 'session_shutdown' | 'agent_start' | 'agent_end', handler: (event: unknown, context: CommandContext) => Promise<void>): void;
+  on(event: 'session_start' | 'session_shutdown' | 'agent_start' | 'agent_end' | 'message_end', handler: (event: unknown, context: CommandContext) => Promise<void>): void;
   events: { on(channel: string, handler: (data: unknown) => void): () => boolean };
 }
 const execute = promisify(execFile);
@@ -60,9 +61,23 @@ async function sendWorkerObservation(event: unknown, context: CommandContext, st
     state,
   });
 }
+async function sendWorkerUsage(event: unknown, context: CommandContext): Promise<void> {
+  const usage = parseOmpMessageUsage(event, context.sessionManager.getSessionId());
+  if (!usage) return;
+  const installation = await boundInstallation();
+  await ensureService(installation);
+  await controlRequest(installation.paths.socket, 'worker-observation', {
+    cwd: context.cwd,
+    sessionId: context.sessionManager.getSessionId(),
+    name: eventWorkerName(event),
+    state: 'running',
+    usage,
+  });
+}
 
 export default function canopy(omp: OmpExtension) {
   let observationWarningShown = false;
+  let usageWarningShown = false;
   omp.registerCommand('wbs', {
     description: 'Open Canopy or query tree, why, next, workers, changes, doctor, and fix --dry-run.',
     async handler(raw, context) {
@@ -109,6 +124,16 @@ export default function canopy(omp: OmpExtension) {
       if (!observationWarningShown) {
         observationWarningShown = true;
         context.ui.notify(error instanceof Error ? `Canopy worker observation unavailable: ${error.message}` : 'Canopy worker observation unavailable.', 'warning');
+      }
+    }
+  });
+  omp.on('message_end', async (event, context) => {
+    try {
+      await sendWorkerUsage(event, context);
+    } catch (error) {
+      if (!usageWarningShown) {
+        usageWarningShown = true;
+        context.ui.notify(error instanceof Error ? `Canopy usage observation unavailable: ${error.message}` : 'Canopy usage observation unavailable.', 'warning');
       }
     }
   });

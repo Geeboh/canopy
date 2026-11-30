@@ -31,8 +31,9 @@ test('retained install activates verified current release before service start',
   await writeInstallation(record);
   const candidate = path.join(root, 'candidate');
   await mkdir(path.join(candidate, 'starter/src'), { recursive: true });
+  await mkdir(path.join(candidate, 'starter/src/adapters'), { recursive: true });
   await writeFile(path.join(candidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.4.0' }));
-  for (const file of ['service-main.js', 'lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(candidate, 'starter/src', file), 'export {};');
+  for (const file of ['service-main.js', 'lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js', 'adapters/omp.js']) await writeFile(path.join(candidate, 'starter/src', file), 'export {};');
   const staged = await prepareRetainedRelease(record, candidate, '0.4.0');
   await activateRetainedRelease(record, staged);
   const persisted = await readInstallation(record.paths);
@@ -57,8 +58,9 @@ test('live lifecycle accepts owner-staged releases and preserves a backup on upd
   await writeFile(path.join(bridge, 'src', 'contracts.js'), 'old');
   const candidate = path.join(root, 'candidate');
   await mkdir(path.join(candidate, 'starter/src'), { recursive: true });
+  await mkdir(path.join(candidate, 'starter/src/adapters'), { recursive: true });
   await writeFile(path.join(candidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.4.0' }));
-  for (const file of ['service-main.js', 'lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(candidate, 'starter/src', file), file);
+  for (const file of ['service-main.js', 'lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js', 'adapters/omp.js']) await writeFile(path.join(candidate, 'starter/src', file), file);
   const record: InstallationRecord = { schemaVersion: 2, id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', version: '0.3.0', revision: 1, network: loopbackNetwork(1234),
     paths: { state, assets, unit: path.join(root, 'canopy.service'), socket: path.join(state, 'control.sock') }, node: process.execPath, omp: '/bin/false', ompEnvironment: {}, release: path.join(assets, 'releases', '0.3.0'), bridge, supervision: 'direct', installedAt: new Date().toISOString() };
   await mkdir(record.release, { recursive: true });
@@ -74,10 +76,10 @@ test('live lifecycle accepts owner-staged releases and preserves a backup on upd
   await writeFile(attestationPath, validAttestation);
   const invalidCandidate = path.join(root, 'candidate-invalid');
   await mkdir(path.join(invalidCandidate, 'starter/src'), { recursive: true });
+  await mkdir(path.join(invalidCandidate, 'starter/src/adapters'), { recursive: true });
   await writeFile(path.join(invalidCandidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.6.0' }));
   await writeFile(path.join(invalidCandidate, 'starter/src/service-main.js'), 'const = ;');
-  for (const file of ['lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(invalidCandidate, 'starter/src', file), file);
-  await stageRelease(invalidCandidate, record.paths);
+  for (const file of ['lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js', 'adapters/omp.js']) await writeFile(path.join(invalidCandidate, 'starter/src', file), file);
   let activeSessions = 1;
   const provider = createLifecycleProvider(record, () => { restarted = true; }, { activeSessions: () => activeSessions });
   const status = await provider.status() as { availableVersion: string; updateAvailable: boolean };
@@ -99,8 +101,9 @@ test('live lifecycle accepts owner-staged releases and preserves a backup on upd
   await lstat(path.join(operation!.backup, 'bridge', 'src'));
   const failedCandidate = path.join(root, 'candidate-fail');
   await mkdir(path.join(failedCandidate, 'starter/src'), { recursive: true });
+  await mkdir(path.join(failedCandidate, 'starter/src/adapters'), { recursive: true });
   await writeFile(path.join(failedCandidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.5.0' }));
-for (const file of ['service-main.js', 'lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(failedCandidate, 'starter/src', file), file);
+  for (const file of ['service-main.js', 'lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js', 'adapters/omp.js']) await writeFile(path.join(failedCandidate, 'starter/src', file), file);
   await stageRelease(failedCandidate, record.paths);
   const failedPlan = await provider.plan('update', record.revision) as { planId: string; expectedRevision: number };
   const failedStaged = await provider.stage(failedPlan.planId, failedPlan.expectedRevision) as { expectedRevision: number };

@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Project, Worker } from './contracts.ts';
-import { DomainError, invariant, objectInput } from './contracts.ts';
+import { DomainError, invariant, objectInput, type Project, type Worker, type WorkerUsageObservation } from './contracts.ts';
 import { normalizePiTasks } from './adapters/pi-tasks.ts';
 import type { SourceIdentity, SourceObservation, TaskSourceProjection } from './source-contracts.ts';
 
@@ -48,15 +47,22 @@ function isRuntimeWorker(projectId: string, workerId: string): boolean {
   return workerId.startsWith(`${projectId}:worker:${RUNTIME_WORKER_ID_PREFIX}`);
 }
 
-export function observeRuntimeWorker(project: Project, sessionId: unknown, name: unknown, state: unknown): { changed: boolean; worker: Worker } {
+export function observeRuntimeWorker(project: Project, sessionId: unknown, name: unknown, state: unknown, usage: WorkerUsageObservation | null = null): { changed: boolean; worker: Worker } {
   const session = boundedString(sessionId, 'worker session id', MAX_SESSION_ID);
   const worker = workerName(name);
   const nextState = workerState(state);
   const id = runtimeWorkerId(project.id, session);
   const existing = project.workers?.find(candidate => candidate.id === id);
-  if (existing && existing.source === 'observed' && (existing.itemId !== null || existing.reportedUsage !== null)) {
+  if (existing && !isRuntimeWorker(project.id, id) && existing.source === 'observed' && (existing.itemId !== null || existing.reportedUsage !== null)) {
     return { changed: false, worker: structuredClone(existing) };
   }
+  if (usage !== null && existing?.source === 'unavailable') return { changed: false, worker: structuredClone(existing) };
+  if (usage !== null && existing?.reportedUsage?.receiptId === usage.receiptId) return { changed: false, worker: structuredClone(existing) };
+  const nextUsage = usage === null
+    ? existing?.reportedUsage ?? null
+    : existing?.reportedUsage?.receiptId === usage.receiptId
+      ? existing.reportedUsage
+      : { ...usage, workerId: id };
   const next: Worker = {
     id,
     projectId: project.id,
@@ -65,7 +71,7 @@ export function observeRuntimeWorker(project: Project, sessionId: unknown, name:
     itemId: null,
     source: nextState === 'unknown' ? 'unavailable' : 'observed',
     fixture: false,
-    reportedUsage: null,
+    reportedUsage: nextUsage,
   };
   const unchanged = existing
     && existing.name === next.name
@@ -83,7 +89,7 @@ export function disconnectRuntimeWorker(project: Project, sessionId: unknown): {
   const id = runtimeWorkerId(project.id, sessionId);
   const existing = project.workers?.find(candidate => candidate.id === id);
   if (!existing) return { changed: false, worker: null };
-  if (existing.source === 'observed' && (existing.itemId !== null || existing.reportedUsage !== null)) {
+  if (!isRuntimeWorker(project.id, id) && existing.source === 'observed' && (existing.itemId !== null || existing.reportedUsage !== null)) {
     return { changed: false, worker: structuredClone(existing) };
   }
   const next: Worker = { ...existing, state: 'unknown', source: 'unavailable', itemId: null, reportedUsage: null };

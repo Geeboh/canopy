@@ -156,10 +156,13 @@ export async function writeServiceUnit(record: InstallationRecord) {
   await writeFile(record.paths.unit, `${marker}\n[Unit]\nDescription=Canopy project dashboard\n\n[Service]\nType=simple\nKillMode=process\nExecStart=${command}\nEnvironment=${quoteUnit('CANOPY_STATE_DIR=' + record.paths.state)}\nRestart=on-failure\nRestartPreventExitStatus=73\nRestartSec=2\nUMask=0077\n\n[Install]\nWantedBy=default.target\n`, { mode: 0o600 });
   await execute('/usr/bin/systemctl', ['--user', 'daemon-reload'], { timeout: 10_000, maxBuffer: 65_536 });
 }
-const BRIDGE_FILES = ['extension.js', 'control-client.js', 'installation-paths.js', 'network.js', 'contracts.js'];
+const BRIDGE_FILES = ['extension.js', 'control-client.js', 'installation-paths.js', 'network.js', 'contracts.js', 'adapters/omp.js'];
 export async function copyReleaseBridge(release: string, bridge: string) {
-  await mkdir(path.join(bridge, 'src'), { recursive: true, mode: 0o700 });
-  for (const filename of BRIDGE_FILES) await cp(path.join(release, 'starter/src', filename), path.join(bridge, 'src', filename));
+  for (const filename of BRIDGE_FILES) {
+    const destination = path.join(bridge, 'src', filename);
+    await mkdir(path.dirname(destination), { recursive: true, mode: 0o700 });
+    await cp(path.join(release, 'starter/src', filename), destination);
+  }
 }
 async function registerService(record: InstallationRecord) {
   if (record.supervision === 'direct') return;
@@ -232,7 +235,11 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
     await cp(compiled.source, release, { recursive: true, force: false, errorOnExist: false });
     const bridge = path.join(paths.assets, 'bridge');
     await mkdir(path.join(bridge, 'src'), { recursive: true, mode: 0o700 });
-    for (const filename of ['extension.js', 'control-client.js', 'installation-paths.js', 'network.js', 'contracts.js']) await cp(path.join(release, 'starter/src', filename), path.join(bridge, 'src', filename));
+    for (const filename of BRIDGE_FILES) {
+      const destination = path.join(bridge, 'src', filename);
+      await mkdir(path.dirname(destination), { recursive: true, mode: 0o700 });
+      await cp(path.join(release, 'starter/src', filename), destination);
+    }
     await writeFile(path.join(bridge, 'package.json'), JSON.stringify({ name: PACKAGE_NAME, version: compiled.version, type: 'module', private: true, omp: { extensions: ['./src/extension.js'] } }, null, 2) + '\n', { mode: 0o600 });
     await writeFile(path.join(bridge, 'binding.json'), JSON.stringify({ state: paths.state }) + '\n', { mode: 0o600 });
     record = { schemaVersion: 2, id: randomUUID(), version: compiled.version, revision: 1, network: requested ?? loopbackNetwork(0), paths, node: process.execPath, omp, ompEnvironment: environment, release, bridge, supervision: selectedSupervision, installedAt: new Date().toISOString() };
@@ -293,7 +300,7 @@ export async function install(supervision: 'systemd' | 'direct', networkOptions?
   const result = await execute('/usr/bin/flock', args, { timeout: 60_000, maxBuffer: 262_144, env: process.env });
   return objectInput(JSON.parse(result.stdout));
 }
-const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/lifecycle-runner.js', 'starter/src/network.js', 'starter/src/installation.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js'];
+const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/lifecycle-runner.js', 'starter/src/network.js', 'starter/src/installation.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js', 'starter/src/adapters/omp.js'];
 async function releaseKeys(record: InstallationRecord) {
   const privatePath = path.join(record.paths.state, 'release-signing-key.pem');
   const publicPath = path.join(record.paths.state, 'release-signing-public.pem');

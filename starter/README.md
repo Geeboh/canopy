@@ -76,7 +76,7 @@ One service owns all projects. Import never installs packages or writes project 
 
 ## OMP package management
 
-The v0.5.18 package is not published to npm. Local development uses:
+The v0.5.20 package is not published to npm. Local development uses:
 
 ```sh
 omp plugin link /absolute/path/to/starter/dist
@@ -94,9 +94,8 @@ Root availability is unknown after restart until checked. Failed access marks it
 
 ## Progress and settings
 
-Progress counts verified defined leaves once. Parents and milestones do not inflate the denominator. Scope gaps, unknown observations and accepted completion remain separate. Worker activity never approves work.
-The live OMP bridge reports `agent_start` and `agent_end` through the worker observation adapter. Canopy derives one stable worker ID from the registered project and OMP session. Lifecycle events do not infer task assignment, progress, or usage. Session shutdown marks the worker `unknown` with an unavailable source. Fixture workers remain separate.
-
+Progress counts verified defined leaves once. Parents and milestones do not inflate denominator. Scope gaps, unknown observations and accepted completion remain separate. Worker activity never approves work.
+The live OMP bridge reports `agent_start`, `agent_end` and validated assistant `message_end` token usage through the worker observation adapter. Canopy derives one stable worker ID and stable message receipt ID from the registered project and OMP session. Lifecycle and usage events do not infer task assignment, progress, acceptance, or cost. Usage cost and currency remain unknown with partial coverage. Session shutdown marks the worker `unknown` and clears its usage. Fixture workers remain separate.
 Inheritance is the absence of an override. False, zero and equal-to-global values remain explicit overrides. Field, section and project restoration remove keys. Bulk reset captures project membership and revisions; guarded undo preserves later edits. Only the separate global configuration reset reopens setup.
 
 ## Verification
