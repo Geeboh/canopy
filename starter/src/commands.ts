@@ -135,7 +135,11 @@ export function executeCommand(context: Context, name: CommandName, input: Recor
           dispatched: false,
         };
       }
-      case 'workers': return { workers: context.workers.filter(worker => projects.some(project => project.id === worker.projectId)), unobservedProjectIds: projects.filter(project => project.sourceMode === 'unobserved').map(project => project.id), dataSource: context.mode === 'live' ? 'unobserved' : 'fixture', live: false };
+      case 'workers': {
+        const workers = context.workers.filter(worker => projects.some(project => project.id === worker.projectId));
+        const observed = context.mode === 'live' && workers.some(worker => worker.source === 'observed');
+        return { workers, unobservedProjectIds: projects.filter(project => project.sourceMode === 'unobserved').map(project => project.id), dataSource: observed ? 'observed' : context.mode === 'live' ? 'unavailable' : 'fixture', live: observed };
+      }
       case 'changes': return { events: projectId ? context.recentEvents.filter(event => event.projectId === projectId) : context.recentEvents, includesGlobalEvents: !projectId };
       case 'doctor': return { capabilities: context.capabilities, checks: projects.map(projectSummary), mutated: false };
       case 'fix': invariant(input.dryRun === true, 'unsupported', 'Only the proposed fix dry-run is available. No repair is executed.', 501); return { proposed: true, dryRun: true, changes: [], blockers: ['A qualified source adapter is required before proposing or executing repairs.'], mutated: false };
