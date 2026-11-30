@@ -18,6 +18,8 @@ const manifest = JSON.parse(await readFile(path.join(installation, 'MANIFEST.jso
 const packageManifest = JSON.parse(await readFile(path.join(installation, 'package.json'), 'utf8'));
 assert.equal(packageManifest.private, undefined);
 assert.deepEqual(packageManifest.omp.extensions, ['./starter/src/extension.js']);
+const installer = await readFile(path.join(installation, 'install.sh'), 'utf8');
+assert.match(installer, /install\|update/);
 for (const entry of manifest.files) {
   const content = await readFile(path.join(installation, entry.path));
   assert.equal(content.length, entry.bytes);
