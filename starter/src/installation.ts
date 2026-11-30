@@ -89,6 +89,16 @@ async function ompExecutable() {
   }
   throw new Error('OMP is not installed on the executable search path.');
 }
+interface CompiledPackage {
+  source: string;
+  version: string;
+}
+async function currentCompiledPackage(): Promise<CompiledPackage> {
+  const source = fileURLToPath(new URL('../../', import.meta.url));
+  const manifest = objectInput(JSON.parse(await readFile(path.join(source, 'package.json'), 'utf8')));
+  invariant(manifest.name === PACKAGE_NAME && typeof manifest.version === 'string' && /^[0-9A-Za-z.-]+$/u.test(manifest.version), 'build_required', 'Run the installer from a compiled Canopy release.');
+  return { source, version: manifest.version };
+}
 function ompEnvironment() {
   const result: Record<string, string> = {};
   for (const key of ['HOME', 'OMP_PROFILE', 'PI_PROFILE', 'PI_CONFIG_DIR', 'PI_CODING_AGENT_DIR', 'XDG_DATA_HOME', 'XDG_STATE_HOME', 'XDG_CACHE_HOME']) {
@@ -97,6 +107,7 @@ function ompEnvironment() {
   }
   return result;
 }
+
 const quoteUnit = (value: string) => {
   invariant(!/[\u0000-\u001f\u007f]/.test(value), 'invalid_service_path', 'Service paths cannot contain control characters.');
   return '"' + value.replaceAll('%', '%%').replaceAll('\\', '\\\\').replaceAll('"', '\\"') + '"';
@@ -171,7 +182,13 @@ function withRollbackDiagnostic(error: unknown, rollbackError: unknown) {
   primary.message = `${primary.message} Rollback failed: ${rollbackErrorMessage(rollbackError)}`;
   return primary;
 }
-async function rollbackInstallation(record: InstallationRecord, previousNetwork: DashboardNetwork | undefined, previousSupervision: Supervision | undefined, generatedIdentity: TlsIdentity | undefined, incrementRevision: boolean) {
+async function rollbackInstallation(record: InstallationRecord, previousNetwork: DashboardNetwork | undefined, previousSupervision: Supervision | undefined, generatedIdentity: TlsIdentity | undefined, incrementRevision: boolean, releaseActivation?: RetainedReleaseActivation) {
+  if (releaseActivation) {
+    record.release = releaseActivation.previousRelease;
+    record.version = releaseActivation.previousVersion;
+    await cp(releaseActivation.bridgeBackup, record.bridge, { recursive: true, force: true });
+    await rm(releaseActivation.candidateRelease, { recursive: true, force: true });
+  }
   if (previousNetwork) record.network = previousNetwork;
   if (previousSupervision) record.supervision = previousSupervision;
   record.supervision = await resolveSupervision(record.supervision);
@@ -181,6 +198,7 @@ async function rollbackInstallation(record: InstallationRecord, previousNetwork:
   await registerService(record);
   await ensureService(record);
 }
+
 export async function installLocked(supervision: 'systemd' | 'direct', networkOptions?: InstallationNetworkOptions) {
   invariant(Number(process.versions.node.split('.')[0]) >= 24, 'unsupported_runtime', 'Canopy requires Node 24 or newer.', 501);
   invariant(process.platform === 'linux' && process.arch === 'x64', 'unsupported_platform', 'This Canopy build supports Linux x64 only.', 501);
@@ -189,6 +207,8 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
   await privateDirectory(paths.assets);
   let record: InstallationRecord | undefined;
   try { record = await readInstallation(paths); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  let compiled: CompiledPackage | undefined;
+  if (record) compiled = await currentCompiledPackage();
   const networkRequest = await requestedNetwork(record?.network, networkOptions, paths.state);
   const selectedSupervision = await resolveSupervision(supervision, record?.supervision);
   const requested = networkRequest.network;
@@ -201,40 +221,44 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
       invariant((await readdir(paths.assets)).length === 0, 'installation_conflict', 'Refusing to overwrite an existing application directory.', 409);
       await writeFile(marker, PACKAGE_NAME + '\n', { flag: 'wx', mode: 0o600 });
     }
-    const source = fileURLToPath(new URL('../../', import.meta.url));
-    const manifest = objectInput(JSON.parse(await readFile(path.join(source, 'package.json'), 'utf8')));
-    invariant(manifest.name === PACKAGE_NAME && typeof manifest.version === 'string' && /^[0-9A-Za-z.-]+$/.test(manifest.version), 'build_required', 'Run the installer from a compiled Canopy release.');
-    const filesystem = objectInput(JSON.parse((await execute(path.join(source, 'starter/native/rooted'), ['inspect', paths.state], { timeout: 5000, maxBuffer: 16_384 })).stdout));
+    compiled = await currentCompiledPackage();
+    const filesystem = objectInput(JSON.parse((await execute(path.join(compiled.source, 'starter/native/rooted'), ['inspect', paths.state], { timeout: 5000, maxBuffer: 16_384 })).stdout));
     invariant(filesystem.ok === true, 'filesystem_unavailable', 'The bundled rooted filesystem helper is not supported by this host.', 501);
     const omp = await ompExecutable();
     const environment = ompEnvironment();
     const version = (await execute(omp, ['--version'], { env: { PATH: process.env.PATH, ...environment }, timeout: 5000, maxBuffer: 4096 })).stdout.trim();
     invariant(SUPPORTED_OMP_VERSIONS[version] === true, 'unsupported_omp', 'This milestone is qualified for OMP 19.2.1 and 19.3.0 only.', 501);
-    const release = path.join(paths.assets, 'releases', manifest.version);
-    await cp(source, release, { recursive: true, force: false, errorOnExist: false });
+    const release = path.join(paths.assets, 'releases', compiled.version);
+    await cp(compiled.source, release, { recursive: true, force: false, errorOnExist: false });
     const bridge = path.join(paths.assets, 'bridge');
     await mkdir(path.join(bridge, 'src'), { recursive: true, mode: 0o700 });
     for (const filename of ['extension.js', 'control-client.js', 'installation-paths.js', 'network.js', 'contracts.js']) await cp(path.join(release, 'starter/src', filename), path.join(bridge, 'src', filename));
-    await writeFile(path.join(bridge, 'package.json'), JSON.stringify({ name: PACKAGE_NAME, version: manifest.version, type: 'module', private: true, omp: { extensions: ['./src/extension.js'] } }, null, 2) + '\n', { mode: 0o600 });
+    await writeFile(path.join(bridge, 'package.json'), JSON.stringify({ name: PACKAGE_NAME, version: compiled.version, type: 'module', private: true, omp: { extensions: ['./src/extension.js'] } }, null, 2) + '\n', { mode: 0o600 });
     await writeFile(path.join(bridge, 'binding.json'), JSON.stringify({ state: paths.state }) + '\n', { mode: 0o600 });
-    record = { schemaVersion: 2, id: randomUUID(), version: manifest.version, revision: 1, network: requested ?? loopbackNetwork(0), paths, node: process.execPath, omp, ompEnvironment: environment, release, bridge, supervision: selectedSupervision, installedAt: new Date().toISOString() };
+    record = { schemaVersion: 2, id: randomUUID(), version: compiled.version, revision: 1, network: requested ?? loopbackNetwork(0), paths, node: process.execPath, omp, ompEnvironment: environment, release, bridge, supervision: selectedSupervision, installedAt: new Date().toISOString() };
     await writeInstallation(record);
   }
+  let stagedRelease: ReleaseCandidate | undefined;
+  if (compiled && compiled.version !== record.version) stagedRelease = await prepareRetainedRelease(record, compiled.source, compiled.version);
   let previousNetwork: DashboardNetwork | undefined;
   let previousSupervision: Supervision | undefined;
+  let releaseActivation: RetainedReleaseActivation | undefined;
   const networkChanged = requested !== undefined && !networkEqual(record.network, requested);
   const supervisionChanged = record.supervision !== selectedSupervision;
-  if (networkChanged || supervisionChanged) {
+  const releaseChanged = stagedRelease !== undefined;
+  if (networkChanged || supervisionChanged || releaseChanged) {
     previousNetwork = networkChanged ? record.network : undefined;
     previousSupervision = supervisionChanged ? record.supervision : undefined;
     await stopForNetworkChange(record);
-    if (requested) record.network = requested;
-    record.supervision = selectedSupervision;
-    record.revision++;
-    try { await writeInstallation(record); }
-    catch (error) {
+    try {
+      if (stagedRelease) releaseActivation = await activateRetainedRelease(record, stagedRelease);
+      if (requested) record.network = requested;
+      record.supervision = selectedSupervision;
+      record.revision++;
+      await writeInstallation(record);
+    } catch (error) {
       try {
-        await rollbackInstallation(record, previousNetwork, previousSupervision, generatedIdentity, false);
+        await rollbackInstallation(record, previousNetwork, previousSupervision, generatedIdentity, false, releaseActivation);
       } catch (rollbackError) {
         throw withRollbackDiagnostic(error, rollbackError);
       }
@@ -246,18 +270,20 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
     await registerService(record);
     await ensureService(record);
   } catch (error) {
-    if (previousNetwork || previousSupervision) {
+    if (previousNetwork || previousSupervision || releaseActivation) {
       try {
-        await rollbackInstallation(record, previousNetwork, previousSupervision, generatedIdentity, true);
+        await rollbackInstallation(record, previousNetwork, previousSupervision, generatedIdentity, true, releaseActivation);
       } catch (rollbackError) {
         throw withRollbackDiagnostic(error, rollbackError);
       }
     }
     throw error;
   }
+  if (releaseActivation) await rm(releaseActivation.bridgeBackup, { recursive: true, force: true }).catch(() => {});
   if (previousNetwork?.mode === 'lan-fixed') await removeManagedIdentity(previousNetwork.tls, requested);
   return controlRequest(record.paths.socket, 'owner-link');
 }
+
 export async function install(supervision: 'systemd' | 'direct', networkOptions?: InstallationNetworkOptions) {
   const paths = installationPaths();
   await privateDirectory(paths.state);
@@ -325,7 +351,53 @@ export async function stageRelease(sourcePath: string, paths = installationPaths
   await attestRelease(record, destination);
   return { version: manifest.version, path: destination, staged: true };
 }
-interface ReleaseCandidate { version: string; path: string; attestation: 'verified' }
+export interface ReleaseCandidate { version: string; path: string; attestation: 'verified' }
+interface RetainedReleaseActivation { previousRelease: string; previousVersion: string; previousRevision: number; bridgeBackup: string; candidateRelease: string }
+export async function prepareRetainedRelease(record: InstallationRecord, sourcePath: string, expectedVersion: string): Promise<ReleaseCandidate> {
+  let staged: { version: string; path: string; staged: boolean } | undefined;
+  try {
+    staged = await stageRelease(sourcePath, record.paths);
+    invariant(staged.version === expectedVersion, 'invalid_release', 'The compiled Canopy release version changed while staging.', 409);
+    await verifyRelease(record, staged.path);
+  } catch (error) {
+    if (staged) await rm(staged.path, { recursive: true, force: true }).catch(() => {});
+    throw error;
+  }
+  invariant(staged !== undefined, 'invalid_release', 'The compiled Canopy release was not staged.', 409);
+  return { version: staged.version, path: staged.path, attestation: 'verified' };
+}
+export async function activateRetainedRelease(record: InstallationRecord, candidate: ReleaseCandidate): Promise<RetainedReleaseActivation> {
+  invariant(candidate.attestation === 'verified', 'invalid_release', 'The retained Canopy release was not verified.', 409);
+  invariant(candidate.version !== record.version, 'invalid_release', 'The retained Canopy release is already active.', 409);
+  const activation: RetainedReleaseActivation = {
+    previousRelease: record.release,
+    previousVersion: record.version,
+    previousRevision: record.revision,
+    bridgeBackup: path.join(record.paths.state, `.bridge-rollback-${randomUUID()}`),
+    candidateRelease: candidate.path,
+  };
+  await cp(record.bridge, activation.bridgeBackup, { recursive: true, force: false, errorOnExist: true });
+  try {
+    record.release = candidate.path;
+    record.version = candidate.version;
+    record.revision++;
+    await copyReleaseBridge(record.release, record.bridge);
+    await writeInstallation(record);
+  } catch (error) {
+    try {
+      record.release = activation.previousRelease;
+      record.version = activation.previousVersion;
+      record.revision = activation.previousRevision + 1;
+      await cp(activation.bridgeBackup, record.bridge, { recursive: true, force: true });
+      await writeInstallation(record);
+      await rm(activation.candidateRelease, { recursive: true, force: true });
+    } catch (rollbackError) {
+      throw withRollbackDiagnostic(error, rollbackError);
+    }
+    throw error;
+  }
+  return activation;
+}
 export interface LifecycleReceipt { receiptId: string; action: LifecycleAction; status: 'applied' | 'pending-health' | 'rolled-back' | 'failed' | 'deferred'; simulated: false; revision: number; backup: string | null; retainedData: boolean; restartRequired: boolean; activeSessions?: number; purgedAssets?: boolean; occurredAt: string; error?: string }
 export interface LifecycleOperation {
   schemaVersion: 1;

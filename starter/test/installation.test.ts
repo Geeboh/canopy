@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lstat, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createLifecycleProvider, readLifecycleOperation, stageRelease, writeInstallation } from '../src/installation.ts';
+import { activateRetainedRelease, createLifecycleProvider, prepareRetainedRelease, readLifecycleOperation, stageRelease, writeInstallation } from '../src/installation.ts';
 import { loopbackNetwork } from '../src/network.ts';
-import type { InstallationRecord } from '../src/installation-paths.ts';
+import { readInstallation, type InstallationRecord } from '../src/installation-paths.ts';
 import { selectSupervision } from '../src/installation.ts';
+
 test('installation falls back to direct supervision without user-systemd', () => {
   assert.equal(selectSupervision('systemd', false), 'direct');
   assert.equal(selectSupervision('systemd', true), 'systemd');
@@ -15,6 +16,32 @@ test('installation falls back to direct supervision without user-systemd', () =>
 test('rollback falls back from retained systemd supervision when unavailable', () => {
   assert.equal(selectSupervision('systemd', false, 'systemd'), 'direct');
 });
+test('retained install activates verified current release before service start', async (t) => {
+  const root = await mkdtemp(path.join('/tmp', 'canopy-retained-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const state = path.join(root, 'state');
+  const assets = path.join(root, 'canopy');
+  const bridge = path.join(assets, 'bridge');
+  await mkdir(path.join(state, 'backups'), { recursive: true });
+  await mkdir(path.join(bridge, 'src'), { recursive: true });
+  await writeFile(path.join(bridge, 'src', 'extension.js'), 'old');
+  const record: InstallationRecord = { schemaVersion: 2, id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', version: '0.3.0', revision: 1, network: loopbackNetwork(1234),
+    paths: { state, assets, unit: path.join(root, 'canopy.service'), socket: path.join(state, 'control.sock') }, node: process.execPath, omp: '/bin/false', ompEnvironment: {}, release: path.join(assets, 'releases', '0.3.0'), bridge, supervision: 'direct', installedAt: new Date().toISOString() };
+  await mkdir(record.release, { recursive: true });
+  await writeInstallation(record);
+  const candidate = path.join(root, 'candidate');
+  await mkdir(path.join(candidate, 'starter/src'), { recursive: true });
+  await writeFile(path.join(candidate, 'package.json'), JSON.stringify({ name: '@geeboh/canopy', version: '0.4.0' }));
+  for (const file of ['service-main.js', 'lifecycle-runner.js', 'network.js', 'installation.js', 'extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await writeFile(path.join(candidate, 'starter/src', file), 'export {};');
+  const staged = await prepareRetainedRelease(record, candidate, '0.4.0');
+  await activateRetainedRelease(record, staged);
+  const persisted = await readInstallation(record.paths);
+  assert.equal(persisted.version, '0.4.0');
+  assert.equal(persisted.release, staged.path);
+  assert.equal(await readFile(path.join(bridge, 'src', 'extension.js'), 'utf8'), 'export {};');
+  await assert.rejects(lstat(record.paths.socket), error => (error as NodeJS.ErrnoException).code === 'ENOENT');
+});
+
 test('live lifecycle accepts owner-staged releases and preserves a backup on update', async (t) => {
   const root = await mkdtemp(path.join('/tmp', 'canopy-lifecycle-'));
   t.after(() => rm(root, { recursive: true, force: true }));

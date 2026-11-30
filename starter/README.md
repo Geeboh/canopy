@@ -76,7 +76,7 @@ One service owns all projects. Import never installs packages or writes project 
 
 ## OMP package management
 
-The v0.5.16 package is not published to npm. Local development uses:
+The v0.5.17 package is not published to npm. Local development uses:
 
 ```sh
 omp plugin link /absolute/path/to/starter/dist

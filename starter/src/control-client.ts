@@ -63,6 +63,7 @@ export async function ensureService(record?: InstallationRecord): Promise<Record
     try { return await status(); } catch (error) { lastError = error; }
     await delay(50);
   }
-  const diagnostic = installation.supervision === 'systemd' ? `journalctl --user -u ${path.basename(installation.paths.unit)}` : path.join(installation.paths.state, 'service.log');
+  const logPath = path.join(installation.paths.state, 'service.log');
+  const diagnostic = installation.supervision === 'systemd' ? `journalctl --user -u ${path.basename(installation.paths.unit)} (direct log ${logPath})` : logPath;
   throw new DomainError('service_unavailable', `Canopy did not become ready. Inspect ${diagnostic}. ${lastError instanceof Error ? lastError.message : ''}`, 503);
 }

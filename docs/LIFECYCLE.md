@@ -62,6 +62,8 @@ The installer automatically selects the first current RFC1918 IPv4 interface in 
 
 Existing loopback installations stay loopback unless `canopy install --lan` or another LAN option is explicit. `canopy install --loopback` restores loopback HTTP without rotating owner authentication or deleting retained data. LAN uses Node's built-in HTTPS stack on the selected address only. The installer prefers user-systemd and automatically falls back to direct supervision when no running user manager exists. It never binds wildcard addresses, starts direct LAN HTTP, uses mDNS, a proxy, or an SSH tunnel. The installer prints one-use owner link, certificate SHA-256 fingerprint, and certificate path. Generated certificates are self-signed and require explicit trust in each remote browser. HTTPS encrypts traffic but does not make the certificate browser-trusted.
 v0.5.16 and later releases recheck user-systemd readiness during registration and restoration. If rollback also fails, the installer reports the original error with a bounded rollback diagnostic instead of masking the primary failure.
+When a newer compiled bootstrap finds a retained installation, it validates the current package identity and version, stages and attests that local release, verifies runtime syntax, updates the active release and bridge, and persists the record before starting the service. Existing application state, authentication, network configuration, and rollback data remain retained.
+
 
 ## 4. One-time installation experience
 
