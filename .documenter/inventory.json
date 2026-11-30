@@ -1,0 +1,1125 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-30T03:10:14.677Z",
+  "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+  "observationSnapshot": "02b265bf2165031c47b2f2bd52dc3ba786ca7fcd16b8724f4c69f93b1cccae95",
+  "documentSnapshot": "eb5927bbc0b22ec949a7b66fbd6442e5b81b6751b0fd9066d1e417890cab0ff9",
+  "git": {
+    "available": true,
+    "head": "761929a348c70ebf330c235eea34fb814081e461",
+    "branch": "main"
+  },
+  "files": [
+    {
+      "path": ".audit/decisions.tsv",
+      "eligible": true,
+      "sha256": "c2edf1deac59f20b3d70223494cd16bad3d5c952d187b6a9f235d0e9b2a64a48",
+      "bytes": 4197,
+      "lines": 17,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": ".codegraph/.gitignore",
+      "eligible": true,
+      "sha256": "47c0dacebca9f56c9020b68584470dfc51f07650a3719904e98f4b447a5dd003",
+      "bytes": 229,
+      "lines": 5,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "eligible": true,
+      "sha256": "b1afe889ecc7ac216587a53189a4cc74604fe4c2c5e3b42f84a6885f93cf4709",
+      "bytes": 614,
+      "lines": 24,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": ".gitignore",
+      "eligible": true,
+      "sha256": "76b895003335cf25597735ed658e3b363e82570dc0213044f9ce933a80ece39c",
+      "bytes": 130,
+      "lines": 9,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "AGENTS.md",
+      "eligible": true,
+      "sha256": "a1ba61c9200bce9e07068a4d1c89b08376d209d615f27d4d3cb8cc6a88eeeae7",
+      "bytes": 3808,
+      "lines": 32,
+      "kind": "documentation"
+    },
+    {
+      "path": "design/01-portfolio.png",
+      "eligible": false,
+      "reason": "binary-or-non-utf8",
+      "bytes": 84831
+    },
+    {
+      "path": "design/01-portfolio.svg",
+      "eligible": true,
+      "sha256": "93838b001bed0106507094240e679d494dcc1571acbfa62606a5cc23ea553944",
+      "bytes": 10211,
+      "lines": 89,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "design/02-project-workspace.png",
+      "eligible": false,
+      "reason": "binary-or-non-utf8",
+      "bytes": 110798
+    },
+    {
+      "path": "design/02-project-workspace.svg",
+      "eligible": true,
+      "sha256": "b55d27a2e5569e289d2312e07d19b09107c0b789ebe77a5ee4b4ef4e061b75a1",
+      "bytes": 11763,
+      "lines": 105,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "design/03-settings-administration.png",
+      "eligible": false,
+      "reason": "binary-or-non-utf8",
+      "bytes": 101292
+    },
+    {
+      "path": "design/03-settings-administration.svg",
+      "eligible": true,
+      "sha256": "9e6600fb53682932f0851a081ba1abdda478fa082d726298b92eba8867c67eed",
+      "bytes": 8637,
+      "lines": 73,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "design/04-onboarding-import.png",
+      "eligible": false,
+      "reason": "binary-or-non-utf8",
+      "bytes": 86899
+    },
+    {
+      "path": "design/04-onboarding-import.svg",
+      "eligible": true,
+      "sha256": "91ebd0e98c6ef445d20cae3ee90995ce1fbccab60a64dad8473ff07ed0b59a46",
+      "bytes": 8080,
+      "lines": 69,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "design/05-project-overview.png",
+      "eligible": false,
+      "reason": "binary-or-non-utf8",
+      "bytes": 79155
+    },
+    {
+      "path": "design/05-project-overview.svg",
+      "eligible": true,
+      "sha256": "b1e3adda54fb207666f4d515639e2dc1f37afe96eccdb15f6b6fdd319c970a53",
+      "bytes": 7837,
+      "lines": 64,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "design/canopy-concept.html",
+      "eligible": true,
+      "sha256": "148c5e0501b70a5fea93909973c6faa3c60d56ee9ed11872e16b8ba2fcc448d3",
+      "bytes": 210683,
+      "lines": 3452,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "design/concept-screens.png",
+      "eligible": false,
+      "reason": "binary-or-non-utf8",
+      "bytes": 380344
+    },
+    {
+      "path": "design/generate-concept-art.py",
+      "eligible": true,
+      "sha256": "d820aedfa0fbb986c104a72218511803a056fc3c920586d9f256d4b921583389",
+      "bytes": 17372,
+      "lines": 251,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "design/README.md",
+      "eligible": true,
+      "sha256": "99099c8d10104570e23fd90e6db7630e63f7f1a6d72f0d3ead67e70fc7d50098",
+      "bytes": 2659,
+      "lines": 26,
+      "kind": "documentation"
+    },
+    {
+      "path": "design/tokens.json",
+      "eligible": true,
+      "sha256": "33e09f158259047dcf071f6511c4da5412a3557be0f9ee8f109056e6e5f2ee23",
+      "bytes": 1937,
+      "lines": 42,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "prompts/CODEX-MASTER-PROMPT.md",
+      "eligible": true,
+      "sha256": "baf6384719ec5345fba00f9b98c86eb85c9a466e79bd2269c94996b214ebccd6",
+      "bytes": 9239,
+      "lines": 60,
+      "kind": "documentation"
+    },
+    {
+      "path": "prompts/PHASE-PROMPTS.md",
+      "eligible": true,
+      "sha256": "27955090126222281cd0d5a9f3747f6943946323fe87d399af995d90fa77e0f6",
+      "bytes": 2991,
+      "lines": 23,
+      "kind": "documentation"
+    },
+    {
+      "path": "README.md",
+      "eligible": true,
+      "sha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+      "bytes": 5157,
+      "lines": 84,
+      "kind": "documentation"
+    },
+    {
+      "path": "reference/Design-Inspiration.txt",
+      "eligible": true,
+      "sha256": "c9c5da36b90810c451475de11729e018ad6bef6586af913f3d5694805b295056",
+      "bytes": 2299,
+      "lines": 25,
+      "kind": "documentation"
+    },
+    {
+      "path": "reference/ORIGINAL-MANIFEST.json",
+      "eligible": true,
+      "sha256": "36c0d50fc4534865a22ea56fc0d4dee0cddadd1c62519467c33c713caa64452b",
+      "bytes": 10648,
+      "lines": 335,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/.gitignore",
+      "eligible": true,
+      "sha256": "ada6e8d8ce6798cce284541c6fdaef17ca434a01364a26600c80cd858cf6a0a0",
+      "bytes": 27,
+      "lines": 2,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/e2e/onboarding.spec.mjs",
+      "eligible": true,
+      "sha256": "ec33a1fee1ca3a92b6660b3fd69f537d49cc6b710b33175fbcc6c18ffaf672fa",
+      "bytes": 6217,
+      "lines": 91,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/fixtures/import-example/README.md",
+      "eligible": true,
+      "sha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "bytes": 241,
+      "lines": 3,
+      "kind": "documentation"
+    },
+    {
+      "path": "starter/integration/global.test.mjs",
+      "eligible": true,
+      "sha256": "75501fd1ddf8c127366e9d64baf5163c55539cef7e91bf3c687c82220d549f59",
+      "bytes": 8449,
+      "lines": 140,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/integration/lifecycle-update.test.mjs",
+      "eligible": true,
+      "sha256": "3812d81b5e3e10a70408dea5ea57231e3684cc9dadac784afdbea66d4a440e7c",
+      "bytes": 9045,
+      "lines": 154,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/integration/observation.test.mjs",
+      "eligible": true,
+      "sha256": "1f0ffed751eb5d3eb0526c5b3dc4ce61243cb88310bf5b713383661b60f6be9c",
+      "bytes": 5711,
+      "lines": 82,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/native/rooted.c",
+      "eligible": true,
+      "sha256": "7ebff6afd6fdaea40228c3427f647fe637ee29d8aec38ce6319b19c8633c60ee",
+      "bytes": 27764,
+      "lines": 702,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/package-lock.json",
+      "eligible": true,
+      "sha256": "c2cb5a20d6829f7fd4b82abf7c88ffa95de8eed3c93a1eed6a030ac0d88117e2",
+      "bytes": 2920,
+      "lines": 95,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/package.json",
+      "eligible": true,
+      "sha256": "6f6a0b07d72d992fda4c55ddd2d31236764af9eed90174652c3a834585b79e6d",
+      "bytes": 968,
+      "lines": 30,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/playwright.config.mjs",
+      "eligible": true,
+      "sha256": "55e00577c74a1d3e9906e6aa7d2eec4c23421a1305ccb64ec82ba82747c2d8e1",
+      "bytes": 482,
+      "lines": 16,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/README.md",
+      "eligible": true,
+      "sha256": "dcce3f58667355d9038d282bb9c9955a79749fe9d2368cd7f8a87cc8e825a228",
+      "bytes": 5014,
+      "lines": 104,
+      "kind": "documentation"
+    },
+    {
+      "path": "starter/scripts/build-native.mjs",
+      "eligible": true,
+      "sha256": "a76c6a9aa6201384236e732aee45c3ebb3d561b6816638b4413da7a9118e293f",
+      "bytes": 912,
+      "lines": 14,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/scripts/build.mjs",
+      "eligible": true,
+      "sha256": "359b0e4319f81e7b2d01b7e10faa90fff922696a1608b1bcb1232713f3e401f9",
+      "bytes": 2845,
+      "lines": 57,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/scripts/smoke.mjs",
+      "eligible": true,
+      "sha256": "dd5a866760b67c166bc5506ff8369874903f0fc4ba650ae2ce2a74a0c8a1c632",
+      "bytes": 4708,
+      "lines": 92,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/adapters/fixture.ts",
+      "eligible": true,
+      "sha256": "8717fa71a4291fc4fc50c098bf91b7e86a7984febedd934bf1d195d0413b7f74",
+      "bytes": 3011,
+      "lines": 32,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/adapters/mcp.ts",
+      "eligible": true,
+      "sha256": "cdcae2b891a79011864ff160fb39c1584abe59f2254724fd842fa4578a0643f6",
+      "bytes": 579,
+      "lines": 7,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/adapters/omp.ts",
+      "eligible": true,
+      "sha256": "5a7a6eef54cd4b60b63d5b7f1c92754cb8b4b8d6782ed9530fe11e9134ed068e",
+      "bytes": 814,
+      "lines": 12,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/adapters/pi-tasks.ts",
+      "eligible": true,
+      "sha256": "1696bb082be83464486967d69a3aa2070a87c8510672b52ff38c4a7b349900eb",
+      "bytes": 44706,
+      "lines": 964,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/app.ts",
+      "eligible": true,
+      "sha256": "1d513e9540eacfbd8af0b040ae0230246973c2bb34bf6865b1f96717f537c719",
+      "bytes": 14546,
+      "lines": 162,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/auth.ts",
+      "eligible": true,
+      "sha256": "63a6d6d8fabcb5ef71abd8e0d5492d6df11a7866085812705e1d140c10c5faae",
+      "bytes": 12090,
+      "lines": 251,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/cli.ts",
+      "eligible": true,
+      "sha256": "c35ee6dbd7e5c19ff828a99b36deaf47ee24323e6070c7edc5f720eff8a5dbcf",
+      "bytes": 2400,
+      "lines": 48,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/commands.ts",
+      "eligible": true,
+      "sha256": "2a1c1d1045974435b94a19582a51e21a130d9e7d59b9e3cf51beed8f12348b81",
+      "bytes": 10027,
+      "lines": 150,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/contracts.ts",
+      "eligible": true,
+      "sha256": "6140f5d15e185b551d192db17f8bde8cd6ddeb707304ef020175683ba39cad4a",
+      "bytes": 4929,
+      "lines": 161,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/control-client.ts",
+      "eligible": true,
+      "sha256": "3edf06b6c5c09a7d12cddaab2d9b029ad26e53cd6003e1710635044bbac27aab",
+      "bytes": 3865,
+      "lines": 68,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/extension.ts",
+      "eligible": true,
+      "sha256": "bcb050ce8737ecdeaa8f391ff6c3ea5ca33790489b3bb4ede272402b777b3934",
+      "bytes": 5095,
+      "lines": 94,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/imports.ts",
+      "eligible": true,
+      "sha256": "5953eaccb5ccf08433ed1ebd3a98728de7a80a2f783b8dc46d1c752a3dba4206",
+      "bytes": 15700,
+      "lines": 265,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/installation-paths.ts",
+      "eligible": true,
+      "sha256": "e8ec96ed6d0bcd58d3f3f5cbba06d26b3cbd28e2118a9bdc99b583da03981cfb",
+      "bytes": 4082,
+      "lines": 49,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/installation.ts",
+      "eligible": true,
+      "sha256": "c01c9f872297702c321e7ccca3ebf0c8dea5ba5e4e02d1d952c122a46933590d",
+      "bytes": 28798,
+      "lines": 386,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/journal.ts",
+      "eligible": true,
+      "sha256": "1fa9f280bb8029d6e40be483fbf72bf16ac63ff793bb790e9cb7d5ebaf49e9d1",
+      "bytes": 4217,
+      "lines": 64,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/lifecycle-runner.ts",
+      "eligible": true,
+      "sha256": "76589d8200b93690599a52f451c41e30ee444b5f4f117cc2a5dc3025e7381b73",
+      "bytes": 10500,
+      "lines": 171,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/lifecycle.ts",
+      "eligible": true,
+      "sha256": "e65b4efe44dc980e46dcf926c1915b64b588a9c94c421ebfab5000c62d0c38a6",
+      "bytes": 3408,
+      "lines": 45,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/main.ts",
+      "eligible": true,
+      "sha256": "d447d343ceb90f24177571ca88c4634d1a04041d58e044d771323d4b7fed29fe",
+      "bytes": 2518,
+      "lines": 48,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/progress.ts",
+      "eligible": true,
+      "sha256": "4fc37b092ff0add01d35cf182020b38a0e32542c2018be9bfcea69767430c665",
+      "bytes": 13381,
+      "lines": 311,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/rooted.ts",
+      "eligible": true,
+      "sha256": "bc377b99445ec226a45a5a1552fa04ea9233e22be678246d7ec7511bf7852173",
+      "bytes": 12683,
+      "lines": 304,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/server.ts",
+      "eligible": true,
+      "sha256": "3be4e2b5579a39e769bff93b965ffc5493054593c77e5c0e77b2f5d1770a65f2",
+      "bytes": 20725,
+      "lines": 300,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/service-main.ts",
+      "eligible": true,
+      "sha256": "9a7e263e043e3ebf89cf626e6bc87fc06586cdf1bbbe80065f13f67c2274bff6",
+      "bytes": 10846,
+      "lines": 190,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/settings.ts",
+      "eligible": true,
+      "sha256": "f5292d5eb17ffc4150163987e6932cf652aeb038ba96fbbf8f6a15c244c1720f",
+      "bytes": 9353,
+      "lines": 133,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/source-contracts.ts",
+      "eligible": true,
+      "sha256": "e15b4e335bc2e7ae5b4d45452387891cd42810d654125c107d28282c03f936f0",
+      "bytes": 1493,
+      "lines": 63,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/source-runtime.ts",
+      "eligible": true,
+      "sha256": "49292cc5bf50b7d444adf41d154d4afba32b37e13defd64289ba55d1cc3db1d8",
+      "bytes": 6503,
+      "lines": 121,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/usage.ts",
+      "eligible": true,
+      "sha256": "95dd4b9b37f54d112e4ecc0fe089298cbfe5c2fec3b688e3d14512de942f5ed3",
+      "bytes": 1878,
+      "lines": 24,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/app.test.ts",
+      "eligible": true,
+      "sha256": "66135c80bce7bd3dab3c50552ea1542a9a0597530ac80df5e37903c6ac689188",
+      "bytes": 8296,
+      "lines": 141,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/auth.test.ts",
+      "eligible": true,
+      "sha256": "cbbc2d1d989eeebdf4dfc8a4f097c14aba905c044a7899f8ec7940dcd4991607",
+      "bytes": 5259,
+      "lines": 123,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/imports.test.ts",
+      "eligible": true,
+      "sha256": "280a3883225ae56c636f4aad3954bc0ca4c874fc5d9b61d2909ff9d2619049f1",
+      "bytes": 8350,
+      "lines": 149,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/installation.test.ts",
+      "eligible": true,
+      "sha256": "00d045814beee753ebe52d4061fe82bdfca9dae2e42776bb8af44b7c9b8cec03",
+      "bytes": 6514,
+      "lines": 82,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/journal.test.ts",
+      "eligible": true,
+      "sha256": "493584ad380211e1a310964d81b390c0b444c235ae53859e361715cac6b94942",
+      "bytes": 6928,
+      "lines": 127,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/lifecycle.test.ts",
+      "eligible": true,
+      "sha256": "d219bbb91be67cb1cd20bcca8eaeb4c751caf2b1abba5f628b75eec5125428e9",
+      "bytes": 1430,
+      "lines": 24,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/live-server.test.ts",
+      "eligible": true,
+      "sha256": "3d65fb1cc21eee163264784489501caa878223a37581bba5774f912fc3813eba",
+      "bytes": 4058,
+      "lines": 78,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/pi-tasks.test.ts",
+      "eligible": true,
+      "sha256": "2a81da663e9ac111f6f66ca2e5b76764aedaf550d847d82a7c76b8cfa2eae783",
+      "bytes": 11889,
+      "lines": 265,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/progress.test.ts",
+      "eligible": true,
+      "sha256": "8be564b4f998006ea4e1a564ea1fb236daa1d259901b8ba76d2239c8af4d23a8",
+      "bytes": 10549,
+      "lines": 212,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/rooted.test.ts",
+      "eligible": true,
+      "sha256": "ddc88acf96184dce922fa46873979aead26c1e884e490179de2ea09909ae496a",
+      "bytes": 6638,
+      "lines": 114,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/server.test.ts",
+      "eligible": true,
+      "sha256": "78e60cb00be2cf8db9670d0203e29ce62909625b61baf0dedc22121d30be26e1",
+      "bytes": 9216,
+      "lines": 140,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/settings.test.ts",
+      "eligible": true,
+      "sha256": "defd26d47533bbd477492c0199abf57c99d3db7ae0f3d10b34ff37421652457f",
+      "bytes": 9615,
+      "lines": 160,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/source-runtime.test.ts",
+      "eligible": true,
+      "sha256": "d9c0ee587450b88d01b1dae220d557ea50c04d3dffe9ec26178fb5d347552909",
+      "bytes": 5113,
+      "lines": 81,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/usage.test.ts",
+      "eligible": true,
+      "sha256": "0bee9942cc39e862de70e6fca2c5b0379976797271dd39eb3e7590e8c6c29af5",
+      "bytes": 1397,
+      "lines": 25,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/tsconfig.build.json",
+      "eligible": true,
+      "sha256": "6b7f53c5c0501bc077236bf878566dbdbde5feb9e5b22d15d80f8eab7e487a0d",
+      "bytes": 186,
+      "lines": 9,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/tsconfig.json",
+      "eligible": true,
+      "sha256": "a6e669a1eb12a432ff9db042df75bcada96ef79cb22b3014298ced03294e9066",
+      "bytes": 413,
+      "lines": 17,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/web/app.js",
+      "eligible": true,
+      "sha256": "0542009712d62918a940e74d16c00eaf0a5e4dfe71cdb889d634175ffd423e03",
+      "bytes": 36748,
+      "lines": 381,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/web/index.html",
+      "eligible": true,
+      "sha256": "7b63f10eada4f8962c5c3b19abdff08927670c6a63caa2752cdf81e6d969734c",
+      "bytes": 1434,
+      "lines": 32,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/web/styles.css",
+      "eligible": true,
+      "sha256": "889bd906e7ec68268ea66c678fc3ae888c350b328495002b2dc78d4682fbef52",
+      "bytes": 5973,
+      "lines": 5,
+      "kind": "source-or-configuration"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/01-PRODUCT-SPEC.md",
+      "eligible": true,
+      "sha256": "22ff918d6bbd42acb6fb048111aa980371390cb4ccf06090b034344b3d11cd78",
+      "bytes": 12563,
+      "lines": 132,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/02-ARCHITECTURE.md",
+      "eligible": true,
+      "sha256": "d1b2396f88efa43f26eaf271ab32e73eda88894e73a492e8a039cc751f53b9b9",
+      "bytes": 9109,
+      "lines": 99,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/03-DOMAIN-AND-PROGRESS.md",
+      "eligible": true,
+      "sha256": "3fedc51cd4aa62d21ca07b10ee2ab9d1c2ad72b951ee0a29db3e3559505e5463",
+      "bytes": 6677,
+      "lines": 75,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/04-UI-AND-INTERACTION.md",
+      "eligible": true,
+      "sha256": "84aa105b126bd769925c2243db2a38f4b49d9b017be258f24758c5f8f51a5d0f",
+      "bytes": 10100,
+      "lines": 96,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/05-SETTINGS-AND-ADMINISTRATION.md",
+      "eligible": true,
+      "sha256": "c0eb52b5571e4d261b51d61a19c0ff9731562e13775fc90d20491a6c7ae87021",
+      "bytes": 7074,
+      "lines": 78,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/06-COMMAND-CATALOG.md",
+      "eligible": true,
+      "sha256": "e2361e20cc585d0a0587bd2f552673ba9523f64919fe529f8b4f419e53033871",
+      "bytes": 3776,
+      "lines": 36,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/07-IMPLEMENTATION-PLAN.md",
+      "eligible": true,
+      "sha256": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113",
+      "bytes": 6279,
+      "lines": 65,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/08-ACCEPTANCE-CRITERIA.md",
+      "eligible": true,
+      "sha256": "4cb9b9dfa8b12ab4da1b3a2ec4a06cca6659afd26b4ccd8c6dece099dcede55d",
+      "bytes": 7658,
+      "lines": 103,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/09-SOURCE-REGISTER.md",
+      "eligible": true,
+      "sha256": "f63252d9e12770152487d479e2d95965263dc59459e2b28a1f9b8737667c5695",
+      "bytes": 6129,
+      "lines": 40,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/10-PROJECT-DETAILS.md",
+      "eligible": true,
+      "sha256": "cfdec84aebc167541f5bfbd5aa737f38564ec203bf251a4ca5796a0f69d023ef",
+      "bytes": 8198,
+      "lines": 78,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/API-CONTRACT.md",
+      "eligible": true,
+      "sha256": "907b48b0bc89e989232675a88a828bec79fb5efc2fe69da5e9da2b2658914471",
+      "bytes": 26467,
+      "lines": 278,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/COMPATIBILITY.md",
+      "eligible": true,
+      "sha256": "878cb52e872414e1fa4abe4f40761ba57daf0227ca74cdd70f59ca99147df7a6",
+      "bytes": 5897,
+      "lines": 49,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "eligible": true,
+      "sha256": "14524487a383a942b5ddb5f0b29ba1aac90aa6156e987ad48c2ff5e292bd217a",
+      "bytes": 3671,
+      "lines": 34,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/00-index.md",
+      "eligible": true,
+      "sha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "bytes": 1505,
+      "lines": 20,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/01-overview.md",
+      "eligible": true,
+      "sha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+      "bytes": 3202,
+      "lines": 45,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/02-setup.md",
+      "eligible": true,
+      "sha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "bytes": 2148,
+      "lines": 60,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/04-architecture.md",
+      "eligible": true,
+      "sha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+      "bytes": 2354,
+      "lines": 37,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/05-workflows.md",
+      "eligible": true,
+      "sha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+      "bytes": 2271,
+      "lines": 45,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/06-reference/packaging.md",
+      "eligible": true,
+      "sha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "bytes": 1909,
+      "lines": 34,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/07-operations.md",
+      "eligible": true,
+      "sha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+      "bytes": 2543,
+      "lines": 34,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/08-security.md",
+      "eligible": true,
+      "sha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+      "bytes": 2064,
+      "lines": 25,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/09-troubleshooting.md",
+      "eligible": true,
+      "sha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+      "bytes": 2180,
+      "lines": 32,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/10-testing.md",
+      "eligible": true,
+      "sha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "bytes": 2080,
+      "lines": 32,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/11-contributing.md",
+      "eligible": true,
+      "sha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+      "bytes": 1589,
+      "lines": 33,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/12-glossary.md",
+      "eligible": true,
+      "sha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+      "bytes": 1592,
+      "lines": 23,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/coverage.md",
+      "eligible": true,
+      "sha256": "481fb0bff7cb635eae008f07c14a06ce8ed7a6ff331bce0903532e5e225ad8b5",
+      "bytes": 2166,
+      "lines": 35,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/evidence.md",
+      "eligible": true,
+      "sha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+      "bytes": 1981,
+      "lines": 26,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/documenter/unknowns.md",
+      "eligible": true,
+      "sha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "bytes": 2493,
+      "lines": 23,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/GLOBAL-SERVICE-DESIGN.md",
+      "eligible": true,
+      "sha256": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf",
+      "bytes": 3259,
+      "lines": 35,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/LIFECYCLE.md",
+      "eligible": true,
+      "sha256": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384",
+      "bytes": 21938,
+      "lines": 255,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/OMP-SOURCE-CONTRACT.md",
+      "eligible": true,
+      "sha256": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce",
+      "bytes": 2662,
+      "lines": 27,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-0.md",
+      "eligible": true,
+      "sha256": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755",
+      "bytes": 2299,
+      "lines": 33,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-1.md",
+      "eligible": true,
+      "sha256": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e",
+      "bytes": 2328,
+      "lines": 36,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-2.md",
+      "eligible": true,
+      "sha256": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd",
+      "bytes": 1293,
+      "lines": 18,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-3.md",
+      "eligible": true,
+      "sha256": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f",
+      "bytes": 1213,
+      "lines": 26,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-5.md",
+      "eligible": true,
+      "sha256": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8",
+      "bytes": 1288,
+      "lines": 20,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "eligible": true,
+      "sha256": "b9599fbe4446bb366a6d00a44c5b2a69e541a426d79472103acf994eaf33eb19",
+      "bytes": 1118,
+      "lines": 32,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/SECURITY-AND-OPERATIONS.md",
+      "eligible": true,
+      "sha256": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146",
+      "bytes": 16371,
+      "lines": 147,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/STARTER-STATUS.md",
+      "eligible": true,
+      "sha256": "e5de4f4c43b29ef8312689d17f7507e053a65d2db4485f0ea823baa9c52b5abc",
+      "bytes": 4525,
+      "lines": 32,
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "eligible": true,
+      "sha256": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520",
+      "bytes": 9191,
+      "lines": 98,
+      "kind": "documentation"
+    }
+  ],
+  "exclusions": [
+    {
+      "path": ".codegraph/codegraph.db",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": ".codegraph/codegraph.db-shm",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": ".codegraph/codegraph.db-wal",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/.local-data",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/.playwright-fast",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/dist",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.3.0-phase.2.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.4.0-phase.3.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.0-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.1-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.10-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.10.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.11.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.2-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.3-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.4-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.5-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.6-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.7-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.8-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.9-phase.5.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/native/rooted",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/node_modules",
+      "reason": "dependency-cache-or-vcs",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/test-results",
+      "reason": "git-ignored",
+      "acknowledged": true
+    }
+  ],
+  "boundaries": [],
+  "scope": {
+    "docsRoot": "docs",
+    "exclude": [],
+    "maxFileBytes": 2097152,
+    "note": "Git inventories tracked and nonignored untracked files; ignored paths are disclosed separately. Non-Git inventories walk local files. Markdown below docsRoot has a separate audit inventory and does not change the source snapshot. Symbol counts are agent-declared, not parser-complete."
+  }
+}

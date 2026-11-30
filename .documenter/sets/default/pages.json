@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 2,
+  "pages": [
+    {
+      "path": "design/README.md",
+      "policy": "generated",
+      "acceptedSha256": "99099c8d10104570e23fd90e6db7630e63f7f1a6d72f0d3ead67e70fc7d50098",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/01-PRODUCT-SPEC.md",
+      "policy": "generated",
+      "acceptedSha256": "22ff918d6bbd42acb6fb048111aa980371390cb4ccf06090b034344b3d11cd78",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/02-ARCHITECTURE.md",
+      "policy": "generated",
+      "acceptedSha256": "d1b2396f88efa43f26eaf271ab32e73eda88894e73a492e8a039cc751f53b9b9",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/03-DOMAIN-AND-PROGRESS.md",
+      "policy": "generated",
+      "acceptedSha256": "3fedc51cd4aa62d21ca07b10ee2ab9d1c2ad72b951ee0a29db3e3559505e5463",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/04-UI-AND-INTERACTION.md",
+      "policy": "generated",
+      "acceptedSha256": "84aa105b126bd769925c2243db2a38f4b49d9b017be258f24758c5f8f51a5d0f",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/05-SETTINGS-AND-ADMINISTRATION.md",
+      "policy": "generated",
+      "acceptedSha256": "c0eb52b5571e4d261b51d61a19c0ff9731562e13775fc90d20491a6c7ae87021",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/06-COMMAND-CATALOG.md",
+      "policy": "generated",
+      "acceptedSha256": "e2361e20cc585d0a0587bd2f552673ba9523f64919fe529f8b4f419e53033871",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/07-IMPLEMENTATION-PLAN.md",
+      "policy": "generated",
+      "acceptedSha256": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/08-ACCEPTANCE-CRITERIA.md",
+      "policy": "generated",
+      "acceptedSha256": "4cb9b9dfa8b12ab4da1b3a2ec4a06cca6659afd26b4ccd8c6dece099dcede55d",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/09-SOURCE-REGISTER.md",
+      "policy": "generated",
+      "acceptedSha256": "f63252d9e12770152487d479e2d95965263dc59459e2b28a1f9b8737667c5695",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/10-PROJECT-DETAILS.md",
+      "policy": "generated",
+      "acceptedSha256": "cfdec84aebc167541f5bfbd5aa737f38564ec203bf251a4ca5796a0f69d023ef",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/API-CONTRACT.md",
+      "policy": "generated",
+      "acceptedSha256": "907b48b0bc89e989232675a88a828bec79fb5efc2fe69da5e9da2b2658914471",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/COMPATIBILITY.md",
+      "policy": "generated",
+      "acceptedSha256": "878cb52e872414e1fa4abe4f40761ba57daf0227ca74cdd70f59ca99147df7a6",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "policy": "generated",
+      "acceptedSha256": "14524487a383a942b5ddb5f0b29ba1aac90aa6156e987ad48c2ff5e292bd217a",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/00-index.md",
+      "policy": "generated",
+      "acceptedSha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/01-overview.md",
+      "policy": "generated",
+      "acceptedSha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/02-setup.md",
+      "policy": "generated",
+      "acceptedSha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/04-architecture.md",
+      "policy": "generated",
+      "acceptedSha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/05-workflows.md",
+      "policy": "generated",
+      "acceptedSha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/06-reference/packaging.md",
+      "policy": "generated",
+      "acceptedSha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/07-operations.md",
+      "policy": "generated",
+      "acceptedSha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/08-security.md",
+      "policy": "generated",
+      "acceptedSha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/09-troubleshooting.md",
+      "policy": "generated",
+      "acceptedSha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/10-testing.md",
+      "policy": "generated",
+      "acceptedSha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/11-contributing.md",
+      "policy": "generated",
+      "acceptedSha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/12-glossary.md",
+      "policy": "generated",
+      "acceptedSha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/coverage.md",
+      "policy": "generated",
+      "acceptedSha256": "e0b92f542e9d177044299e9fcac280965c99a11afe964c6cb8f6ed3c84f28aca",
+      "updatedAt": "2026-11-30T03:25:48.052Z"
+    },
+    {
+      "path": "docs/documenter/evidence.md",
+      "policy": "generated",
+      "acceptedSha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/documenter/unknowns.md",
+      "policy": "generated",
+      "acceptedSha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/GLOBAL-SERVICE-DESIGN.md",
+      "policy": "generated",
+      "acceptedSha256": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/LIFECYCLE.md",
+      "policy": "generated",
+      "acceptedSha256": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/OMP-SOURCE-CONTRACT.md",
+      "policy": "generated",
+      "acceptedSha256": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-0.md",
+      "policy": "generated",
+      "acceptedSha256": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-1.md",
+      "policy": "generated",
+      "acceptedSha256": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-2.md",
+      "policy": "generated",
+      "acceptedSha256": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-3.md",
+      "policy": "generated",
+      "acceptedSha256": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-5.md",
+      "policy": "generated",
+      "acceptedSha256": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "policy": "generated",
+      "acceptedSha256": "b9599fbe4446bb366a6d00a44c5b2a69e541a426d79472103acf994eaf33eb19",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/SECURITY-AND-OPERATIONS.md",
+      "policy": "generated",
+      "acceptedSha256": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/STARTER-STATUS.md",
+      "policy": "generated",
+      "acceptedSha256": "e5de4f4c43b29ef8312689d17f7507e053a65d2db4485f0ea823baa9c52b5abc",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "policy": "generated",
+      "acceptedSha256": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "README.md",
+      "policy": "generated",
+      "acceptedSha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "starter/dist/starter/fixtures/import-example/README.md",
+      "policy": "generated",
+      "acceptedSha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "starter/fixtures/import-example/README.md",
+      "policy": "generated",
+      "acceptedSha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    },
+    {
+      "path": "starter/README.md",
+      "policy": "generated",
+      "acceptedSha256": "dcce3f58667355d9038d282bb9c9955a79749fe9d2368cd7f8a87cc8e825a228",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
+    }
+  ],
+  "history": []
+}

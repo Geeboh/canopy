@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "sourceToClaims": {
+    "starter/src/extension.ts": [
+      "C-BINDING-001",
+      "C-OBSERVATION-001"
+    ],
+    "starter/src/cli.ts": [
+      "C-CLI-001"
+    ],
+    "starter/src/server.ts": [
+      "C-HTTP-001"
+    ],
+    "starter/src/installation.ts": [
+      "C-LIFECYCLE-001"
+    ],
+    "starter/src/lifecycle-runner.ts": [
+      "C-LIFECYCLE-001"
+    ],
+    "starter/src/source-runtime.ts": [
+      "C-OBSERVATION-001"
+    ],
+    "starter/src/adapters/pi-tasks.ts": [
+      "C-OBSERVATION-001"
+    ],
+    "starter/package.json": [
+      "C-PACKAGE-001",
+      "C-TEST-001"
+    ],
+    "starter/src/installation-paths.ts": [
+      "C-STATE-001"
+    ],
+    "starter/playwright.config.mjs": [
+      "C-TEST-001"
+    ]
+  },
+  "claimToDocuments": {
+    "C-BINDING-001": [
+      "docs/documenter/04-architecture.md",
+      "docs/documenter/08-security.md"
+    ],
+    "C-CLI-001": [
+      "docs/documenter/02-setup.md",
+      "docs/documenter/06-reference/packaging.md"
+    ],
+    "C-HTTP-001": [
+      "docs/documenter/04-architecture.md",
+      "docs/documenter/08-security.md"
+    ],
+    "C-LIFECYCLE-001": [
+      "docs/documenter/07-operations.md",
+      "docs/documenter/08-security.md"
+    ],
+    "C-OBSERVATION-001": [
+      "docs/documenter/04-architecture.md",
+      "docs/documenter/05-workflows.md"
+    ],
+    "C-PACKAGE-001": [
+      "docs/documenter/06-reference/packaging.md",
+      "docs/documenter/02-setup.md"
+    ],
+    "C-STATE-001": [
+      "docs/documenter/06-reference/packaging.md",
+      "docs/documenter/07-operations.md"
+    ],
+    "C-TEST-001": [
+      "docs/documenter/10-testing.md"
+    ]
+  },
+  "generatedAt": "2026-11-30T02:35:28.198Z"
+}

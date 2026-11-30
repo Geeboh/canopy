@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "path": "docs/documenter/coverage.md",
+  "expectedSha256": "481fb0bff7cb635eae008f07c14a06ce8ed7a6ff331bce0903532e5e225ad8b5",
+  "reason": "The generated page has manual changes.",
+  "createdAt": "2026-11-30T03:11:15.557Z",
+  "contentSha256": "481fb0bff7cb635eae008f07c14a06ce8ed7a6ff331bce0903532e5e225ad8b5"
+}

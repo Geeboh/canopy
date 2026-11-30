@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "defaultSetId": "default",
+  "sets": [
+    {
+      "setId": "default",
+      "destination": "docs/documenter",
+      "frontpagePolicy": "none",
+      "frontpages": [],
+      "activeGenerationId": null,
+      "selectedStyleHash": null,
+      "sourcePolicy": {
+        "kind": "repository-relative",
+        "exclusions": []
+      }
+    }
+  ]
+}

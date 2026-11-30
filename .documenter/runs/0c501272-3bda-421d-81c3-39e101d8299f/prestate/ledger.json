@@ -1,0 +1,1817 @@
+{
+  "version": 1,
+  "reviews": [
+    {
+      "path": "design/canopy-concept.html",
+      "sha256": "148c5e0501b70a5fea93909973c6faa3c60d56ee9ed11872e16b8ba2fcc448d3",
+      "summary": "Provides the interactive concept reference for dashboard terminology and visual intent; it is not the live application.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "design/tokens.json",
+      "sha256": "33e09f158259047dcf071f6511c4da5412a3557be0f9ee8f109056e6e5f2ee23",
+      "summary": "Defines visual design tokens used by the concept reference.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/01-PRODUCT-SPEC.md",
+      "sha256": "22ff918d6bbd42acb6fb048111aa980371390cb4ccf06090b034344b3d11cd78",
+      "summary": "Defines product intent, global installation, project registry, lifecycle, and retained-data requirements; target contract, not current implementation proof.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/02-ARCHITECTURE.md",
+      "sha256": "d1b2396f88efa43f26eaf271ab32e73eda88894e73a492e8a039cc751f53b9b9",
+      "summary": "Describes the target component model of extension, service, dashboard, registry, and optional MCP adapter.",
+      "documents": [
+        "docs/documenter/04-architecture.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/03-DOMAIN-AND-PROGRESS.md",
+      "sha256": "3fedc51cd4aa62d21ca07b10ee2ab9d1c2ad72b951ee0a29db3e3559505e5463",
+      "summary": "Defines domain terms, progress, acceptance, evidence, workers, attempts, and observation distinctions.",
+      "documents": [
+        "docs/documenter/04-architecture.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/04-UI-AND-INTERACTION.md",
+      "sha256": "84aa105b126bd769925c2243db2a38f4b49d9b017be258f24758c5f8f51a5d0f",
+      "summary": "Defines target dashboard views, lifecycle interactions, and accessible interaction intent.",
+      "documents": [
+        "docs/documenter/05-workflows.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/05-SETTINGS-AND-ADMINISTRATION.md",
+      "sha256": "c0eb52b5571e4d261b51d61a19c0ff9731562e13775fc90d20491a6c7ae87021",
+      "summary": "Defines target settings inheritance, reset, undo, administration, and lifecycle semantics.",
+      "documents": [
+        "docs/documenter/07-operations.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/06-COMMAND-CATALOG.md",
+      "sha256": "e2361e20cc585d0a0587bd2f552673ba9523f64919fe529f8b4f419e53033871",
+      "summary": "Documents WBS commands and dashboard lifecycle ownership; current UI command mismatches remain open.",
+      "documents": [
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/unknowns.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/07-IMPLEMENTATION-PLAN.md",
+      "sha256": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/08-ACCEPTANCE-CRITERIA.md",
+      "sha256": "4cb9b9dfa8b12ab4da1b3a2ec4a06cca6659afd26b4ccd8c6dece099dcede55d",
+      "summary": "Defines release acceptance scenarios and is separate from observed test results.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/09-SOURCE-REGISTER.md",
+      "sha256": "f63252d9e12770152487d479e2d95965263dc59459e2b28a1f9b8737667c5695",
+      "summary": "Registers external and repository sources used for compatibility and product claims.",
+      "documents": [
+        "docs/documenter/evidence.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/10-PROJECT-DETAILS.md",
+      "sha256": "cfdec84aebc167541f5bfbd5aa737f38564ec203bf251a4ca5796a0f69d023ef",
+      "summary": "Defines project identity, metadata, and privacy/remote URL handling intent.",
+      "documents": [
+        "docs/documenter/05-workflows.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/API-CONTRACT.md",
+      "sha256": "907b48b0bc89e989232675a88a828bec79fb5efc2fe69da5e9da2b2658914471",
+      "summary": "Defines target API routes, state models, lifecycle receipts, and capability boundaries; current source may be narrower.",
+      "documents": [
+        "docs/documenter/04-architecture.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "docs/COMPATIBILITY.md",
+      "sha256": "878cb52e872414e1fa4abe4f40761ba57daf0227ca74cdd70f59ca99147df7a6",
+      "summary": "Records observed OMP, Node, Pi Tasks, plugin, filesystem, and browser contracts.",
+      "documents": [
+        "docs/documenter/01-overview.md",
+        "docs/documenter/02-setup.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "14524487a383a942b5ddb5f0b29ba1aac90aa6156e987ad48c2ff5e292bd217a",
+      "summary": "Records design decisions and open implementation choices as project intent and history.",
+      "documents": [
+        "docs/documenter/evidence.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/documenter/00-index.md",
+      "sha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/01-overview.md",
+      "sha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/02-setup.md",
+      "sha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/04-architecture.md",
+      "sha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/05-workflows.md",
+      "sha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/06-reference/packaging.md",
+      "sha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/07-operations.md",
+      "sha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/08-security.md",
+      "sha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/09-troubleshooting.md",
+      "sha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/documenter/10-testing.md",
+      "sha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/11-contributing.md",
+      "sha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/documenter/12-glossary.md",
+      "sha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/documenter/coverage.md",
+      "sha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/evidence.md",
+      "sha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/documenter/unknowns.md",
+      "sha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/GLOBAL-SERVICE-DESIGN.md",
+      "sha256": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/LIFECYCLE.md",
+      "sha256": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384",
+      "summary": "Provides lifecycle intent and OMP command templates, but retains historical proposed-interface wording that conflicts with current implementation.",
+      "documents": [
+        "docs/documenter/07-operations.md",
+        "docs/documenter/unknowns.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+        "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/OMP-SOURCE-CONTRACT.md",
+      "sha256": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-0.md",
+      "sha256": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-1.md",
+      "sha256": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-2.md",
+      "sha256": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-3.md",
+      "sha256": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/RELEASE-PHASE-5.md",
+      "sha256": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
+      "documents": [],
+      "symbols": [],
+      "documentHashes": {},
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "b9599fbe4446bb366a6d00a44c5b2a69e541a426d79472103acf994eaf33eb19",
+      "summary": "Records post-release Savings panel scope and adapter sources, not current implementation.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/SECURITY-AND-OPERATIONS.md",
+      "sha256": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146",
+      "summary": "Defines target security, lifecycle, receipts, and operational boundaries; current qualification is bounded by status docs.",
+      "documents": [
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "docs/STARTER-STATUS.md",
+      "sha256": "e5de4f4c43b29ef8312689d17f7507e053a65d2db4485f0ea823baa9c52b5abc",
+      "summary": "Summarizes phase implementation and remaining qualification boundaries.",
+      "documents": [
+        "docs/documenter/01-overview.md",
+        "docs/documenter/unknowns.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+        "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "sha256": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520",
+      "summary": "Records 87-test release verification, all-browser execution, corrected asset digest, and remediation coverage.",
+      "documents": [
+        "docs/documenter/10-testing.md",
+        "docs/documenter/unknowns.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+        "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "prompts/CODEX-MASTER-PROMPT.md",
+      "sha256": "baf6384719ec5345fba00f9b98c86eb85c9a466e79bd2269c94996b214ebccd6",
+      "summary": "Provides the project handoff and implementation brief; prompt content is intent, not runtime evidence.",
+      "documents": [
+        "docs/documenter/evidence.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "prompts/PHASE-PROMPTS.md",
+      "sha256": "27955090126222281cd0d5a9f3747f6943946323fe87d399af995d90fa77e0f6",
+      "summary": "Provides phase-specific handoff prompts and acceptance framing.",
+      "documents": [
+        "docs/documenter/evidence.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+      "summary": "Provides project summary, build checks, package boundaries, and unsupported capabilities.",
+      "documents": [
+        "docs/documenter/00-index.md",
+        "docs/documenter/01-overview.md",
+        "docs/documenter/02-setup.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/00-index.md": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/e2e/onboarding.spec.mjs",
+      "sha256": "ec33a1fee1ca3a92b6660b3fd69f537d49cc6b710b33175fbcc6c18ffaf672fa",
+      "summary": "Covers onboarding, readiness review, command-palette no-item guard, reload persistence, lifecycle status, keyboard, layout, ARIA, theme, and reduced-motion assertions.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/fixtures/import-example/README.md",
+      "sha256": "4d29af91935e66142ff82e8d60afa4cadbd6bb95479821a11c936c8fa67c8cc8",
+      "summary": "Labels the sample import as read-only and confirms it creates no invented WBS tasks or live observation.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/integration/global.test.mjs",
+      "sha256": "75501fd1ddf8c127366e9d64baf5163c55539cef7e91bf3c687c82220d549f59",
+      "summary": "Uses temporary homes and OMP profiles to test package linking, direct/systemd install, bridge repair, command discovery, and restart.",
+      "documents": [
+        "docs/documenter/02-setup.md",
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/integration/lifecycle-update.test.mjs",
+      "sha256": "3812d81b5e3e10a70408dea5ea57231e3684cc9dadac784afdbea66d4a440e7c",
+      "summary": "Tests direct/systemd update, startup recovery, health verification, rollback, and retained state.",
+      "documents": [
+        "docs/documenter/07-operations.md",
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/integration/observation.test.mjs",
+      "sha256": "1f0ffed751eb5d3eb0526c5b3dc4ce61243cb88310bf5b713383661b60f6be9c",
+      "summary": "Tests project-scoped live observation and persistence through restart.",
+      "documents": [
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/native/rooted.c",
+      "sha256": "7ebff6afd6fdaea40228c3427f647fe637ee29d8aec38ce6319b19c8633c60ee",
+      "summary": "Implements Linux x64 rooted filesystem inspection, confined directory reads, bounded file reads, identity checks, UTF-8 validation, base64 output, and static JSON errors.",
+      "documents": [
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/package-lock.json",
+      "sha256": "c2cb5a20d6829f7fd4b82abf7c88ffa95de8eed3c93a1eed6a030ac0d88117e2",
+      "summary": "Pins the starter development dependency graph and package version.",
+      "documents": [
+        "docs/documenter/02-setup.md",
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.654Z"
+    },
+    {
+      "path": "starter/package.json",
+      "sha256": "6f6a0b07d72d992fda4c55ddd2d31236764af9eed90174652c3a834585b79e6d",
+      "summary": "Declares package identity, Node engine, binary, OMP extension manifest, scripts, and the all-browser test:e2e command.",
+      "documents": [
+        "docs/documenter/02-setup.md",
+        "docs/documenter/06-reference/packaging.md"
+      ],
+      "symbols": [
+        {
+          "name": "package manifest",
+          "kind": "configuration",
+          "signature": "JSON package manifest",
+          "doc": "docs/documenter/06-reference/packaging.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.654Z"
+    },
+    {
+      "path": "starter/playwright.config.mjs",
+      "sha256": "55e00577c74a1d3e9906e6aa7d2eec4c23421a1305ccb64ec82ba82747c2d8e1",
+      "summary": "Defines Chromium, Firefox, and WebKit browser projects.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/scripts/build-native.mjs",
+      "sha256": "a76c6a9aa6201384236e732aee45c3ebb3d561b6816638b4413da7a9118e293f",
+      "summary": "Compiles the Linux x64 native helper with the repository compiler flags and rejects unsupported platforms.",
+      "documents": [
+        "docs/documenter/02-setup.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/scripts/build.mjs",
+      "sha256": "359b0e4319f81e7b2d01b7e10faa90fff922696a1608b1bcb1232713f3e401f9",
+      "summary": "Builds the native helper and TypeScript, copies runtime assets, emits relocatable metadata, and writes MANIFEST.json hashes.",
+      "documents": [
+        "docs/documenter/02-setup.md",
+        "docs/documenter/06-reference/packaging.md"
+      ],
+      "symbols": [
+        {
+          "name": "inventory",
+          "kind": "function",
+          "signature": "async inventory(directory)",
+          "doc": "docs/documenter/06-reference/packaging.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.654Z"
+    },
+    {
+      "path": "starter/scripts/smoke.mjs",
+      "sha256": "dd5a866760b67c166bc5506ff8369874903f0fc4ba650ae2ce2a74a0c8a1c632",
+      "summary": "Relocates the compiled package and checks manifest hashes, package metadata, authentication, assets, and retained state.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/src/adapters/fixture.ts",
+      "sha256": "8717fa71a4291fc4fc50c098bf91b7e86a7984febedd934bf1d195d0413b7f74",
+      "summary": "Builds labeled sample projects, work items, evidence, metadata, and workers for fixture mode.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/src/adapters/mcp.ts",
+      "sha256": "cdcae2b891a79011864ff160fb39c1584abe59f2254724fd842fa4578a0643f6",
+      "summary": "Declares a proposed read-only MCP adapter boundary without implementing transport.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/src/adapters/omp.ts",
+      "sha256": "5a7a6eef54cd4b60b63d5b7f1c92754cb8b4b8d6782ed9530fe11e9134ed068e",
+      "summary": "Reports OMP capabilities and distinguishes absent bridge registration from available command and task-state integration.",
+      "documents": [
+        "docs/documenter/01-overview.md",
+        "docs/documenter/06-reference/packaging.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/src/adapters/pi-tasks.ts",
+      "sha256": "1696bb082be83464486967d69a3aa2070a87c8510672b52ff38c4a7b349900eb",
+      "summary": "Parses and bounds pi-tasks snapshots, maps stable origins, and preserves acceptance, evidence, and freshness distinctions.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/src/app.ts",
+      "sha256": "1d513e9540eacfbd8af0b040ae0230246973c2bb34bf6865b1f96717f537c719",
+      "summary": "Owns persisted application state, fixture/live mode, settings, imports, source projections, commands, usage, lifecycle, and event publication.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/05-workflows.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/auth.ts",
+      "sha256": "63a6d6d8fabcb5ef71abd8e0d5492d6df11a7866085812705e1d140c10c5faae",
+      "summary": "Owns owner bootstrap, pairing, session expiry, and revocation state outside the application journal.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [
+        {
+          "name": "OwnerAuth",
+          "kind": "class",
+          "signature": "OwnerAuth",
+          "doc": "docs/documenter/08-security.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/cli.ts",
+      "sha256": "c35ee6dbd7e5c19ff828a99b36deaf47ee24323e6070c7edc5f720eff8a5dbcf",
+      "summary": "Parses install, open, status, stage-release, and internal install-locked actions and reports invalid arguments.",
+      "documents": [
+        "docs/documenter/02-setup.md",
+        "docs/documenter/06-reference/packaging.md"
+      ],
+      "symbols": [
+        {
+          "name": "launch",
+          "kind": "function",
+          "signature": "async launch(result: Record<string, unknown>)",
+          "doc": "docs/documenter/06-reference/packaging.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.654Z"
+    },
+    {
+      "path": "starter/src/commands.ts",
+      "sha256": "dee97bea6867768a587672533bd5fce06b875cecaa30366583bd509a4743e2da",
+      "summary": "Defines and handles the WBS command catalog, diagnostics, and dry-run repair.",
+      "documents": [
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/unknowns.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/contracts.ts",
+      "sha256": "6140f5d15e185b551d192db17f8bde8cd6ddeb707304ef020175683ba39cad4a",
+      "summary": "Defines work, project, metadata, usage, worker, capability, setup, event, and domain-error shapes.",
+      "documents": [
+        "docs/documenter/04-architecture.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/src/control-client.ts",
+      "sha256": "3edf06b6c5c09a7d12cddaab2d9b029ad26e53cd6003e1710635044bbac27aab",
+      "summary": "Provides typed service readiness and Unix control-socket requests used by CLI and extension.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/extension.ts",
+      "sha256": "bcb050ce8737ecdeaa8f391ff6c3ea5ca33790489b3bb4ede272402b777b3934",
+      "summary": "Registers the OMP command and session hooks, resolves bound or default installation state, forwards observations, and disconnects sessions.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [
+        {
+          "name": "boundInstallation",
+          "kind": "function",
+          "signature": "async boundInstallation()",
+          "doc": "docs/documenter/06-reference/packaging.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        },
+        {
+          "name": "canopy",
+          "kind": "function",
+          "signature": "default function canopy(omp: OmpExtension)",
+          "doc": "docs/documenter/04-architecture.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.654Z"
+    },
+    {
+      "path": "starter/src/imports.ts",
+      "sha256": "5953eaccb5ccf08433ed1ebd3a98728de7a80a2f783b8dc46d1c752a3dba4206",
+      "summary": "Approves roots, browses within canonical boundaries, previews imports, and registers project bindings without writing project files.",
+      "documents": [
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/installation-paths.ts",
+      "sha256": "e8ec96ed6d0bcd58d3f3f5cbba06d26b3cbd28e2118a9bdc99b583da03981cfb",
+      "summary": "Derives and validates state, assets, systemd-unit, and control-socket paths and installation records.",
+      "documents": [
+        "docs/documenter/06-reference/packaging.md",
+        "docs/documenter/07-operations.md"
+      ],
+      "symbols": [
+        {
+          "name": "installationPaths",
+          "kind": "function",
+          "signature": "installationPaths(): InstallationPaths",
+          "doc": "docs/documenter/06-reference/packaging.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        },
+        {
+          "name": "readInstallation",
+          "kind": "function",
+          "signature": "async readInstallation(paths?)",
+          "doc": "docs/documenter/06-reference/packaging.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.654Z"
+    },
+    {
+      "path": "starter/src/installation.ts",
+      "sha256": "c01c9f872297702c321e7ccca3ebf0c8dea5ba5e4e02d1d952c122a46933590d",
+      "summary": "Owns global install, OMP bridge registration, systemd units, local release attestation, lifecycle plans, activation, rollback, uninstall, and purge.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/07-operations.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [
+        {
+          "name": "install",
+          "kind": "function",
+          "signature": "async install(supervision)",
+          "doc": "docs/documenter/06-reference/packaging.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        },
+        {
+          "name": "stageRelease",
+          "kind": "function",
+          "signature": "async stageRelease(sourcePath, paths?)",
+          "doc": "docs/documenter/07-operations.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        },
+        {
+          "name": "createLifecycleProvider",
+          "kind": "function",
+          "signature": "createLifecycleProvider(record, restart?, options?)",
+          "doc": "docs/documenter/07-operations.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.654Z"
+    },
+    {
+      "path": "starter/src/journal.ts",
+      "sha256": "1fa9f280bb8029d6e40be483fbf72bf16ac63ff793bb790e9cb7d5ebaf49e9d1",
+      "summary": "Persists snapshots and replayable events in SQLite and publishes committed events.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/lifecycle-runner.ts",
+      "sha256": "76589d8200b93690599a52f451c41e30ee444b5f4f117cc2a5dc3025e7381b73",
+      "summary": "Runs detached update activation and recovery, verifies restart health, rejects stale ownership, and restores backups on failure.",
+      "documents": [
+        "docs/documenter/07-operations.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [
+        {
+          "name": "run",
+          "kind": "function",
+          "signature": "async run(operationId: string)",
+          "doc": "docs/documenter/07-operations.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/lifecycle.ts",
+      "sha256": "e65b4efe44dc980e46dcf926c1915b64b588a9c94c421ebfab5000c62d0c38a6",
+      "summary": "Implements fixture lifecycle planning, staging, application, revision guards, expiry, and simulated receipts.",
+      "documents": [
+        "docs/documenter/07-operations.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/src/main.ts",
+      "sha256": "d447d343ceb90f24177571ca88c4634d1a04041d58e044d771323d4b7fed29fe",
+      "summary": "Starts the fixture service, selects demo state and port, owns the lock file, prints the owner link, and cleans up on signals.",
+      "documents": [
+        "docs/documenter/02-setup.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/src/progress.ts",
+      "sha256": "4fc37b092ff0add01d35cf182020b38a0e32542c2018be9bfcea69767430c665",
+      "summary": "Validates work graphs, computes verified-leaf progress, source freshness, prerequisites, readiness, and ready-item selection.",
+      "documents": [
+        "docs/documenter/01-overview.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/src/rooted.ts",
+      "sha256": "bc377b99445ec226a45a5a1552fa04ea9233e22be678246d7ec7511bf7852173",
+      "summary": "Wraps the native rooted helper for bounded identity-checked listings and reads.",
+      "documents": [
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/server.ts",
+      "sha256": "3be4e2b5579a39e769bff93b965ffc5493054593c77e5c0e77b2f5d1770a65f2",
+      "summary": "Routes authenticated browser APIs and SSE, enforces loopback and mutation boundaries, serves assets, and delegates domain operations.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/08-security.md",
+        "docs/documenter/05-workflows.md"
+      ],
+      "symbols": [
+        {
+          "name": "startServer",
+          "kind": "function",
+          "signature": "async startServer(options)",
+          "doc": "docs/documenter/04-architecture.md",
+          "notes": "Declared from the reviewed current source; this symbol list is not exhaustive."
+        }
+      ],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/service-main.ts",
+      "sha256": "9a7e263e043e3ebf89cf626e6bc87fc06586cdf1bbbe80065f13f67c2274bff6",
+      "summary": "Starts the live service, control socket, journal, HTTP server, lifecycle provider, and recovery runner, then performs orderly shutdown.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/07-operations.md",
+        "docs/documenter/08-security.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/settings.ts",
+      "sha256": "f5292d5eb17ffc4150163987e6932cf652aeb038ba96fbbf8f6a15c244c1720f",
+      "summary": "Stores global and project-scoped sparse overrides with revisioned reset and undo plans.",
+      "documents": [
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/07-operations.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/source-contracts.ts",
+      "sha256": "e15b4e335bc2e7ae5b4d45452387891cd42810d654125c107d28282c03f936f0",
+      "summary": "Defines source observation, projection, freshness, and warning shapes.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/05-workflows.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/source-runtime.ts",
+      "sha256": "49292cc5bf50b7d444adf41d154d4afba32b37e13defd64289ba55d1cc3db1d8",
+      "summary": "Validates and normalizes live source snapshots, updates project projections, and tracks freshness.",
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/05-workflows.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.655Z"
+    },
+    {
+      "path": "starter/src/usage.ts",
+      "sha256": "95dd4b9b37f54d112e4ecc0fe089298cbfe5c2fec3b688e3d14512de942f5ed3",
+      "summary": "Keeps worker and usage values explicit when an authoritative provider is unavailable.",
+      "documents": [
+        "docs/documenter/01-overview.md",
+        "docs/documenter/05-workflows.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/test/app.test.ts",
+      "sha256": "27b4a7ab9a9a1010ecbb3471f4a5327adeb2001b5429b6bb57648f98ebb015dd",
+      "summary": "Tests unobserved state preservation and the live workers command regression.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.657Z"
+    },
+    {
+      "path": "starter/test/auth.test.ts",
+      "sha256": "cbbc2d1d989eeebdf4dfc8a4f097c14aba905c044a7899f8ec7940dcd4991607",
+      "summary": "Tests owner authentication persistence, expiry, revocation, concurrency, corruption, and symlink boundaries.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/imports.test.ts",
+      "sha256": "280a3883225ae56c636f4aad3954bc0ca4c874fc5d9b61d2909ff9d2619049f1",
+      "summary": "Tests path rejection, symlink escape, inode aliases, preview conflicts, root replacement, file preservation, metadata, unavailable roots, and restart availability.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/installation.test.ts",
+      "sha256": "00d045814beee753ebe52d4061fe82bdfca9dae2e42776bb8af44b7c9b8cec03",
+      "summary": "Tests release attestation filtering, syntax-invalid candidates, session deferral, backups, activation, rollback, purge, and retained state.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/journal.test.ts",
+      "sha256": "493584ad380211e1a310964d81b390c0b444c235ae53859e361715cac6b94942",
+      "summary": "Tests ordered replay, retention resync, malformed cursors, restart persistence, transaction rollback, clone failures, and subscriber isolation.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/lifecycle.test.ts",
+      "sha256": "d219bbb91be67cb1cd20bcca8eaeb4c751caf2b1abba5f628b75eec5125428e9",
+      "summary": "Tests fixture lifecycle plans, staging, revision guards, simulated receipts, uninstall simulation, and unsupported real-provider status.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/live-server.test.ts",
+      "sha256": "3d65fb1cc21eee163264784489501caa878223a37581bba5774f912fc3813eba",
+      "summary": "Tests live empty state, simulation rejection, disk restart persistence, and stream closure after auth revocation.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/pi-tasks.test.ts",
+      "sha256": "2a81da663e9ac111f6f66ca2e5b76764aedaf550d847d82a7c76b8cfa2eae783",
+      "summary": "Tests source identity, provenance, evidence ownership, supersession, bounds, graph cycles, dependencies, workers, and revisions.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/progress.test.ts",
+      "sha256": "8be564b4f998006ea4e1a564ea1fb236daa1d259901b8ba76d2239c8af4d23a8",
+      "summary": "Tests graph validation, progress, acceptance, freshness, readiness, prerequisites, and unknown state.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/rooted.test.ts",
+      "sha256": "ddc88acf96184dce922fa46873979aead26c1e884e490179de2ea09909ae496a",
+      "summary": "Tests rooted filesystem confinement, bounds, identity, and client failure behavior.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/server.test.ts",
+      "sha256": "78e60cb00be2cf8db9670d0203e29ce62909625b61baf0dedc22121d30be26e1",
+      "summary": "Tests owner auth, Host/Origin checks, mutation headers, setup/import/settings, SSE closure, persistence rollback, and root reapproval.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/settings.test.ts",
+      "sha256": "defd26d47533bbd477492c0199abf57c99d3db7ae0f3d10b34ff37421652457f",
+      "summary": "Tests sparse overrides, inheritance, reset, undo, revisions, and atomicity.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/source-runtime.test.ts",
+      "sha256": "d9c0ee587450b88d01b1dae220d557ea50c04d3dffe9ec26178fb5d347552909",
+      "summary": "Tests session binding, immutable origins, stale ordering, multi-session behavior, and restart staleness.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/test/usage.test.ts",
+      "sha256": "0bee9942cc39e862de70e6fca2c5b0379976797271dd39eb3e7590e8c6c29af5",
+      "summary": "Tests usage receipt deduplication, totals, null costs, partial coverage, and empty unknown state.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/tsconfig.build.json",
+      "sha256": "6b7f53c5c0501bc077236bf878566dbdbde5feb9e5b22d15d80f8eab7e487a0d",
+      "summary": "Emits source-only build output under dist/starter.",
+      "documents": [
+        "docs/documenter/02-setup.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/tsconfig.json",
+      "sha256": "a6e669a1eb12a432ff9db042df75bcada96ef79cb22b3014298ced03294e9066",
+      "summary": "Enforces strict NodeNext TypeScript checking for source and tests.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.658Z"
+    },
+    {
+      "path": "starter/web/app.js",
+      "sha256": "0542009712d62918a940e74d16c00eaf0a5e4dfe71cdb889d634175ffd423e03",
+      "summary": "Renders dashboard views; readiness uses local progress review and command palette guards tree/why item context.",
+      "documents": [
+        "docs/documenter/01-overview.md",
+        "docs/documenter/05-workflows.md",
+        "docs/documenter/unknowns.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+        "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/web/index.html",
+      "sha256": "7b63f10eada4f8962c5c3b19abdff08927670c6a63caa2752cdf81e6d969734c",
+      "summary": "Defines navigation landmarks, status regions, main content, and review dialog structure.",
+      "documents": [
+        "docs/documenter/01-overview.md",
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    },
+    {
+      "path": "starter/web/styles.css",
+      "sha256": "889bd906e7ec68268ea66c678fc3ae888c350b328495002b2dc78d4682fbef52",
+      "summary": "Defines focus visibility, light theme, and reduced-motion behavior.",
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "symbols": [],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.656Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-BINDING-001",
+      "text": "The OMP extension uses binding.json when present and falls back to the normal installation only when binding.json is absent; invalid bindings and missing bound installations propagate errors.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/src/extension.ts",
+          "sha256": "bcb050ce8737ecdeaa8f391ff6c3ea5ca33790489b3bb4ede272402b777b3934",
+          "startLine": 19,
+          "endLine": 29
+        }
+      ],
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/08-security.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "id": "C-CLI-001",
+      "text": "The compiled CLI supports install, open, status, stage-release, and internal install-locked actions; invalid actions set a nonzero exit code.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/src/cli.ts",
+          "sha256": "c35ee6dbd7e5c19ff828a99b36deaf47ee24323e6070c7edc5f720eff8a5dbcf",
+          "startLine": 16,
+          "endLine": 48
+        }
+      ],
+      "documents": [
+        "docs/documenter/02-setup.md",
+        "docs/documenter/06-reference/packaging.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "id": "C-HTTP-001",
+      "text": "The server authenticates browser requests, enforces loopback and Host/Origin rules, serves typed API routes and SSE, and requires dashboard mutation headers.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/src/server.ts",
+          "sha256": "3be4e2b5579a39e769bff93b965ffc5493054593c77e5c0e77b2f5d1770a65f2",
+          "startLine": 27,
+          "endLine": 300
+        }
+      ],
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/08-security.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "C-LIFECYCLE-001",
+      "text": "The live lifecycle provider stages owner-attested local releases, records durable update phases, backs up state and bridge data, verifies restart health, and records rollback or retained-data uninstall outcomes.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/src/installation.ts",
+          "sha256": "c01c9f872297702c321e7ccca3ebf0c8dea5ba5e4e02d1d952c122a46933590d",
+          "startLine": 181,
+          "endLine": 386
+        },
+        {
+          "path": "starter/src/lifecycle-runner.ts",
+          "sha256": "76589d8200b93690599a52f451c41e30ee444b5f4f117cc2a5dc3025e7381b73",
+          "startLine": 22,
+          "endLine": 171
+        }
+      ],
+      "documents": [
+        "docs/documenter/07-operations.md",
+        "docs/documenter/08-security.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+        "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "C-OBSERVATION-001",
+      "text": "Live task observations enter through the OMP extension and source runtime, are validated and normalized, and retain freshness and acceptance distinctions.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/src/extension.ts",
+          "sha256": "bcb050ce8737ecdeaa8f391ff6c3ea5ca33790489b3bb4ede272402b777b3934",
+          "startLine": 61,
+          "endLine": 93
+        },
+        {
+          "path": "starter/src/source-runtime.ts",
+          "sha256": "49292cc5bf50b7d444adf41d154d4afba32b37e13defd64289ba55d1cc3db1d8",
+          "startLine": 1,
+          "endLine": 121
+        },
+        {
+          "path": "starter/src/adapters/pi-tasks.ts",
+          "sha256": "1696bb082be83464486967d69a3aa2070a87c8510672b52ff38c4a7b349900eb",
+          "startLine": 1,
+          "endLine": 964
+        }
+      ],
+      "documents": [
+        "docs/documenter/04-architecture.md",
+        "docs/documenter/05-workflows.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+        "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "C-PACKAGE-001",
+      "text": "The source package declares @geeboh/canopy, Node >=24, the canopy binary, and OMP extension entry ./dist/starter/src/extension.js.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/package.json",
+          "sha256": "6f6a0b07d72d992fda4c55ddd2d31236764af9eed90174652c3a834585b79e6d",
+          "startLine": 1,
+          "endLine": 30
+        }
+      ],
+      "documents": [
+        "docs/documenter/06-reference/packaging.md",
+        "docs/documenter/02-setup.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+        "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "id": "C-STATE-001",
+      "text": "Installation paths derive from CANOPY_HOME, CANOPY_STATE_DIR, XDG directories, or the home directory and enforce absolute safe paths and a bounded socket path.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/src/installation-paths.ts",
+          "sha256": "e8ec96ed6d0bcd58d3f3f5cbba06d26b3cbd28e2118a9bdc99b583da03981cfb",
+          "startLine": 24,
+          "endLine": 48
+        }
+      ],
+      "documents": [
+        "docs/documenter/06-reference/packaging.md",
+        "docs/documenter/07-operations.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+        "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.659Z"
+    },
+    {
+      "id": "C-TEST-001",
+      "text": "The repository defines compiler, build, unit, smoke, integration, and all-browser test commands; npm run test:e2e runs Chromium, Firefox, and WebKit.",
+      "status": "supported",
+      "evidence": [
+        {
+          "path": "starter/package.json",
+          "sha256": "6f6a0b07d72d992fda4c55ddd2d31236764af9eed90174652c3a834585b79e6d",
+          "startLine": 14,
+          "endLine": 23
+        },
+        {
+          "path": "starter/playwright.config.mjs",
+          "sha256": "55e00577c74a1d3e9906e6aa7d2eec4c23421a1305ccb64ec82ba82747c2d8e1",
+          "startLine": 1,
+          "endLine": 16
+        }
+      ],
+      "documents": [
+        "docs/documenter/10-testing.md"
+      ],
+      "documentHashes": {
+        "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+      },
+      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U-DOC-001",
+      "question": "Is @geeboh/canopy@0.5.11 published to npm?",
+      "whyItMatters": "Readers cannot use the npm install example until a registry artifact exists.",
+      "nextSteps": [
+        "Check the authorized registry account.",
+        "Publish or remove the npm command from user-facing release guidance."
+      ],
+      "status": "resolved",
+      "resolution": "User directed that npm must not be published; registry check returned E404 Not Found; guidance now states the package is unpublished.",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "U-DOC-002",
+      "question": "Does npm run test:e2e mean all configured browsers?",
+      "whyItMatters": "The package script selects Chromium while release docs describe three browsers.",
+      "nextSteps": [
+        "Align the script or qualify the docs.",
+        "Run the intended command and record the result."
+      ],
+      "status": "resolved",
+      "resolution": "The npm script now runs all configured Playwright projects and the three-browser run passed.",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "U-DOC-003",
+      "question": "Why does the readiness UI call an unregistered readiness command?",
+      "whyItMatters": "The Explain readiness action may fail for users.",
+      "nextSteps": [
+        "Trace the action and service command catalog.",
+        "Add a supported command or correct the UI action."
+      ],
+      "status": "resolved",
+      "resolution": "Readiness now opens a local progress review and the Chromium assertion passes.",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "U-DOC-004",
+      "question": "Why does the command palette invoke tree and why without an item ID?",
+      "whyItMatters": "Palette actions may fail argument validation.",
+      "nextSteps": [
+        "Trace palette selection and item context.",
+        "Qualify or fix the missing item input."
+      ],
+      "status": "resolved",
+      "resolution": "The palette now supplies itemId or shows a no-item notice and the Chromium assertion passes.",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "U-DOC-005",
+      "question": "Should live workers be returned by the wbs workers command?",
+      "whyItMatters": "Current handling returns an empty list despite retained worker projections.",
+      "nextSteps": [
+        "Trace CanopyApp.command and live projection wiring.",
+        "Implement the source-backed result or document unsupported behavior."
+      ],
+      "status": "resolved",
+      "resolution": "Live CanopyApp.command now passes project workers and the focused app test passes.",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "U-DOC-006",
+      "question": "Which feeds, transports, worker providers, and hosts are supported beyond the observed Linux target?",
+      "whyItMatters": "Operators may overgeneralize local-first qualification.",
+      "nextSteps": [
+        "Establish an authorized versioned adapter and host matrix.",
+        "Keep capabilities unsupported until evidence exists."
+      ],
+      "status": "resolved",
+      "resolution": "User clarified that no additional feeds, transports, worker providers, or hosts are currently supported.",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    },
+    {
+      "id": "U-DOC-007",
+      "question": "Are release asset, local archive, and verification documentation synchronized after replacement?",
+      "whyItMatters": "A stale digest weakens reproducibility.",
+      "nextSteps": [
+        "Compare local archive hash, GitHub asset digest, and current verification docs after each replacement."
+      ],
+      "status": "resolved",
+      "resolution": "Local archive, GitHub asset API, and docs/VERIFICATION.md now share SHA-256 7e64580ad04ca7dab2e3be9a687f90dc67e7d9b608219a050f37c85545fb1b4d.",
+      "recordedAt": "2026-11-30T02:35:26.660Z"
+    }
+  ],
+  "retired": []
+}

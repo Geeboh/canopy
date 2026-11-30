@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "setId": "default",
+  "destination": "docs",
+  "frontpagePolicy": "all",
+  "frontpages": [
+    "README.md",
+    "design/README.md",
+    "starter/README.md",
+    "starter/dist/starter/fixtures/import-example/README.md",
+    "starter/fixtures/import-example/README.md"
+  ],
+  "activeGenerationId": "f1f28e50-86e3-4d5c-ab0c-74b41b6ad239",
+  "selectedStyleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2",
+  "sourcePolicy": {
+    "kind": "repository-relative",
+    "exclusions": []
+  }
+}

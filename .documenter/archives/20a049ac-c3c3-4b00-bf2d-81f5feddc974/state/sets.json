@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "defaultSetId": "default",
+  "sets": [
+    {
+      "setId": "default",
+      "destination": "docs",
+      "frontpagePolicy": "root",
+      "frontpages": [
+        "README.md"
+      ],
+      "activeGenerationId": "0a3e0c2a-cb23-4042-80e1-67a61c15bd3b",
+      "selectedStyleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2",
+      "sourcePolicy": {
+        "kind": "repository-relative",
+        "exclusions": []
+      }
+    }
+  ]
+}
