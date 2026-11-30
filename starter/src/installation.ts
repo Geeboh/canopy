@@ -152,11 +152,34 @@ export async function copyReleaseBridge(release: string, bridge: string) {
 }
 async function registerService(record: InstallationRecord) {
   if (record.supervision === 'direct') return;
-  const running = await execute('/usr/bin/systemctl', ['--user', 'is-system-running'], { timeout: 5000, maxBuffer: 4096 });
-  invariant(running.stdout.trim() === 'running', 'service_manager_unavailable', 'A running systemd user manager is required for this installation.', 503);
+  if (!await userSystemdAvailable()) {
+    record.supervision = 'direct';
+    await writeInstallation(record);
+    return;
+  }
   await writeServiceUnit(record);
   await execute('/usr/bin/systemctl', ['--user', 'link', record.paths.unit], { timeout: 10_000, maxBuffer: 65_536 });
   await execute('/usr/bin/systemctl', ['--user', 'enable', '--now', path.basename(record.paths.unit)], { timeout: 15_000, maxBuffer: 65_536 });
+}
+const ROLLBACK_DIAGNOSTIC_LIMIT = 512;
+function rollbackErrorMessage(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.slice(0, ROLLBACK_DIAGNOSTIC_LIMIT);
+}
+function withRollbackDiagnostic(error: unknown, rollbackError: unknown) {
+  const primary = error instanceof Error ? error : new Error(String(error));
+  primary.message = `${primary.message} Rollback failed: ${rollbackErrorMessage(rollbackError)}`;
+  return primary;
+}
+async function rollbackInstallation(record: InstallationRecord, previousNetwork: DashboardNetwork | undefined, previousSupervision: Supervision | undefined, generatedIdentity: TlsIdentity | undefined, incrementRevision: boolean) {
+  if (previousNetwork) record.network = previousNetwork;
+  if (previousSupervision) record.supervision = previousSupervision;
+  record.supervision = await resolveSupervision(record.supervision);
+  if (incrementRevision) record.revision++;
+  await writeInstallation(record);
+  await removeManagedIdentity(generatedIdentity, previousNetwork);
+  await registerService(record);
+  await ensureService(record);
 }
 export async function installLocked(supervision: 'systemd' | 'direct', networkOptions?: InstallationNetworkOptions) {
   invariant(Number(process.versions.node.split('.')[0]) >= 24, 'unsupported_runtime', 'Canopy requires Node 24 or newer.', 501);
@@ -210,11 +233,11 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
     record.revision++;
     try { await writeInstallation(record); }
     catch (error) {
-      if (previousNetwork) record.network = previousNetwork;
-      if (previousSupervision) record.supervision = previousSupervision;
-      await removeManagedIdentity(generatedIdentity, previousNetwork);
-      await registerService(record);
-      await ensureService(record);
+      try {
+        await rollbackInstallation(record, previousNetwork, previousSupervision, generatedIdentity, false);
+      } catch (rollbackError) {
+        throw withRollbackDiagnostic(error, rollbackError);
+      }
       throw error;
     }
   }
@@ -224,13 +247,11 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
     await ensureService(record);
   } catch (error) {
     if (previousNetwork || previousSupervision) {
-      if (previousNetwork) record.network = previousNetwork;
-      if (previousSupervision) record.supervision = previousSupervision;
-      record.revision++;
-      await writeInstallation(record);
-      await removeManagedIdentity(generatedIdentity, previousNetwork);
-      await registerService(record);
-      await ensureService(record);
+      try {
+        await rollbackInstallation(record, previousNetwork, previousSupervision, generatedIdentity, true);
+      } catch (rollbackError) {
+        throw withRollbackDiagnostic(error, rollbackError);
+      }
     }
     throw error;
   }

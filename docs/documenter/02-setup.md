@@ -33,7 +33,7 @@ node starter/src/cli.js install
 
 The installer validates the host, registers one OMP bridge, starts the user service, and prints or opens a one-use owner link. It prefers user-systemd and automatically uses direct supervision when no user manager is available, including unprivileged containers. Use `install --direct` to force direct supervision. Re-running installation is intended to reuse the global service and repair a disabled bridge.
 
-The v0.5.15 package is not published to npm. Use the GitHub release archive or the local development link while the npm registry remains intentionally unused.
+The v0.5.16 package is not published to npm. Use the GitHub release archive or the local development link while the npm registry remains intentionally unused.
 
 For a local build, the verified development form is:
 

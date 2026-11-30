@@ -2,11 +2,12 @@
 
 A work breakdown dashboard for Oh My Pi. One user-global installation serves every registered project.
 
-The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.15](https://github.com/Geeboh/canopy/releases/tag/v0.5.15) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
+The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.16](https://github.com/Geeboh/canopy/releases/tag/v0.5.16) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
 
 ## Verified behavior
 
-- The Linux installer registers one stable OMP bridge and starts one kernel-locked service, falling back to direct supervision when user-systemd is unavailable.
+- The v0.5.15+ Linux installer registers one stable OMP bridge and starts one kernel-locked service, falling back to direct supervision when user-systemd is unavailable.
+- If installation fails and rollback also fails, the installer preserves the original error and appends a bounded rollback diagnostic.
 - Repeated installation, including repair of a disabled bridge, reuses the running service.
 - Both `OMP_PROFILE` and legacy `PI_PROFILE` are preserved.
 - Actual OMP 19.2.1 and 19.3.0 surfaces are verified in isolated integration profiles.

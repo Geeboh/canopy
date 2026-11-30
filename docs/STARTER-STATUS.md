@@ -24,7 +24,7 @@ These are separate gates. One browser journey does not establish all responsive 
 
 ## Current limits
 
-The qualified target includes the observed Linux x64 host, Node 24.22.3 and OMP 19.3.0; the installer accepts the verified 19.2.1 and 19.3.0 surfaces. Normal supervision requires a running systemd user manager. Other combinations are unqualified. The installer probes the bundled helper before changing OMP registration.
+The qualified target includes the observed Linux x64 host, Node 24.22.3 and OMP 19.3.0; the installer accepts the verified 19.2.1 and 19.3.0 surfaces. Normal supervision prefers a running systemd user manager and automatically falls back to direct supervision when unavailable, including unprivileged containers. Other combinations are unqualified. The installer probes the bundled helper before changing OMP registration.
 
 Task worker/usage observations remain unsupported until an authoritative capability is installed. Git and bounded footprint metadata are read-only snapshots with no push-event inference. External signed feeds, active-session drain, long-term daemon health, OMP extension reload compatibility, remote transport and production repair execution remain unqualified. Explicit purge currently removes only owner-bounded application assets and retains state by design. Lifecycle updates defer while active observation sessions remain. Fixture mode uses a separate database and cannot silently supply live observations.
 

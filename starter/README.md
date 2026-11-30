@@ -51,6 +51,7 @@ curl -fsSL https://github.com/Geeboh/canopy/releases/latest/download/install.sh 
 Use `install --lan` as an explicit equivalent. Pin a private IPv4 address with `--bind-address PRIVATE_IPV4`. Existing manual certificates remain supported with `--tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY`; provide both or neither. Use `canopy install --loopback` to opt out or return an existing installation to loopback HTTP.
 
 The installer prints the certificate SHA-256 fingerprint and certificate path with the owner link. The generated certificate is self-signed, so each remote browser must explicitly trust that certificate. HTTPS encrypts traffic but does not make the certificate browser-trusted. Canopy rejects wildcard and public addresses, does not trust forwarded headers, and never starts direct LAN HTTP, mDNS, a proxy, or an SSH tunnel. If no private IPv4 address or `openssl` is available, installation fails without exposing LAN.
+v0.5.15+ rechecks user-systemd readiness while registering and falls back to direct supervision when it is unavailable. Failed rollback reports the original installation error and a bounded rollback diagnostic.
 
 
 ## Repository build
@@ -75,7 +76,7 @@ One service owns all projects. Import never installs packages or writes project 
 
 ## OMP package management
 
-The v0.5.15 package is not published to npm. Local development uses:
+The v0.5.16 package is not published to npm. Local development uses:
 
 ```sh
 omp plugin link /absolute/path/to/starter/dist

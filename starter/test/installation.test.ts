@@ -12,6 +12,9 @@ test('installation falls back to direct supervision without user-systemd', () =>
   assert.equal(selectSupervision('systemd', false, 'direct'), 'direct');
   assert.equal(selectSupervision('direct', true, 'systemd'), 'direct');
 });
+test('rollback falls back from retained systemd supervision when unavailable', () => {
+  assert.equal(selectSupervision('systemd', false, 'systemd'), 'direct');
+});
 test('live lifecycle accepts owner-staged releases and preserves a backup on update', async (t) => {
   const root = await mkdtemp(path.join('/tmp', 'canopy-lifecycle-'));
   t.after(() => rm(root, { recursive: true, force: true }));
