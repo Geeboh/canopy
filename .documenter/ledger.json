@@ -12,8 +12,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "design/tokens.json",
@@ -26,8 +26,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/01-PRODUCT-SPEC.md",
@@ -40,8 +40,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/02-ARCHITECTURE.md",
@@ -54,8 +54,8 @@
       "documentHashes": {
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/03-DOMAIN-AND-PROGRESS.md",
@@ -68,8 +68,8 @@
       "documentHashes": {
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/04-UI-AND-INTERACTION.md",
@@ -82,8 +82,8 @@
       "documentHashes": {
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/05-SETTINGS-AND-ADMINISTRATION.md",
@@ -96,8 +96,8 @@
       "documentHashes": {
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/06-COMMAND-CATALOG.md",
@@ -112,18 +112,18 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/07-IMPLEMENTATION-PLAN.md",
       "sha256": "9f2881489baa57657785cd6344792caeb8c886199b32bd2580734522a231d113",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/08-ACCEPTANCE-CRITERIA.md",
@@ -136,8 +136,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/09-SOURCE-REGISTER.md",
@@ -150,8 +150,8 @@
       "documentHashes": {
         "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/10-PROJECT-DETAILS.md",
@@ -164,8 +164,8 @@
       "documentHashes": {
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/API-CONTRACT.md",
@@ -178,8 +178,8 @@
       "documentHashes": {
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/COMPATIBILITY.md",
@@ -196,8 +196,8 @@
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/DECISIONS.md",
@@ -210,8 +210,8 @@
       "documentHashes": {
         "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/documenter/00-index.md",
@@ -220,8 +220,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/01-overview.md",
@@ -230,8 +230,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/02-setup.md",
@@ -240,8 +240,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/04-architecture.md",
@@ -250,8 +250,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/05-workflows.md",
@@ -260,8 +260,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/06-reference/packaging.md",
@@ -270,8 +270,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/07-operations.md",
@@ -280,8 +280,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/08-security.md",
@@ -290,8 +290,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/09-troubleshooting.md",
@@ -300,8 +300,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/documenter/10-testing.md",
@@ -310,8 +310,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/11-contributing.md",
@@ -320,8 +320,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/documenter/12-glossary.md",
@@ -330,18 +330,18 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/documenter/coverage.md",
-      "sha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+      "sha256": "481fb0bff7cb635eae008f07c14a06ce8ed7a6ff331bce0903532e5e225ad8b5",
       "summary": "Reviewed this maintained page for purpose, source references, bounded claims, terminology, links, examples, and visible unknowns.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/evidence.md",
@@ -350,8 +350,8 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/documenter/unknowns.md",
@@ -360,18 +360,18 @@
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "docs/GLOBAL-SERVICE-DESIGN.md",
       "sha256": "dc88617cd986c306c62e35d312836a7c72b9665857f874b542a68f6a9a5ffecf",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/LIFECYCLE.md",
@@ -386,68 +386,68 @@
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
         "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "docs/OMP-SOURCE-CONTRACT.md",
       "sha256": "1efa7a518c22f01d83eedaca4b15941ea8598206d45bd9a6b1a85a37956750ce",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/RELEASE-PHASE-0.md",
       "sha256": "fdb392249d1b9d5a1fbdc607998ccd9956a77cf988c7f079d52fb55ce281b755",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/RELEASE-PHASE-1.md",
       "sha256": "456327750554d016d4e30a6ccf8f3207f3570159e90580c36a3c15fa05b7562e",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/RELEASE-PHASE-2.md",
       "sha256": "f85f732633967f69040137a64cae04f573033733fa5bae3e8e92a96e43e774dd",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/RELEASE-PHASE-3.md",
       "sha256": "721507c90c0ff6f61080fb457fb984d6fbb4175363e0f657f127cb6447175e8f",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/RELEASE-PHASE-5.md",
       "sha256": "8b779100a38960731fbb1a448d1959b433219cb196965c0348be95cbf5a403f8",
-      "summary": "Reviewed current page for grounding, style, links, examples, and conflicts.",
+      "summary": "Reviewed this current overhaul page for purpose, source grounding, bounded claims, terminology, links, examples, and conflicts.",
       "documents": [],
       "symbols": [],
       "documentHashes": {},
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/ROADMAP.md",
@@ -460,8 +460,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/SECURITY-AND-OPERATIONS.md",
@@ -474,8 +474,8 @@
       "documentHashes": {
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "docs/STARTER-STATUS.md",
@@ -490,8 +490,8 @@
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
         "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "docs/VERIFICATION.md",
@@ -506,8 +506,8 @@
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
         "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "prompts/CODEX-MASTER-PROMPT.md",
@@ -520,8 +520,8 @@
       "documentHashes": {
         "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "prompts/PHASE-PROMPTS.md",
@@ -534,8 +534,8 @@
       "documentHashes": {
         "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "README.md",
@@ -552,8 +552,8 @@
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/e2e/onboarding.spec.mjs",
@@ -566,8 +566,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/fixtures/import-example/README.md",
@@ -580,8 +580,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "starter/integration/global.test.mjs",
@@ -596,8 +596,8 @@
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/integration/lifecycle-update.test.mjs",
@@ -612,8 +612,8 @@
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/integration/observation.test.mjs",
@@ -628,8 +628,8 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/native/rooted.c",
@@ -642,8 +642,8 @@
       "documentHashes": {
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/package-lock.json",
@@ -658,8 +658,8 @@
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/package.json",
@@ -682,8 +682,8 @@
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/playwright.config.mjs",
@@ -696,8 +696,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/scripts/build-native.mjs",
@@ -710,8 +710,8 @@
       "documentHashes": {
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/scripts/build.mjs",
@@ -734,8 +734,8 @@
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/scripts/smoke.mjs",
@@ -748,8 +748,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/src/adapters/fixture.ts",
@@ -762,8 +762,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/src/adapters/mcp.ts",
@@ -776,8 +776,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/src/adapters/omp.ts",
@@ -792,8 +792,8 @@
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/adapters/pi-tasks.ts",
@@ -810,8 +810,8 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/app.ts",
@@ -826,8 +826,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/auth.ts",
@@ -850,8 +850,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/cli.ts",
@@ -874,12 +874,12 @@
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/src/commands.ts",
-      "sha256": "dee97bea6867768a587672533bd5fce06b875cecaa30366583bd509a4743e2da",
+      "sha256": "2a1c1d1045974435b94a19582a51e21a130d9e7d59b9e3cf51beed8f12348b81",
       "summary": "Defines and handles the WBS command catalog, diagnostics, and dry-run repair.",
       "documents": [
         "docs/documenter/05-workflows.md",
@@ -890,8 +890,8 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/contracts.ts",
@@ -904,8 +904,8 @@
       "documentHashes": {
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/src/control-client.ts",
@@ -920,8 +920,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/extension.ts",
@@ -953,8 +953,8 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/src/imports.ts",
@@ -969,8 +969,8 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/installation-paths.ts",
@@ -1000,8 +1000,8 @@
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/src/installation.ts",
@@ -1040,8 +1040,8 @@
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/src/journal.ts",
@@ -1056,8 +1056,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/lifecycle-runner.ts",
@@ -1080,8 +1080,8 @@
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.570Z"
     },
     {
       "path": "starter/src/lifecycle.ts",
@@ -1094,8 +1094,8 @@
       "documentHashes": {
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/src/main.ts",
@@ -1108,8 +1108,8 @@
       "documentHashes": {
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/src/progress.ts",
@@ -1122,8 +1122,8 @@
       "documentHashes": {
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/src/rooted.ts",
@@ -1136,8 +1136,8 @@
       "documentHashes": {
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/server.ts",
@@ -1162,8 +1162,8 @@
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/service-main.ts",
@@ -1180,8 +1180,8 @@
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.740Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/settings.ts",
@@ -1196,8 +1196,8 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/source-contracts.ts",
@@ -1212,8 +1212,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/source-runtime.ts",
@@ -1228,8 +1228,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.571Z"
     },
     {
       "path": "starter/src/usage.ts",
@@ -1244,12 +1244,12 @@
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.741Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/test/app.test.ts",
-      "sha256": "27b4a7ab9a9a1010ecbb3471f4a5327adeb2001b5429b6bb57648f98ebb015dd",
+      "sha256": "66135c80bce7bd3dab3c50552ea1542a9a0597530ac80df5e37903c6ac689188",
       "summary": "Tests unobserved state preservation and the live workers command regression.",
       "documents": [
         "docs/documenter/10-testing.md"
@@ -1258,8 +1258,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/auth.test.ts",
@@ -1272,8 +1272,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/imports.test.ts",
@@ -1286,8 +1286,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/installation.test.ts",
@@ -1300,8 +1300,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/journal.test.ts",
@@ -1314,8 +1314,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/lifecycle.test.ts",
@@ -1328,8 +1328,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/live-server.test.ts",
@@ -1342,8 +1342,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/pi-tasks.test.ts",
@@ -1356,8 +1356,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/progress.test.ts",
@@ -1370,8 +1370,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/rooted.test.ts",
@@ -1384,8 +1384,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/server.test.ts",
@@ -1398,8 +1398,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/settings.test.ts",
@@ -1412,8 +1412,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/source-runtime.test.ts",
@@ -1426,8 +1426,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/test/usage.test.ts",
@@ -1440,8 +1440,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "path": "starter/tsconfig.build.json",
@@ -1454,8 +1454,8 @@
       "documentHashes": {
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/tsconfig.json",
@@ -1468,8 +1468,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.743Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.573Z"
     },
     {
       "path": "starter/web/app.js",
@@ -1486,8 +1486,8 @@
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
         "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/web/index.html",
@@ -1502,8 +1502,8 @@
         "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     },
     {
       "path": "starter/web/styles.css",
@@ -1516,8 +1516,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.742Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.572Z"
     }
   ],
   "claims": [
@@ -1541,8 +1541,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "id": "C-CLI-001",
@@ -1564,8 +1564,8 @@
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "id": "C-HTTP-001",
@@ -1587,8 +1587,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "C-LIFECYCLE-001",
@@ -1616,8 +1616,8 @@
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
         "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "C-OBSERVATION-001",
@@ -1651,8 +1651,8 @@
         "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
         "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "C-PACKAGE-001",
@@ -1674,8 +1674,8 @@
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
         "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "id": "C-STATE-001",
@@ -1697,8 +1697,8 @@
         "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
         "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.744Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.574Z"
     },
     {
       "id": "C-TEST-001",
@@ -1724,8 +1724,8 @@
       "documentHashes": {
         "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
       },
-      "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     }
   ],
   "unknowns": [
@@ -1739,7 +1739,7 @@
       ],
       "status": "resolved",
       "resolution": "User directed that npm must not be published; registry check returned E404 Not Found; guidance now states the package is unpublished.",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "U-DOC-002",
@@ -1751,7 +1751,7 @@
       ],
       "status": "resolved",
       "resolution": "The npm script now runs all configured Playwright projects and the three-browser run passed.",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "U-DOC-003",
@@ -1763,7 +1763,7 @@
       ],
       "status": "resolved",
       "resolution": "Readiness now opens a local progress review and the Chromium assertion passes.",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "U-DOC-004",
@@ -1775,7 +1775,7 @@
       ],
       "status": "resolved",
       "resolution": "The palette now supplies itemId or shows a no-item notice and the Chromium assertion passes.",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "U-DOC-005",
@@ -1787,7 +1787,7 @@
       ],
       "status": "resolved",
       "resolution": "Live CanopyApp.command now passes project workers and the focused app test passes.",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "U-DOC-006",
@@ -1799,7 +1799,7 @@
       ],
       "status": "resolved",
       "resolution": "User clarified that no additional feeds, transports, worker providers, or hosts are currently supported.",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     },
     {
       "id": "U-DOC-007",
@@ -1810,7 +1810,7 @@
       ],
       "status": "resolved",
       "resolution": "Local archive, GitHub asset API, and docs/VERIFICATION.md now share SHA-256 7e64580ad04ca7dab2e3be9a687f90dc67e7d9b608219a050f37c85545fb1b4d.",
-      "recordedAt": "2026-11-30T02:55:11.745Z"
+      "recordedAt": "2026-11-30T03:10:28.575Z"
     }
   ],
   "retired": []

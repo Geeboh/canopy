@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T02:54:53.590Z",
-  "snapshot": "d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c",
+  "generatedAt": "2026-11-30T03:10:14.677Z",
+  "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
   "observationSnapshot": "02b265bf2165031c47b2f2bd52dc3ba786ca7fcd16b8724f4c69f93b1cccae95",
-  "documentSnapshot": "2505e3a02b2fd9ec036c270d4dc9bd254ac12eb60d4d52efd372f17810207140",
+  "documentSnapshot": "eb5927bbc0b22ec949a7b66fbd6442e5b81b6751b0fd9066d1e417890cab0ff9",
   "git": {
     "available": true,
-    "head": "2eef7ace27ec515752f441ec0c097ec396e9ea3f",
+    "head": "761929a348c70ebf330c235eea34fb814081e461",
     "branch": "main"
   },
   "files": [
@@ -369,9 +369,9 @@
     {
       "path": "starter/src/commands.ts",
       "eligible": true,
-      "sha256": "dee97bea6867768a587672533bd5fce06b875cecaa30366583bd509a4743e2da",
-      "bytes": 9851,
-      "lines": 146,
+      "sha256": "2a1c1d1045974435b94a19582a51e21a130d9e7d59b9e3cf51beed8f12348b81",
+      "bytes": 10027,
+      "lines": 150,
       "kind": "source-or-configuration"
     },
     {
@@ -521,9 +521,9 @@
     {
       "path": "starter/test/app.test.ts",
       "eligible": true,
-      "sha256": "27b4a7ab9a9a1010ecbb3471f4a5327adeb2001b5429b6bb57648f98ebb015dd",
-      "bytes": 8179,
-      "lines": 139,
+      "sha256": "66135c80bce7bd3dab3c50552ea1542a9a0597530ac80df5e37903c6ac689188",
+      "bytes": 8296,
+      "lines": 141,
       "kind": "source-or-configuration"
     },
     {
@@ -875,8 +875,8 @@
     {
       "path": "docs/documenter/coverage.md",
       "eligible": true,
-      "sha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
-      "bytes": 2026,
+      "sha256": "481fb0bff7cb635eae008f07c14a06ce8ed7a6ff331bce0903532e5e225ad8b5",
+      "bytes": 2166,
       "lines": 35,
       "kind": "documentation"
     },
