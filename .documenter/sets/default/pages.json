@@ -88,8 +88,8 @@
     {
       "path": "docs/documenter/00-index.md",
       "policy": "generated",
-      "acceptedSha256": "327ca2447bb7ba0fbab4605f6e1b58ac6d47fb312987c74e539da135e505c867",
-      "updatedAt": "2026-11-30T04:02:41.520Z"
+      "acceptedSha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
     },
     {
       "path": "docs/documenter/01-overview.md",
@@ -100,8 +100,8 @@
     {
       "path": "docs/documenter/02-setup.md",
       "policy": "generated",
-      "acceptedSha256": "75043e86bbb1b9924ee302a9d82e5e7913143310193b58edecb688bb0edc78d3",
-      "updatedAt": "2026-11-30T04:02:42.201Z"
+      "acceptedSha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
     },
     {
       "path": "docs/documenter/04-architecture.md",
@@ -118,8 +118,8 @@
     {
       "path": "docs/documenter/06-reference/packaging.md",
       "policy": "generated",
-      "acceptedSha256": "4b5f702d24911a46f3409b053505539d5a314532f19d84fcc3d70ce859d45f67",
-      "updatedAt": "2026-11-30T04:02:45.666Z"
+      "acceptedSha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
     },
     {
       "path": "docs/documenter/07-operations.md",
@@ -142,8 +142,8 @@
     {
       "path": "docs/documenter/10-testing.md",
       "policy": "generated",
-      "acceptedSha256": "ad76325cb58042c2e1920dc79441142b0b3c40d247d5228328219332a11eb6f7",
-      "updatedAt": "2026-11-30T04:02:44.268Z"
+      "acceptedSha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
     },
     {
       "path": "docs/documenter/11-contributing.md",
@@ -160,8 +160,8 @@
     {
       "path": "docs/documenter/coverage.md",
       "policy": "generated",
-      "acceptedSha256": "481fb0bff7cb635eae008f07c14a06ce8ed7a6ff331bce0903532e5e225ad8b5",
-      "updatedAt": "2026-11-30T03:11:30.297Z"
+      "acceptedSha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
     },
     {
       "path": "docs/documenter/evidence.md",
@@ -172,8 +172,8 @@
     {
       "path": "docs/documenter/unknowns.md",
       "policy": "generated",
-      "acceptedSha256": "c43322bd63cd8899f685a191ac696164a5e5ca861e84e3f36ae4bf714248d169",
-      "updatedAt": "2026-11-30T04:02:46.769Z"
+      "acceptedSha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "updatedAt": "2026-11-30T02:54:45.357Z"
     },
     {
       "path": "docs/GLOBAL-SERVICE-DESIGN.md",

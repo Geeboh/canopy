@@ -5,13 +5,13 @@
 | Field | Current value | Source |
 | --- | --- | --- |
 | Name | `@geeboh/canopy` | `starter/package.json` |
-| Version | `0.5.12` | `starter/package.json` |
+| Version | `0.5.11` | `starter/package.json` |
 | OMP extension | `./dist/starter/src/extension.js` in the source package; `./starter/src/extension.js` in `dist/package.json` | `starter/package.json`, `starter/scripts/build.mjs` |
 | Binary | `canopy` | `starter/package.json` |
 | Node engine | `>=24.0.0` | `starter/package.json` |
 | Runtime dependencies | None in the built package | `starter/scripts/build.mjs`, package files |
 
-The v0.5.12 package is not published to npm. OMP package-manager commands are the standard future extension lifecycle, but they do not provide Canopy's service transaction. The dashboard owns service update, rollback, uninstall, and purge.
+The v0.5.11 package is not published to npm. OMP package-manager commands are the standard future extension lifecycle, but they do not provide Canopy's service transaction. The dashboard owns service update, rollback, uninstall, and purge.
 
 ## CLI
 
