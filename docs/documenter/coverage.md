@@ -1,6 +1,6 @@
 # Documentation coverage
 
-The current Documenter scan for `/code/helpers/canopy-codex-package` records snapshot `323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab`. It found 78 eligible source files, 24 acknowledged exclusions, six binary gaps, and no nested repository boundary. The overhaul destination is `docs` with fresh style and all configured front pages.
+The current Documenter scan for `/code/helpers/canopy-codex-package` records snapshot `d7e0e0c6037053c85e6d2b3d61993d67a19cf73d2e0f1c5cd37798157cc7c35c`. It found 78 eligible source files, 24 acknowledged exclusions, six binary gaps, and no nested repository boundary. The overhaul destination is `docs` with fresh style and all configured front pages.
 
 ## Current measures
 

@@ -6,7 +6,7 @@ This page records resolved findings from the maintain pass and the facts that re
 
 | ID | Resolution | Evidence |
 | --- | --- | --- |
-| U-DOC-001 | `@geeboh/canopy@0.5.11` is not published to npm. NPM publication remains intentionally disabled. | User instruction; npm registry check returned `E404 Not Found`; `starter/package.json`, `docs/documenter/02-setup.md`, `docs/documenter/06-reference/packaging.md`. |
+| U-DOC-001 | `@geeboh/canopy@0.5.12` is not published to npm. NPM publication remains intentionally disabled. | User instruction; npm registry check returned `E404 Not Found`; `starter/package.json`, `docs/documenter/02-setup.md`, `docs/documenter/06-reference/packaging.md`. |
 | U-DOC-002 | All configured browser projects are now selected by `npm run test:e2e`. Chromium, Firefox, and WebKit pass. | `starter/package.json`, `starter/playwright.config.mjs`, `docs/VERIFICATION.md`; 3 browser tests passed. |
 | U-DOC-003 | Readiness no longer calls an unregistered service command. It opens a bounded review from current project progress. | `starter/web/app.js`, `starter/e2e/onboarding.spec.mjs`; Chromium passed. |
 | U-DOC-004 | Command-palette tree and why actions now pass a selected or first item ID. No-item projects receive a clear notice. | `starter/web/app.js`, `starter/e2e/onboarding.spec.mjs`; Chromium passed. |

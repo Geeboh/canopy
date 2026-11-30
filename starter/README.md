@@ -24,15 +24,36 @@ Open the one-use owner link. The fixture service uses `127.0.0.1:4317` by defaul
 
 Without an override, demo state lives under `$XDG_STATE_HOME/canopy/demo`, or `~/.local/state/canopy/demo`. Rebuilding does not delete it. Sample work, workers and lifecycle operations remain labeled simulations.
 
-## Global installation
+## One-command release bootstrap
 
-From the repository build:
+The release archive is already compiled. Users do not need a source checkout, compiler, npm install, or build step:
 
 ```sh
-node dist/starter/src/cli.js install
+curl -fsSL https://github.com/Geeboh/canopy/releases/latest/download/install.sh | sh
 ```
 
-From an extracted artifact:
+The script downloads the versioned archive, verifies its SHA-256 checksum, extracts it to a temporary directory, and runs the compiled installer.
+
+Use the same release script for lifecycle actions:
+
+```sh
+curl -fsSL https://github.com/Geeboh/canopy/releases/latest/download/install.sh | sh -s -- update
+curl -fsSL https://github.com/Geeboh/canopy/releases/latest/download/install.sh | sh -s -- uninstall
+```
+
+Update stages and health-verifies the compiled release. Uninstall disables the OMP bridge and service while retaining application data and project history.
+
+## Repository build
+
+Maintainers can build from source:
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run build
+```
+
+From an extracted compiled artifact, the underlying entrypoint is:
 
 ```sh
 node starter/src/cli.js install
@@ -42,26 +63,15 @@ The installer verifies Node, Linux x64, the native helper and OMP 19.2.1 before 
 
 One service owns all projects. Import never installs packages or writes project configuration. Repeated installation reuses the service and restores a disabled bridge. `/wbs` opens the dashboard. Other WBS arguments dispatch shared read-only application handlers.
 
-The dashboard owns real update, uninstall, repair and purge operations. OMP package removal is not a substitute for dashboard uninstall because OMP exposes no package uninstall hook.
-
 ## OMP package management
 
-For a published release, use OMP's user-scope npm package commands:
-
-```sh
-omp plugin install @geeboh/canopy@0.5.11
-omp plugin list
-omp plugin upgrade @geeboh/canopy
-omp plugin uninstall @geeboh/canopy
-```
-
-For a local build, use the development link flow:
+The v0.5.12 package is not published to npm. Local development uses:
 
 ```sh
 omp plugin link /absolute/path/to/starter/dist
 ```
 
-The link is development-only. It does not replace the global installer or dashboard lifecycle. Use Administration for service updates, uninstall, repair and explicit application-asset purge.
+The link is development-only. The release bootstrap above is the supported zero-build installation path. Use Administration or the release script for service lifecycle actions.
 
 ## Authentication and filesystem boundaries
 
