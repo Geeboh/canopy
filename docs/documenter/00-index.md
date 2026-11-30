@@ -1,6 +1,6 @@
 # Canopy documentation
 
-This library documents the current Canopy repository for OMP users and maintainers. Canopy is a user-global work breakdown dashboard with one local service and one OMP extension. The package metadata identifies version 0.5.13.
+This library documents the current Canopy repository for OMP users and maintainers. Canopy is a user-global work breakdown dashboard with one local service and one OMP extension. The package metadata identifies version 0.5.14.
 
 ## Start here
 

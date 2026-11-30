@@ -6,7 +6,7 @@ REPOSITORY="Geeboh/canopy"
 ACTION="${1:-install}"
 case "$ACTION" in
   install|update|uninstall|open|status) ;;
-  *) printf '%s\n' "Usage: install.sh [install|update|uninstall|open|status] [install options]" >&2; exit 2 ;;
+  *) printf '%s\n' "Usage: install.sh [install|update|uninstall|open|status] [install options]. Fresh install auto-selects a private IPv4 and generates HTTPS identity; use install --loopback to opt out." >&2; exit 2 ;;
 esac
 if [ "$#" -gt 0 ]; then shift; fi
 

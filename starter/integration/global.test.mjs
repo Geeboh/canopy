@@ -80,6 +80,40 @@ test('standard OMP package manifest links in an isolated user profile', { timeou
   }
 });
 
+test('fresh bare install auto-selects LAN HTTPS and prints trust diagnostics', { timeout: 60_000 }, async () => {
+  const folder = await mkdtemp(path.join(tmpdir(), 'cnp-auto-lan-'));
+  const home = path.join(folder, 'home');
+  const project = path.join(folder, 'project');
+  await mkdir(home); await mkdir(project);
+  const env = { PATH: process.env.PATH, HOME: home, PI_CONFIG_DIR: path.join(folder, 'omp'), PI_PROFILE: 'canopy-auto-lan', CANOPY_HOME: path.join(folder, 'canopy'), XDG_CACHE_HOME: path.join(folder, 'cache'), XDG_DATA_HOME: path.join(folder, 'data'), XDG_STATE_HOME: path.join(folder, 'state'), XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS };
+  let record;
+  try {
+    const result = await execute(process.execPath, [cli, 'install', '--direct'], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
+    record = JSON.parse(await readFile(path.join(env.CANOPY_HOME, 'state/installation.json'), 'utf8'));
+    assert.equal(record.network.mode, 'lan-fixed');
+    assert.equal(record.network.tls.source, 'managed');
+    assert.ok(record.network.tls.certPath.startsWith(path.join(env.CANOPY_HOME, 'state') + path.sep));
+    assert.ok(record.network.tls.keyPath.startsWith(path.join(env.CANOPY_HOME, 'state') + path.sep));
+    assert.match(result.stdout, /LAN owner link/);
+    assert.match(result.stdout, /LAN certificate SHA-256/);
+    assert.match(result.stdout, /self-signed certificate/);
+    const status = await controlRequest(record.paths.socket, 'status');
+    assert.match(status.origin, new RegExp(`^https://${record.network.bindAddress.replaceAll('.', '\\.')}:\\d+$`));
+    const repeated = await execute(process.execPath, [cli, 'install', '--direct'], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
+    const reused = JSON.parse(await readFile(path.join(env.CANOPY_HOME, 'state/installation.json'), 'utf8'));
+    assert.equal(reused.network.tls.certPath, record.network.tls.certPath);
+    assert.equal(reused.network.tls.certSha256, record.network.tls.certSha256);
+    assert.match(repeated.stdout, /LAN certificate SHA-256/);
+  } finally {
+    if (record) {
+      await controlRequest(record.paths.socket, 'shutdown').catch(() => {});
+      await stopped(record.paths.socket).catch(() => {});
+      await execute(record.omp, ['plugin', 'uninstall', '@geeboh/canopy'], { env, cwd: project, timeout: 15_000, maxBuffer: 65_536 }).catch(() => {});
+    }
+    await rm(folder, { recursive: true, force: true });
+  }
+});
+
 for (const supervision of ['direct', 'systemd']) test(`${supervision} global install serves two launches and registers wbs in actual OMP`, { timeout: 60_000 }, async () => {
   const folder = await mkdtemp(path.join(tmpdir(), 'cnp-'));
   const home = path.join(folder, 'home');
@@ -88,7 +122,7 @@ for (const supervision of ['direct', 'systemd']) test(`${supervision} global ins
   const env = { PATH: process.env.PATH, HOME: home, PI_CONFIG_DIR: path.join(folder, 'omp'), OMP_PROFILE: supervision === 'systemd' ? 'canopy-qa' : undefined, PI_PROFILE: 'canopy-qa', CANOPY_HOME: path.join(folder, 'canopy'), XDG_CACHE_HOME: path.join(folder, 'cache'), XDG_DATA_HOME: path.join(folder, 'data'), XDG_STATE_HOME: path.join(folder, 'state'), XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS };
   let record;
   try {
-    const launch = () => execute(process.execPath, [cli, 'install', ...(supervision === 'direct' ? ['--direct'] : [])], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
+    const launch = () => execute(process.execPath, [cli, 'install', '--loopback', ...(supervision === 'direct' ? ['--direct'] : [])], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
     const [first, second] = await Promise.all([launch(), launch()]);
     assert.match(first.stdout, /one-use Canopy owner link/);
     assert.match(second.stdout, /one-use Canopy owner link/);

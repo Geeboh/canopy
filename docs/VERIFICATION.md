@@ -5,15 +5,15 @@
 
 ## Current implementation verification
 
-- `npm test` passes 90 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage, metadata baselines and native LAN HTTPS boundaries.
+- `npm test` passes 91 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage, metadata baselines, automatic managed LAN identity generation and reuse checks, and native LAN HTTPS boundaries.
 - `npm run check` passes strict TypeScript compilation.
 - `npm run build` compiles package, native helper and relocated dashboard assets.
-- `npm run test:integration` passes standard OMP package linking, direct/systemd installation, project-scoped live Pi Tasks persistence and direct/systemd lifecycle update plus rollback in 6 tests.
-- `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
-- `npm run test:e2e` passes Chromium, Firefox and WebKit onboarding/import/reload, project tabs, owner editing, readiness review, command-palette no-item handling, 320px lifecycle status, keyboard activation and light-theme checks.
+- `npm run test:integration` passes 7 tests covering standard OMP package linking, direct/systemd installation, project-scoped live Pi Tasks persistence, bare automatic LAN installation, and direct/systemd lifecycle update plus rollback.
+- `npm run smoke` checks relocated package manifest, authentication, assets and retained state.
+- `npm run test:e2e` covers Chromium, Firefox and WebKit onboarding/import/reload, project tabs, owner editing, readiness review, command-palette no-item handling, 320px lifecycle status, keyboard activation and light-theme checks.
 
-- The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. Remote transport beyond the fixed private-IPv4 HTTPS profile, external signed feeds, long-term daemon health and worker/usage providers remain unqualified.
-- Published stable [`v0.5.13`](https://github.com/Geeboh/canopy/releases/tag/v0.5.13) zero-build OMP archive `starter/geeboh-canopy-0.5.13.tgz` SHA-256 `8f0313ee76a1fa5cc82453412db7783502efcc16b6c9d3d60894ad598f4f9a46`; the GitHub release also contains `install.sh` and the checksum file.
+- Fresh normal release installation now selects first sorted private IPv4, generates persistent self-signed HTTPS identity under owner-only state, starts native LAN dashboard, and prints owner link, certificate fingerprint and path. This HTTPS identity is encrypted but not browser-trusted; each remote browser needs explicit certificate trust.
+- Published stable [`v0.5.14`](https://github.com/Geeboh/canopy/releases/tag/v0.5.14) zero-build OMP archive `starter/geeboh-canopy-0.5.14.tgz` SHA-256 `06425e7c4db2944da56f391871aeaa1ee311815753f586d8d7e9a50ee67b541a`; the GitHub release also contains `install.sh` and the checksum file.
 - Startup recovery resumes a matching activated lifecycle operation after a service restart without terminating the recovered target service.
 - Lifecycle runner dispatch uses an owner-state flock lock to avoid duplicate recovery runners during restart races.
 - Stale lifecycle runners now reject newer operation ownership before writing receipts; integration covers startup recovery before update and rollback.

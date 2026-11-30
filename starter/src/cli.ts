@@ -17,8 +17,12 @@ async function launch(result: Record<string, unknown>) {
   }
   const links = Array.isArray(result.links) ? result.links.filter(value => value && typeof value === 'object') as Array<Record<string, unknown>> : [];
   const lan = links.find(link => link.scope === 'lan' && typeof link.url === 'string');
-  if (lan) console.log(`LAN owner link. Copy this one-use link to a device on the configured private network: ${lan.url}`);
-  else console.log(`Open this one-use Canopy owner link: ${result.url}`);
+  if (lan) {
+    console.log(`LAN owner link. Copy this one-use link to a device on the configured private network: ${lan.url}`);
+    if (typeof result.certSha256 === 'string') console.log(`LAN certificate SHA-256: ${result.certSha256}`);
+    if (typeof result.certPath === 'string') console.log(`LAN certificate path: ${result.certPath}`);
+    if (result.certSource === 'managed') console.log('LAN HTTPS uses a self-signed certificate. Each browser must explicitly trust this certificate before opening the owner link.');
+  } else console.log(`Open this one-use Canopy owner link: ${result.url}`);
 }
 function parseInstallArgs(args: string[]): { supervision: 'systemd' | 'direct'; network?: InstallationNetworkOptions } {
   let supervision: 'systemd' | 'direct' = 'systemd';
@@ -36,11 +40,12 @@ function parseInstallArgs(args: string[]): { supervision: 'systemd' | 'direct'; 
     if (argument === '--bind-address') bindAddress = value;
     else if (argument === '--tls-cert') tlsCert = value;
     else if (argument === '--tls-key') tlsKey = value;
-    else throw new Error('Use canopy install [--direct] [--loopback] or canopy install --lan --bind-address PRIVATE_IPV4 --tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY.');
+    else throw new Error('Use canopy install [--direct] [--loopback] or canopy install [--lan] [--bind-address PRIVATE_IPV4] [--tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY].');
   }
-  if (mode !== 'lan-fixed' && (bindAddress || tlsCert || tlsKey)) throw new Error('TLS and bind options require --lan.');
-  if (mode === 'lan-fixed' && (!bindAddress || !tlsCert || !tlsKey)) throw new Error('LAN mode requires --bind-address, --tls-cert, and --tls-key.');
-  if (mode === 'lan-fixed' && (!path.isAbsolute(tlsCert!) || !path.isAbsolute(tlsKey!))) throw new Error('LAN TLS paths must be absolute.');
+  if (mode === 'loopback' && (bindAddress || tlsCert || tlsKey)) throw new Error('TLS and bind options cannot be used with --loopback.');
+  if (tlsCert !== undefined !== (tlsKey !== undefined)) throw new Error('Provide --tls-cert and --tls-key together.');
+  if (mode !== 'loopback' && (bindAddress || tlsCert || tlsKey)) mode = 'lan-fixed';
+  if (mode === 'lan-fixed' && ((tlsCert !== undefined && !path.isAbsolute(tlsCert)) || (tlsKey !== undefined && !path.isAbsolute(tlsKey)))) throw new Error('LAN TLS paths must be absolute.');
   return { supervision, network: mode ? { mode, bindAddress, tlsCert, tlsKey } : undefined };
 }
 

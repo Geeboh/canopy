@@ -1,17 +1,25 @@
 import { networkInterfaces } from 'node:os';
-import { createHash, X509Certificate } from 'node:crypto';
-import { lstat, readFile } from 'node:fs/promises';
+import { createHash, randomUUID, X509Certificate } from 'node:crypto';
+import { chmod, lstat, mkdir, readFile, rename, rm } from 'node:fs/promises';
+import { execFile as execFileCallback } from 'node:child_process';
+import { promisify } from 'node:util';
 import { createSecureContext } from 'node:tls';
 import path from 'node:path';
 import { isIPv4 } from 'node:net';
 import { invariant } from './contracts.ts';
 
+const execute = promisify(execFileCallback);
+
+export type TlsIdentitySource = 'managed' | 'manual';
+
 export interface TlsIdentity {
   protocol: 'https';
+  source: TlsIdentitySource;
   certPath: string;
   keyPath: string;
   certSha256: string;
 }
+
 
 export interface LoopbackNetwork {
   mode: 'loopback';
@@ -56,6 +64,11 @@ export function privateIPv4Addresses(): string[] {
   }
   return [...addresses].sort();
 }
+export function selectPrivateIPv4(requested?: string, available = privateIPv4Addresses()): string {
+  const selected = requested ?? [...available].filter(isPrivateIPv4).sort()[0];
+  invariant(typeof selected === 'string' && isPrivateIPv4(selected) && available.includes(selected), 'no_private_ipv4', 'No private IPv4 address is available for automatic LAN setup. Use --loopback or connect a private IPv4 interface.');
+  return selected;
+}
 
 export async function validateLanBindAddress(address: string, available = privateIPv4Addresses()): Promise<string> {
   invariant(isPrivateIPv4(address), 'invalid_bind_address', 'LAN bind address must be a private IPv4 address, not a wildcard, loopback, public, multicast, or link-local address.');
@@ -74,7 +87,7 @@ async function ownerReadableFile(filename: string, label: string, privateOnly: b
   invariant(info.isFile() && !info.isSymbolicLink() && info.uid === process.getuid?.() && (info.mode & 0o400) !== 0 && (!privateOnly || (info.mode & 0o077) === 0), 'invalid_tls_file', `${label} must be an owner-readable regular file.`);
 }
 
-export async function validateTlsIdentity(certPathInput: string, keyPathInput: string, bindAddress: string, expectedSha256?: string): Promise<TlsIdentity> {
+export async function validateTlsIdentity(certPathInput: string, keyPathInput: string, bindAddress: string, expectedSha256?: string, source: TlsIdentitySource = 'manual'): Promise<TlsIdentity> {
   const certPath = absoluteInput(certPathInput, 'TLS certificate path');
   const keyPath = absoluteInput(keyPathInput, 'TLS private-key path');
   await ownerReadableFile(certPath, 'TLS certificate', false);
@@ -93,7 +106,34 @@ export async function validateTlsIdentity(certPathInput: string, keyPathInput: s
   }
   const certSha256 = createHash('sha256').update(certificateBytes).digest('hex');
   invariant(expectedSha256 === undefined || expectedSha256 === certSha256, 'certificate_changed', 'The configured TLS certificate digest does not match the installation record.');
-  return { protocol: 'https', certPath, keyPath, certSha256 };
+  return { protocol: 'https', source, certPath, keyPath, certSha256 };
+}
+
+export async function generateManagedTlsIdentity(stateDirectory: string, bindAddress: string): Promise<TlsIdentity> {
+  invariant(path.isAbsolute(stateDirectory) && !/[\u0000-\u001f\u007f]/.test(stateDirectory), 'invalid_installation_path', 'Canopy state directory must be an absolute path without control characters.');
+  invariant(isPrivateIPv4(bindAddress), 'invalid_bind_address', 'LAN bind address must be a private IPv4 address.');
+  await mkdir(stateDirectory, { recursive: true, mode: 0o700 });
+  const info = await lstat(stateDirectory);
+  invariant(info.isDirectory() && !info.isSymbolicLink() && info.uid === process.getuid?.() && (info.mode & 0o077) === 0, 'unsafe_installation_directory', 'Canopy requires an owner-only application directory.', 409);
+  const identityId = randomUUID();
+  const certPath = path.join(stateDirectory, `canopy-lan-${identityId}.crt`);
+  const keyPath = path.join(stateDirectory, `canopy-lan-${identityId}.key`);
+  const certTemporary = `${certPath}.tmp`;
+  const keyTemporary = `${keyPath}.tmp`;
+  try {
+    await execute('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', keyTemporary, '-out', certTemporary, '-days', '825', '-subj', `/CN=${bindAddress}`, '-addext', `subjectAltName=IP:${bindAddress}`], { timeout: 30_000, maxBuffer: 131_072 });
+    await chmod(keyTemporary, 0o600);
+    await chmod(certTemporary, 0o644);
+    await validateTlsIdentity(certTemporary, keyTemporary, bindAddress);
+    await rename(certTemporary, certPath);
+    await rename(keyTemporary, keyPath);
+    return { ...(await validateTlsIdentity(certPath, keyPath, bindAddress)), source: 'managed', certPath, keyPath };
+  } catch (error) {
+    await Promise.allSettled([rm(certTemporary, { force: true }), rm(keyTemporary, { force: true }), rm(certPath, { force: true }), rm(keyPath, { force: true })]);
+    if (error instanceof Error && error.name === 'DomainError') throw error;
+    if (error instanceof Error && 'code' in error && (error as NodeJS.ErrnoException).code === 'ENOENT') throw new Error('Canopy automatic LAN setup requires openssl. Install openssl or use --loopback.');
+    throw new Error('Canopy could not generate a valid HTTPS identity with openssl.');
+  }
 }
 
 export function networkHost(network: DashboardNetwork, port = network.port): string {
@@ -122,8 +162,10 @@ export function validateNetworkShape(value: unknown): DashboardNetwork {
   const tls = network.tls;
   invariant(!!tls && typeof tls === 'object' && !Array.isArray(tls), 'invalid_installation', 'LAN TLS configuration is invalid.', 409);
   const tlsRecord = tls as Record<string, unknown>;
+  const source = tlsRecord.source === undefined ? 'manual' : tlsRecord.source;
+  invariant(source === 'managed' || source === 'manual', 'invalid_installation', 'LAN TLS source is invalid.', 409);
   invariant(tlsRecord.protocol === 'https' && typeof tlsRecord.certPath === 'string' && path.isAbsolute(tlsRecord.certPath) && typeof tlsRecord.keyPath === 'string' && path.isAbsolute(tlsRecord.keyPath) && typeof tlsRecord.certSha256 === 'string' && /^[0-9a-f]{64}$/.test(tlsRecord.certSha256), 'invalid_installation', 'LAN TLS configuration is invalid.', 409);
-  return { mode: 'lan-fixed', bindAddress, port, tls: { protocol: 'https', certPath: tlsRecord.certPath, keyPath: tlsRecord.keyPath, certSha256: tlsRecord.certSha256 } };
+  return { mode: 'lan-fixed', bindAddress, port, tls: { protocol: 'https', source, certPath: tlsRecord.certPath, keyPath: tlsRecord.keyPath, certSha256: tlsRecord.certSha256 } };
 }
 
 export function validateServiceOrigin(origin: string, network: DashboardNetwork): boolean {

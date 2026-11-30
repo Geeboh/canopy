@@ -100,7 +100,7 @@ const control = createServer(async (req, res) => {
     const input = objectInput(JSON.parse(Buffer.concat(chunks).toString('utf8')));
     let result: unknown;
     switch (req.url) {
-      case '/status': result = { installationId: installation.id, instanceId, version: installation.version, origin: web.origin, networkMode: web.network.mode, bindAddress: web.network.bindAddress, port: web.network.port, certSha256: web.network.mode === 'lan-fixed' ? web.network.tls.certSha256 : null, pid: process.pid, activeSessions: activeSessions.size, cursor: journal.cursor() }; break;
+      case '/status': result = { installationId: installation.id, instanceId, version: installation.version, origin: web.origin, networkMode: web.network.mode, bindAddress: web.network.bindAddress, port: web.network.port, certSha256: web.network.mode === 'lan-fixed' ? web.network.tls.certSha256 : null, certPath: web.network.mode === 'lan-fixed' ? web.network.tls.certPath : null, certSource: web.network.mode === 'lan-fixed' ? web.network.tls.source : null, pid: process.pid, activeSessions: activeSessions.size, cursor: journal.cursor() }; break;
       case '/owner-link': result = await web.ownerLinks(typeof input.target === 'string' ? input.target : '/'); break;
       case '/observe': {
         const cwd = input.cwd;

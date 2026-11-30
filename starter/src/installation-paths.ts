@@ -70,7 +70,12 @@ function validateLegacy(record: Record<string, unknown>, paths: InstallationPath
 
 function validateCurrent(record: Record<string, unknown>, paths: InstallationPaths): InstallationRecord {
   validateCommon(record, paths);
-  return { ...record, schemaVersion: 2, network: validateNetworkShape(record.network), paths: objectInput(record.paths) as unknown as InstallationPaths, ompEnvironment: objectInput(record.ompEnvironment) } as unknown as InstallationRecord;
+  const network = validateNetworkShape(record.network);
+  if (network.mode === 'lan-fixed' && network.tls.source === 'managed') {
+    const statePrefix = path.resolve(paths.state) + path.sep;
+    invariant(path.resolve(network.tls.certPath).startsWith(statePrefix) && path.resolve(network.tls.keyPath).startsWith(statePrefix), 'invalid_installation', 'Managed LAN TLS files must remain under the Canopy state directory.', 409);
+  }
+  return { ...record, schemaVersion: 2, network, paths: objectInput(record.paths) as unknown as InstallationPaths, ompEnvironment: objectInput(record.ompEnvironment) } as unknown as InstallationRecord;
 }
 
 async function migrateLegacy(record: LegacyInstallationRecord, paths: InstallationPaths, filename: string): Promise<InstallationRecord> {

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile as execFileCallback } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { X509Certificate } from 'node:crypto';
+import { lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import path from 'node:path';
 import https from 'node:https';
@@ -9,7 +10,7 @@ import type { IncomingHttpHeaders } from 'node:http';
 import { EventJournal } from '../src/journal.ts';
 import { OwnerAuth } from '../src/auth.ts';
 import { startServer } from '../src/server.ts';
-import { privateIPv4Addresses, validateLanBindAddress, validateServiceOrigin, validateTlsIdentity, type DashboardNetwork } from '../src/network.ts';
+import { generateManagedTlsIdentity, privateIPv4Addresses, selectPrivateIPv4, validateLanBindAddress, validateServiceOrigin, validateTlsIdentity, type DashboardNetwork } from '../src/network.ts';
 import { readInstallation } from '../src/installation-paths.ts';
 
 const execFile = promisify(execFileCallback);
@@ -34,6 +35,23 @@ async function certificate(directory: string, address: string) {
   await execFile('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', keyPath, '-out', certPath, '-days', '1', '-subj', `/CN=${address}`, '-addext', `subjectAltName=IP:${address}`]);
   return validateTlsIdentity(certPath, keyPath, address);
 }
+
+test('automatic LAN selection generates owner-only managed identity and supports reuse validation', async t => {
+  assert.equal(selectPrivateIPv4(undefined, ['192.168.1.20', '10.0.0.4']), '10.0.0.4');
+  assert.throws(() => selectPrivateIPv4(undefined, []), error => error instanceof Error && 'code' in error && error.code === 'no_private_ipv4');
+  const root = await mkdtemp(path.join('/tmp', 'canopy-managed-tls-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const address = '192.168.1.20';
+  const first = await generateManagedTlsIdentity(root, address);
+  assert.equal(first.source, 'managed');
+  assert.equal((await lstat(first.keyPath)).mode & 0o777, 0o600);
+  assert.equal(new X509Certificate(await readFile(first.certPath)).checkIP(address), address);
+  const reused = await validateTlsIdentity(first.certPath, first.keyPath, address, first.certSha256, first.source);
+  assert.deepEqual(reused, first);
+  const rotated = await generateManagedTlsIdentity(root, address);
+  assert.notEqual(rotated.certPath, first.certPath);
+  assert.notEqual(rotated.certSha256, first.certSha256);
+});
 
 test('schema v1 migration keeps loopback and retained authentication data', async t => {
   const root = await mkdtemp(path.join('/tmp', 'canopy-migration-'));
@@ -67,12 +85,18 @@ test('LAN HTTPS owner pairing and exact Host/Origin checks', async t => {
   if (!address) { t.skip('No current private IPv4 interface is available.'); return; }
   const root = await mkdtemp(path.join('/tmp', 'canopy-lan-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const identity = await certificate(root, address);
+  const manual = await certificate(root, address);
+  assert.equal(manual.source, 'manual');
+  const identity = await generateManagedTlsIdentity(root, address);
   const network: DashboardNetwork = { mode: 'lan-fixed', bindAddress: address, port: 0, tls: identity };
   const journal = new EventJournal();
   const auth = await OwnerAuth.open(root);
   const service = await startServer({ journal, auth, mode: 'fixture', network });
   t.after(async () => { await service.close(); journal.close(); });
+  const diagnostics = await service.ownerLinks();
+  assert.equal(diagnostics.certSha256, identity.certSha256);
+  assert.equal(diagnostics.certPath, identity.certPath);
+  assert.equal(diagnostics.certSource, 'managed');
   assert.match(service.origin, new RegExp(`^https://${address.replaceAll('.', '\\.')}:\\d+$`));
   assert.equal(service.network.mode, 'lan-fixed');
   const ownerUrl = await service.ownerLink();

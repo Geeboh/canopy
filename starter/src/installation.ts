@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { invariant, objectInput } from './contracts.ts';
 import { ensureService, controlRequest } from './control-client.ts';
 import { installationPaths, readInstallation, PACKAGE_NAME, type InstallationRecord } from './installation-paths.ts';
-import { loopbackNetwork, networkEqual, validateLanBindAddress, validateTlsIdentity, type DashboardNetwork } from './network.ts';
+import { generateManagedTlsIdentity, loopbackNetwork, networkEqual, selectPrivateIPv4, validateLanBindAddress, validateTlsIdentity, type DashboardNetwork, type TlsIdentity } from './network.ts';
 import type { LifecycleAction } from './lifecycle.ts';
 const execute = promisify(execFile);
 export interface InstallationNetworkOptions {
@@ -18,13 +18,42 @@ export interface InstallationNetworkOptions {
   tlsCert?: string;
   tlsKey?: string;
 }
-async function requestedNetwork(existing: DashboardNetwork | undefined, options: InstallationNetworkOptions | undefined): Promise<DashboardNetwork | undefined> {
-  if (!options) return undefined;
-  if (options.mode === 'loopback') return loopbackNetwork(existing?.port ?? 0);
-  invariant(typeof options.bindAddress === 'string' && typeof options.tlsCert === 'string' && typeof options.tlsKey === 'string', 'lan_configuration_required', 'LAN mode requires --bind-address, --tls-cert, and --tls-key.');
-  await validateLanBindAddress(options.bindAddress);
-  const tls = await validateTlsIdentity(options.tlsCert, options.tlsKey, options.bindAddress);
-  return { mode: 'lan-fixed', bindAddress: options.bindAddress, port: existing?.port ?? 0, tls };
+interface RequestedNetwork {
+  network?: DashboardNetwork;
+  generatedIdentity?: TlsIdentity;
+}
+async function requestedNetwork(existing: DashboardNetwork | undefined, options: InstallationNetworkOptions | undefined, stateDirectory: string): Promise<RequestedNetwork> {
+  if (options?.mode === 'loopback') return { network: loopbackNetwork(existing?.port ?? 0) };
+  const automaticLan = options?.mode === 'lan-fixed' || (!existing && !options) || (existing?.mode === 'lan-fixed' && !options);
+  if (!automaticLan) return {};
+  const bindAddress = selectPrivateIPv4(options?.bindAddress);
+  await validateLanBindAddress(bindAddress);
+  const hasCert = options?.tlsCert !== undefined;
+  const hasKey = options?.tlsKey !== undefined;
+  invariant(hasCert === hasKey, 'lan_configuration_invalid', 'Provide --tls-cert and --tls-key together.');
+  if (hasCert && hasKey) {
+    const tls = await validateTlsIdentity(options!.tlsCert!, options!.tlsKey!, bindAddress);
+    return { network: { mode: 'lan-fixed', bindAddress, port: existing?.port ?? 0, tls } };
+  }
+  if (existing === undefined) {
+    const tls = await generateManagedTlsIdentity(stateDirectory, bindAddress);
+    return { network: { mode: 'lan-fixed', bindAddress, port: 0, tls }, generatedIdentity: tls };
+  }
+  if (existing.mode === 'lan-fixed' && existing.bindAddress === bindAddress) {
+    try {
+      const tls = await validateTlsIdentity(existing.tls.certPath, existing.tls.keyPath, bindAddress, existing.tls.certSha256, existing.tls.source);
+      return { network: { ...existing, tls } };
+    } catch {
+      // Rotate any invalid identity into a newly validated managed identity.
+    }
+  }
+  const tls = await generateManagedTlsIdentity(stateDirectory, bindAddress);
+  return { network: { mode: 'lan-fixed', bindAddress, port: existing.port, tls }, generatedIdentity: tls };
+}
+async function removeManagedIdentity(identity: TlsIdentity | undefined, retained?: DashboardNetwork) {
+  if (!identity || identity.source !== 'managed') return;
+  if (retained?.mode === 'lan-fixed' && retained.tls.certPath === identity.certPath && retained.tls.keyPath === identity.keyPath) return;
+  await Promise.allSettled([rm(identity.certPath, { force: true }), rm(identity.keyPath, { force: true })]);
 }
 async function stopForNetworkChange(record: InstallationRecord) {
   try { await controlRequest(record.paths.socket, 'shutdown'); } catch { /* The service may already be stopped. */ }
@@ -121,7 +150,9 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
   await privateDirectory(paths.assets);
   let record: InstallationRecord | undefined;
   try { record = await readInstallation(paths); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
-  const requested = await requestedNetwork(record?.network, networkOptions);
+  const networkRequest = await requestedNetwork(record?.network, networkOptions, paths.state);
+  const requested = networkRequest.network;
+  const generatedIdentity = networkRequest.generatedIdentity;
   if (!record) {
     const marker = path.join(paths.assets, '.canopy-owned');
     try { invariant((await readFile(marker, 'utf8')).trim() === PACKAGE_NAME, 'installation_conflict', 'The application directory belongs to another installation.', 409); }
@@ -158,6 +189,7 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
     try { await writeInstallation(record); }
     catch (error) {
       record.network = previousNetwork;
+      await removeManagedIdentity(generatedIdentity, previousNetwork);
       await registerService(record);
       await ensureService(record);
       throw error;
@@ -172,11 +204,13 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
       record.network = previousNetwork;
       record.revision++;
       await writeInstallation(record);
+      await removeManagedIdentity(generatedIdentity, previousNetwork);
       await registerService(record);
       await ensureService(record);
     }
     throw error;
   }
+  if (previousNetwork?.mode === 'lan-fixed') await removeManagedIdentity(previousNetwork.tls, requested);
   return controlRequest(record.paths.socket, 'owner-link');
 }
 export async function install(supervision: 'systemd' | 'direct', networkOptions?: InstallationNetworkOptions) {
@@ -188,7 +222,7 @@ export async function install(supervision: 'systemd' | 'direct', networkOptions?
   const result = await execute('/usr/bin/flock', args, { timeout: 60_000, maxBuffer: 262_144, env: process.env });
   return objectInput(JSON.parse(result.stdout));
 }
-const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/lifecycle-runner.js', 'starter/src/network.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js'];
+const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/lifecycle-runner.js', 'starter/src/network.js', 'starter/src/installation.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js'];
 async function releaseKeys(record: InstallationRecord) {
   const privatePath = path.join(record.paths.state, 'release-signing-key.pem');
   const publicPath = path.join(record.paths.state, 'release-signing-public.pem');

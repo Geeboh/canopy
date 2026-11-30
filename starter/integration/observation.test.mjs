@@ -44,7 +44,7 @@ test('live OMP observation is project-scoped and survives service restart', { ti
   const env = { PATH: process.env.PATH, HOME: home, PI_CONFIG_DIR: path.join(folder, 'omp'), PI_PROFILE: 'canopy-observe', CANOPY_HOME: path.join(folder, 'canopy'), XDG_CACHE_HOME: path.join(folder, 'cache'), XDG_DATA_HOME: path.join(folder, 'data'), XDG_STATE_HOME: path.join(folder, 'state'), XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS };
   let record;
   try {
-    const launch = await execute(process.execPath, [cli, 'install', '--direct'], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
+ const launch = await execute(process.execPath, [cli, 'install', '--loopback', '--direct'], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
     record = JSON.parse(await readFile(path.join(env.CANOPY_HOME, 'state/installation.json'), 'utf8'));
     const status = await controlRequest(record.paths.socket, 'status');
     const origin = String(status.origin);

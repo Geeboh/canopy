@@ -68,7 +68,7 @@ for (const supervision of ['direct', 'systemd']) test(`${supervision} update res
   const env = { PATH: process.env.PATH, HOME: home, PI_CONFIG_DIR: path.join(folder, 'omp'), OMP_PROFILE: supervision === 'systemd' ? 'canopy-qa' : undefined, PI_PROFILE: 'canopy-qa', CANOPY_HOME: path.join(folder, 'canopy'), XDG_CACHE_HOME: path.join(folder, 'cache'), XDG_DATA_HOME: path.join(folder, 'data'), XDG_STATE_HOME: path.join(folder, 'state'), XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS };
   let record;
   try {
-    await execute(process.execPath, [cli, 'install', ...(supervision === 'direct' ? ['--direct'] : [])], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
+ await execute(process.execPath, [cli, 'install', '--loopback', ...(supervision === 'direct' ? ['--direct'] : [])], { cwd: project, env, timeout: 45_000, maxBuffer: 262_144 });
     record = await readRecord(env.CANOPY_HOME);
     const before = await controlRequest(record.paths.socket, 'status');
     const pairing = await controlRequest(record.paths.socket, 'owner-link', { target: '/' });

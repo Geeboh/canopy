@@ -2,7 +2,7 @@
 
 A work breakdown dashboard for Oh My Pi. One user-global installation serves every registered project.
 
-The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.13](https://github.com/Geeboh/canopy/releases/tag/v0.5.13) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
+The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.14](https://github.com/Geeboh/canopy/releases/tag/v0.5.14) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
 
 ## Verified behavior
 
@@ -53,16 +53,15 @@ node starter/src/cli.js install
 ```
 
 It registers Canopy in the selected OMP profile and installs a user service. `/wbs` opens the shared dashboard. Headless hosts receive a short-lived, one-use owner link.
-LAN access is opt-in and uses one fixed private IPv4 interface with operator-supplied HTTPS certificate files. The certificate SAN must contain the bind address:
+Fresh normal installation automatically selects the first current private IPv4 address in sorted order, generates a persistent self-signed HTTPS identity under the owner-only state directory, starts native LAN dashboard, and prints a one-use owner link:
 
 ```sh
-node starter/src/cli.js install --lan \
-  --bind-address 192.168.1.20 \
-  --tls-cert /absolute/path/canopy.crt \
-  --tls-key /absolute/path/canopy.key
+node starter/src/cli.js install
 ```
 
-The installer prints one-use `https://` owner link for that address. Certificate and key files must be owner-readable regular files. Canopy never enables direct LAN HTTP, wildcard binding, mDNS, forwarded-header trust, or automatic certificate generation. Revert explicitly with `node starter/src/cli.js install --loopback`; migration of an older installation is loopback-only.
+Use `node starter/src/cli.js install --lan` as an explicit equivalent. Pin selection with `--bind-address PRIVATE_IPV4`. Existing manual certificates remain compatible with `--tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY`, supplied together. Use `node starter/src/cli.js install --loopback` for explicit loopback HTTP.
+
+The installer prints the one-use `https://` owner link, certificate SHA-256 fingerprint and certificate path. Generated certificates are self-signed. Each remote browser must explicitly trust the certificate. HTTPS encrypts traffic but does not make the certificate browser-trusted. Canopy rejects wildcard and public addresses, does not trust forwarded headers, and never enables direct LAN HTTP, mDNS, a proxy, or an SSH tunnel. If no private IPv4 address or `openssl` is available, installation fails without exposing LAN.
 
 
 Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exist for isolated development, not per-project installation. Stage a verified local candidate with:

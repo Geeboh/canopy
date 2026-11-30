@@ -321,7 +321,13 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
   return { origin, network, get app() { return app; }, ownerLink,
     async ownerLinks(destination = '/') {
       const url = await ownerLink(destination);
-      return { url, links: [{ url, scope: network.mode === 'lan-fixed' ? 'lan' as const : 'loopback' as const, host: networkHost(network) }] };
+      return {
+        url,
+        links: [{ url, scope: network.mode === 'lan-fixed' ? 'lan' as const : 'loopback' as const, host: networkHost(network) }],
+        certSha256: network.mode === 'lan-fixed' ? network.tls.certSha256 : null,
+        certPath: network.mode === 'lan-fixed' ? network.tls.certPath : null,
+        certSource: network.mode === 'lan-fixed' ? network.tls.source : null,
+      };
     },
     async close() {
       for (const stream of streams) stream.end();

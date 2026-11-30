@@ -1,8 +1,8 @@
 # Canopy installation, onboarding, updates, and removal
 
-Status: lifecycle implementation specification with a verified local installer and explicit fixed-private-IPv4 LAN profile. Official OMP documentation checked on 2026-11-28.
+Status: lifecycle implementation specification verified local installer and automatic fixed-private-IPv4 LAN setup. Official OMP documentation checked on 2026-11-30.
 
-The starter includes a global OMP installation path, loopback default, optional HTTPS LAN binding, authenticated pairing, and lifecycle update receipts. Remote host management and external signed feeds remain unsupported. Read the starter README for commands. A demo update remains a labeled simulation.
+The starter includes global OMP installation path, loopback opt-out, automatic HTTPS LAN binding, authenticated pairing, and lifecycle update receipts. Remote host management and external signed feeds remain unsupported. Read starter README commands. Demo update remains labeled simulation.
 
 ## 1. Product promise
 
@@ -58,10 +58,9 @@ A production release must contain:
 
 Keep application binaries separate from persistent state. The installation record captures package identity/provenance, host/user/profile, service registration, data/config/secret locations, version, and recovery receipt location. It must remain readable when the global settings file is missing.
 
-The installer must not silently change OMP models, disable policies, replace another todo backend, or expose the service on the LAN. Source adapters advertise optional integration changes and apply only the configured supported behavior.
+The installer automatically selects the first current RFC1918 IPv4 interface in sorted order for a fresh normal install and `canopy install --lan`. `--bind-address PRIVATE_IPV4` pins selection. It generates and persists a self-signed certificate and private key under the owner-only state directory, validates the IP SAN and key match, and reuses valid managed identity material across repeated installs and restarts. Address changes or missing or invalid managed material rotate to a newly validated identity. Existing manual TLS remains supported with `--tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY`, supplied together. Failed validation or service health preserves the prior installation record. If no private IPv4 or `openssl` exists, installation fails without exposing LAN.
 
-Network exposure is explicit. Default and migrated installations use loopback HTTP. `canopy install --lan --bind-address PRIVATE_IPV4 --tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY` validates a current RFC1918 interface, owner-readable regular files, and an IP SAN before writing the network record. The service binds only that address over HTTPS. It records certificate digest and absolute paths, never private-key contents or pairing tokens. `canopy install --loopback` restores loopback without rotating owner authentication or deleting retained data.
-
+Existing loopback installations stay loopback unless `canopy install --lan` or another LAN option is explicit. `canopy install --loopback` restores loopback HTTP without rotating owner authentication or deleting retained data. LAN uses Node's built-in HTTPS stack on the selected address only. It never binds wildcard addresses, starts direct LAN HTTP, uses mDNS, a proxy, or an SSH tunnel. The installer prints the one-use owner link, certificate SHA-256 fingerprint, and certificate path. Generated certificates are self-signed and require explicit trust in each remote browser. HTTPS encrypts traffic but does not make the certificate browser-trusted.
 ## 4. One-time installation experience
 
 The release supplies a platform-appropriate bootstrap entry point.

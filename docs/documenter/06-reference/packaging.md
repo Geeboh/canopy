@@ -5,19 +5,19 @@
 | Field | Current value | Source |
 | --- | --- | --- |
 | Name | `@geeboh/canopy` | `starter/package.json` |
-| Version | `0.5.13` | `starter/package.json` |
+| Version | `0.5.14` | `starter/package.json` |
 | OMP extension | `./dist/starter/src/extension.js` in the source package; `./starter/src/extension.js` in `dist/package.json` | `starter/package.json`, `starter/scripts/build.mjs` |
 | Binary | `canopy` | `starter/package.json` |
 | Node engine | `>=24.0.0` | `starter/package.json` |
 | Runtime dependencies | None in the built package | `starter/scripts/build.mjs`, package files |
 
-The v0.5.13 package is not published to npm. OMP package-manager commands are the standard future extension lifecycle, but they do not provide Canopy's service transaction. The dashboard owns service update, rollback, uninstall, and purge.
+The v0.5.14 package is not published to npm. OMP package-manager commands are the standard future extension lifecycle, but they do not provide Canopy's service transaction. The dashboard owns service update, rollback, uninstall, and purge.
 
 ## CLI
 
 | Action | Arguments | Behavior |
 | --- | --- | --- |
-| `install` | Optional `--direct`, `--loopback`, or `--lan --bind-address PRIVATE_IPV4 --tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY` | Install or reuse one global service; default loopback HTTP, explicit LAN uses HTTPS. |
+| `install` | Optional `--direct`, `--loopback`, `--lan`, `--bind-address PRIVATE_IPV4`, or the pair `--tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY` | Fresh normal install auto-selects first sorted private IPv4 and generates persistent HTTPS identity. Existing installs are reused; loopback remains until explicitly selected. |
 | `open` | None | Ensure the service and print or open a one-use owner link. |
 | `status` | None | Ensure the service and print status JSON. |
 | `stage-release` | Absolute compiled release path | Stage and attest a local release candidate. |
