@@ -5,7 +5,7 @@
 
 ## Current implementation verification
 
-- `npm test` passes 91 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage, metadata baselines, automatic managed LAN identity generation and reuse checks, and native LAN HTTPS boundaries.
+- `npm test` passes 92 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage, metadata baselines, automatic managed LAN identity generation and reuse checks, supervision fallback selection, and native LAN HTTPS boundaries.
 - `npm run check` passes strict TypeScript compilation.
 - `npm run build` compiles package, native helper and relocated dashboard assets.
 - `npm run test:integration` passes 7 tests covering standard OMP package linking, direct/systemd installation, project-scoped live Pi Tasks persistence, bare automatic LAN installation, and direct/systemd lifecycle update plus rollback.
@@ -14,6 +14,7 @@
 
 - Fresh normal release installation now selects first sorted private IPv4, generates persistent self-signed HTTPS identity under owner-only state, starts native LAN dashboard, and prints owner link, certificate fingerprint and path. This HTTPS identity is encrypted but not browser-trusted; each remote browser needs explicit certificate trust.
 - Published stable [`v0.5.14`](https://github.com/Geeboh/canopy/releases/tag/v0.5.14) zero-build OMP archive `starter/geeboh-canopy-0.5.14.tgz` SHA-256 `06425e7c4db2944da56f391871aeaa1ee311815753f586d8d7e9a50ee67b541a`; the GitHub release also contains `install.sh` and the checksum file.
+- Published stable [`v0.5.15`](https://github.com/Geeboh/canopy/releases/tag/v0.5.15) zero-build OMP archive `starter/geeboh-canopy-0.5.15.tgz` SHA-256 `6375bc577dc5e0bcff8f2ceeb90c0fac5068a84fcff6263a80f4d4e1abbd2e89`; the release includes automatic direct-supervision fallback for hosts without user-systemd.
 - Startup recovery resumes a matching activated lifecycle operation after a service restart without terminating the recovered target service.
 - Lifecycle runner dispatch uses an owner-state flock lock to avoid duplicate recovery runners during restart races.
 - Stale lifecycle runners now reject newer operation ownership before writing receipts; integration covers startup recovery before update and rollback.

@@ -101,6 +101,22 @@ const quoteUnit = (value: string) => {
   invariant(!/[\u0000-\u001f\u007f]/.test(value), 'invalid_service_path', 'Service paths cannot contain control characters.');
   return '"' + value.replaceAll('%', '%%').replaceAll('\\', '\\\\').replaceAll('"', '\\"') + '"';
 };
+export type Supervision = 'systemd' | 'direct';
+export function selectSupervision(requested: Supervision, systemdAvailable: boolean, existing?: Supervision): Supervision {
+  if (requested === 'direct' || existing === 'direct') return 'direct';
+  return systemdAvailable ? 'systemd' : 'direct';
+}
+async function userSystemdAvailable(): Promise<boolean> {
+  try {
+    const result = await execute('/usr/bin/systemctl', ['--user', 'is-system-running'], { timeout: 5000, maxBuffer: 4096 });
+    return result.stdout.trim() === 'running';
+  } catch {
+    return false;
+  }
+}
+async function resolveSupervision(requested: Supervision, existing?: Supervision): Promise<Supervision> {
+  return selectSupervision(requested, await userSystemdAvailable(), existing);
+}
 async function registerBridge(record: InstallationRecord) {
   const env = { PATH: process.env.PATH, ...record.ompEnvironment };
   const readPlugins = async () => objectInput(JSON.parse((await execute(record.omp, ['plugin', 'list', '--json'], { env, cwd: record.paths.assets, timeout: 15_000, maxBuffer: 2_097_152 })).stdout));
@@ -151,6 +167,7 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
   let record: InstallationRecord | undefined;
   try { record = await readInstallation(paths); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   const networkRequest = await requestedNetwork(record?.network, networkOptions, paths.state);
+  const selectedSupervision = await resolveSupervision(supervision, record?.supervision);
   const requested = networkRequest.network;
   const generatedIdentity = networkRequest.generatedIdentity;
   if (!record) {
@@ -177,18 +194,24 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
     for (const filename of ['extension.js', 'control-client.js', 'installation-paths.js', 'network.js', 'contracts.js']) await cp(path.join(release, 'starter/src', filename), path.join(bridge, 'src', filename));
     await writeFile(path.join(bridge, 'package.json'), JSON.stringify({ name: PACKAGE_NAME, version: manifest.version, type: 'module', private: true, omp: { extensions: ['./src/extension.js'] } }, null, 2) + '\n', { mode: 0o600 });
     await writeFile(path.join(bridge, 'binding.json'), JSON.stringify({ state: paths.state }) + '\n', { mode: 0o600 });
-    record = { schemaVersion: 2, id: randomUUID(), version: manifest.version, revision: 1, network: requested ?? loopbackNetwork(0), paths, node: process.execPath, omp, ompEnvironment: environment, release, bridge, supervision, installedAt: new Date().toISOString() };
+    record = { schemaVersion: 2, id: randomUUID(), version: manifest.version, revision: 1, network: requested ?? loopbackNetwork(0), paths, node: process.execPath, omp, ompEnvironment: environment, release, bridge, supervision: selectedSupervision, installedAt: new Date().toISOString() };
     await writeInstallation(record);
   }
   let previousNetwork: DashboardNetwork | undefined;
-  if (requested && !networkEqual(record.network, requested)) {
-    previousNetwork = record.network;
+  let previousSupervision: Supervision | undefined;
+  const networkChanged = requested !== undefined && !networkEqual(record.network, requested);
+  const supervisionChanged = record.supervision !== selectedSupervision;
+  if (networkChanged || supervisionChanged) {
+    previousNetwork = networkChanged ? record.network : undefined;
+    previousSupervision = supervisionChanged ? record.supervision : undefined;
     await stopForNetworkChange(record);
-    record.network = requested;
+    if (requested) record.network = requested;
+    record.supervision = selectedSupervision;
     record.revision++;
     try { await writeInstallation(record); }
     catch (error) {
-      record.network = previousNetwork;
+      if (previousNetwork) record.network = previousNetwork;
+      if (previousSupervision) record.supervision = previousSupervision;
       await removeManagedIdentity(generatedIdentity, previousNetwork);
       await registerService(record);
       await ensureService(record);
@@ -200,8 +223,9 @@ export async function installLocked(supervision: 'systemd' | 'direct', networkOp
     await registerService(record);
     await ensureService(record);
   } catch (error) {
-    if (previousNetwork) {
-      record.network = previousNetwork;
+    if (previousNetwork || previousSupervision) {
+      if (previousNetwork) record.network = previousNetwork;
+      if (previousSupervision) record.supervision = previousSupervision;
       record.revision++;
       await writeInstallation(record);
       await removeManagedIdentity(generatedIdentity, previousNetwork);

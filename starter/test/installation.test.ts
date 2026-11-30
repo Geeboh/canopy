@@ -5,6 +5,13 @@ import path from 'node:path';
 import { createLifecycleProvider, readLifecycleOperation, stageRelease, writeInstallation } from '../src/installation.ts';
 import { loopbackNetwork } from '../src/network.ts';
 import type { InstallationRecord } from '../src/installation-paths.ts';
+import { selectSupervision } from '../src/installation.ts';
+test('installation falls back to direct supervision without user-systemd', () => {
+  assert.equal(selectSupervision('systemd', false), 'direct');
+  assert.equal(selectSupervision('systemd', true), 'systemd');
+  assert.equal(selectSupervision('systemd', false, 'direct'), 'direct');
+  assert.equal(selectSupervision('direct', true, 'systemd'), 'direct');
+});
 test('live lifecycle accepts owner-staged releases and preserves a backup on update', async (t) => {
   const root = await mkdtemp(path.join('/tmp', 'canopy-lifecycle-'));
   t.after(() => rm(root, { recursive: true, force: true }));

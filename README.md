@@ -2,11 +2,11 @@
 
 A work breakdown dashboard for Oh My Pi. One user-global installation serves every registered project.
 
-The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.14](https://github.com/Geeboh/canopy/releases/tag/v0.5.14) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
+The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.15](https://github.com/Geeboh/canopy/releases/tag/v0.5.15) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
 
 ## Verified behavior
 
-- The Linux installer registers one stable OMP bridge and starts one kernel-locked service.
+- The Linux installer registers one stable OMP bridge and starts one kernel-locked service, falling back to direct supervision when user-systemd is unavailable.
 - Repeated installation, including repair of a disabled bridge, reuses the running service.
 - Both `OMP_PROFILE` and legacy `PI_PROFILE` are preserved.
 - Actual OMP 19.2.1 and 19.3.0 surfaces are verified in isolated integration profiles.
@@ -64,7 +64,7 @@ Use `node starter/src/cli.js install --lan` as an explicit equivalent. Pin selec
 The installer prints the one-use `https://` owner link, certificate SHA-256 fingerprint and certificate path. Generated certificates are self-signed. Each remote browser must explicitly trust the certificate. HTTPS encrypts traffic but does not make the certificate browser-trusted. Canopy rejects wildcard and public addresses, does not trust forwarded headers, and never enables direct LAN HTTP, mDNS, a proxy, or an SSH tunnel. If no private IPv4 address or `openssl` is available, installation fails without exposing LAN.
 
 
-Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exist for isolated development, not per-project installation. Stage a verified local candidate with:
+Normal installation prefers user-systemd. On hosts without a running user manager, including unprivileged containers, it automatically uses direct supervision. `install --direct` forces the same direct mode; `CANOPY_HOME` remains isolated-development storage, not per-project installation. Stage a verified local candidate with:
 
 ```sh
 node starter/src/cli.js stage-release /absolute/path/to/compiled-release
