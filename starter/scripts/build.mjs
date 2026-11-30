@@ -37,6 +37,8 @@ await writeFile(path.join(dist, 'package.json'), JSON.stringify({
   type: 'module', engines: sourcePackage.engines, bin: { canopy: 'starter/src/cli.js' }, omp,
   scripts: { start: 'node starter/src/main.js' },
 }, null, 2) + '\n');
+const installer = (await readFile(path.join(root, 'scripts/release-installer.sh'), 'utf8')).replaceAll('__VERSION__', sourcePackage.version);
+await writeFile(path.join(dist, 'install.sh'), installer, { mode: 0o755 });
 const files = [];
 async function inventory(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
