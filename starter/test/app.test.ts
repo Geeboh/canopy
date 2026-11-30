@@ -40,8 +40,10 @@ test('live workers reach the workers command output', async t => {
   const imported = await app.imports.register(preview.previewId);
   const project = app.imports.registered.find(candidate => candidate.id === imported.id)!;
   project.workers = [{ id: 'worker-1', projectId: project.id, name: 'Observed worker', state: 'running', itemId: null, source: 'observed', fixture: false, reportedUsage: null }];
-  const result = app.command('workers', { projectId: project.id }).result as { workers: { id: string }[] };
+  const result = app.command('workers', { projectId: project.id }).result as { workers: { id: string }[]; dataSource: string; live: boolean };
   assert.deepEqual(result.workers.map(worker => worker.id), ['worker-1']);
+  assert.equal(result.dataSource, 'observed');
+  assert.equal(result.live, true);
 });
 
 test('project restores and ordinary global preference restores do not restart onboarding', async t => {
