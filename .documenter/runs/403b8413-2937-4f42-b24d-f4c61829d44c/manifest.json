@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 2,
+  "runId": "403b8413-2937-4f42-b24d-f4c61829d44c",
+  "setId": "default",
+  "mode": "overhaul",
+  "status": "ready",
+  "baselineCommit": "2eef7ace27ec515752f441ec0c097ec396e9ea3f",
+  "expectedSnapshot": "ccc462be5a0f368071ecf076aff703c77aa87ab47234438c50b986e8407e6a42",
+  "scopePolicyHash": "8f6a333edbbb87e3007a094f84b26fe25d57dea3ed632f9ce0d001ee5b776a5e",
+  "expectedDocumentHashes": {
+    "README.md": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+    "docs/documenter/00-index.md": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+    "docs/documenter/01-overview.md": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+    "docs/documenter/02-setup.md": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+    "docs/documenter/04-architecture.md": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+    "docs/documenter/05-workflows.md": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+    "docs/documenter/06-reference/packaging.md": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+    "docs/documenter/07-operations.md": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+    "docs/documenter/08-security.md": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+    "docs/documenter/09-troubleshooting.md": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+    "docs/documenter/10-testing.md": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+    "docs/documenter/11-contributing.md": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+    "docs/documenter/12-glossary.md": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+    "docs/documenter/coverage.md": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+    "docs/documenter/evidence.md": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+    "docs/documenter/unknowns.md": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+  },
+  "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2",
+  "destination": "docs",
+  "frontpagePolicy": "root",
+  "previousDestination": "docs/documenter",
+  "previousGenerationId": null,
+  "scope": {
+    "frontpages": [
+      "README.md"
+    ],
+    "selectedDocuments": [
+      "README.md",
+      "docs/documenter/00-index.md",
+      "docs/documenter/01-overview.md",
+      "docs/documenter/02-setup.md",
+      "docs/documenter/04-architecture.md",
+      "docs/documenter/05-workflows.md",
+      "docs/documenter/06-reference/packaging.md",
+      "docs/documenter/07-operations.md",
+      "docs/documenter/08-security.md",
+      "docs/documenter/09-troubleshooting.md",
+      "docs/documenter/10-testing.md",
+      "docs/documenter/11-contributing.md",
+      "docs/documenter/12-glossary.md",
+      "docs/documenter/coverage.md",
+      "docs/documenter/evidence.md",
+      "docs/documenter/unknowns.md"
+    ],
+    "topics": {
+      "repository-discovery": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "overview-users": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "architecture-data-flow": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "setup-dependencies": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "configuration": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "user-workflows": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "code-api-reference": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "operations": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "examples": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "troubleshooting": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "testing": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "security": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "licensing-notices": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "compliance-information": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "contribution": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "release-process": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "changelog-history": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "glossary": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "index-navigation": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      },
+      "evidence-coverage-unknowns": {
+        "status": "unknown",
+        "reason": "Requires coordinator evidence or a justified not-applicable decision.",
+        "evidence": []
+      }
+    }
+  },
+  "qualityDimensions": {
+    "integrity": "pending",
+    "freshness": "pending",
+    "coverage": "pending",
+    "uncertainty": "pending",
+    "editorial": "pending",
+    "publicationReadiness": "pending"
+  },
+  "stagedFiles": [
+    {
+      "path": "README.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/README.md",
+      "sha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+      "bytes": 5157,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/00-index.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/00-index.md",
+      "sha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "bytes": 1505,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/01-overview.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/01-overview.md",
+      "sha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+      "bytes": 3202,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/02-setup.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/02-setup.md",
+      "sha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "bytes": 2148,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/04-architecture.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/04-architecture.md",
+      "sha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+      "bytes": 2354,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/05-workflows.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/05-workflows.md",
+      "sha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+      "bytes": 2271,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/06-reference/packaging.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/06-reference/packaging.md",
+      "sha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "bytes": 1909,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/07-operations.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/07-operations.md",
+      "sha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+      "bytes": 2543,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/08-security.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/08-security.md",
+      "sha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+      "bytes": 2064,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/09-troubleshooting.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/09-troubleshooting.md",
+      "sha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+      "bytes": 2180,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/10-testing.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/10-testing.md",
+      "sha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "bytes": 2080,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/11-contributing.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/11-contributing.md",
+      "sha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+      "bytes": 1589,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/12-glossary.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/12-glossary.md",
+      "sha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+      "bytes": 1592,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/coverage.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/coverage.md",
+      "sha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+      "bytes": 2026,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/evidence.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/evidence.md",
+      "sha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+      "bytes": 1981,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    },
+    {
+      "path": "docs/documenter/unknowns.md",
+      "stagePath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/staged/docs/documenter/unknowns.md",
+      "sha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "bytes": 2493,
+      "evidence": [],
+      "styleHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2"
+    }
+  ],
+  "workers": [],
+  "validationReceiptId": "41224749-1a0c-422d-993c-2389f52ab37e",
+  "idempotencyKey": "403b8413-2937-4f42-b24d-f4c61829d44c",
+  "testFaultAt": null,
+  "preStateEntries": [
+    {
+      "path": "config.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/config.json",
+      "sha256": "44990d84c9ab776b465df8ada611abec9751a9a4debfcdf6e5ed21641ee1e946",
+      "bytes": 952
+    },
+    {
+      "path": "inventory.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/inventory.json",
+      "sha256": "3286dc9d21f1ba264caabf63712fee5f0176553c4eeb3d76252f382ffff7813f",
+      "bytes": 33208
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/manifest.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/manifest.json",
+      "sha256": "ad99435cec5833306087a2c6a4ba54ee110b79beeadfdb7b105d1b74c1403de2",
+      "bytes": 471
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/config.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/config.json",
+      "sha256": "4596a849370d72986fd5f1fc81825aaec2a10f1fa896e99e05cc3ebd000b622c",
+      "bytes": 235
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/inventory.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/original/inventory.json",
+      "sha256": "3286dc9d21f1ba264caabf63712fee5f0176553c4eeb3d76252f382ffff7813f",
+      "bytes": 33208
+    },
+    {
+      "path": "migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/rollback.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/migrations/migration-f70f8a64-a318-45bc-b8f1-14ed5a930075/rollback.json",
+      "sha256": "b85a3a56f713bc5ab9c8852b352633645e14aa518872b8203f2393e92ed49dc3",
+      "bytes": 135
+    },
+    {
+      "path": "sets.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/sets.json",
+      "sha256": "965be4805ea875fe19e08e7bb2907ea0ae02fc418475fc38f3c3906ebec80add",
+      "bytes": 369
+    },
+    {
+      "path": "sets/default/config.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/sets/default/config.json",
+      "sha256": "899b771eeaef0e98db46021e6f96e5fe12ef342673f107d400eabcf2e434c045",
+      "bytes": 272
+    },
+    {
+      "path": "sets/default/pages.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/sets/default/pages.json",
+      "sha256": "7501786075655c00e6349e3cf6f471386e8d283de1f5f7c9c37a2d7f94401cb4",
+      "bytes": 57
+    },
+    {
+      "path": "styles/4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2.json",
+      "snapshotPath": ".documenter/runs/403b8413-2937-4f42-b24d-f4c61829d44c/prestate/styles/4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2.json",
+      "sha256": "a4df419a965ff8f7b7223fd879785a8c6f037993a2298a0d9b2274c749bac77d",
+      "bytes": 2546
+    }
+  ],
+  "createdAt": "2026-11-30T02:32:21.815Z",
+  "updatedAt": "2026-11-30T02:36:03.906Z",
+  "journal": [
+    {
+      "path": "README.md",
+      "state": "committed",
+      "beforeSha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
+      "afterSha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f"
+    },
+    {
+      "path": "docs/documenter/00-index.md",
+      "state": "committed",
+      "beforeSha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "afterSha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef"
+    },
+    {
+      "path": "docs/documenter/01-overview.md",
+      "state": "committed",
+      "beforeSha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80",
+      "afterSha256": "4febe298920b57cf2d884cb0fd7c109a4c04fcf5e94eb19118540750804b5b80"
+    },
+    {
+      "path": "docs/documenter/02-setup.md",
+      "state": "committed",
+      "beforeSha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "afterSha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18"
+    },
+    {
+      "path": "docs/documenter/04-architecture.md",
+      "state": "committed",
+      "beforeSha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1",
+      "afterSha256": "1e1324979490aebd31f0d125317e1ff6bbaa87ad0920ee23c901f81c7e90d4a1"
+    },
+    {
+      "path": "docs/documenter/05-workflows.md",
+      "state": "committed",
+      "beforeSha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8",
+      "afterSha256": "35a28ba24b4146f2c8aa2a3e50109f6913b68d088cfc1b67c5b9141e4c877ce8"
+    },
+    {
+      "path": "docs/documenter/06-reference/packaging.md",
+      "state": "committed",
+      "beforeSha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
+      "afterSha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38"
+    },
+    {
+      "path": "docs/documenter/07-operations.md",
+      "state": "committed",
+      "beforeSha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf",
+      "afterSha256": "75d76c8583ec92d3e4ee30637f21b5ef3160060930e4f02f6883239c28e1e7bf"
+    },
+    {
+      "path": "docs/documenter/08-security.md",
+      "state": "committed",
+      "beforeSha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db",
+      "afterSha256": "d8348eb89f7a7373ccfe816f979cfa3bf6489bf32cbd4270cd6a81d82daa62db"
+    },
+    {
+      "path": "docs/documenter/09-troubleshooting.md",
+      "state": "committed",
+      "beforeSha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d",
+      "afterSha256": "1b1fd6b0990f05caca3837422053c66fb55bee6370f7239e7f16529c7d19939d"
+    },
+    {
+      "path": "docs/documenter/10-testing.md",
+      "state": "committed",
+      "beforeSha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "afterSha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220"
+    },
+    {
+      "path": "docs/documenter/11-contributing.md",
+      "state": "committed",
+      "beforeSha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182",
+      "afterSha256": "58fa6539e35cb6f09cc0af89acdebdf710569972adde309d5d5252503c49f182"
+    },
+    {
+      "path": "docs/documenter/12-glossary.md",
+      "state": "committed",
+      "beforeSha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf",
+      "afterSha256": "b3763e36e1c4294c5379ee78a38c58fef5a0b946e97d1368193922c774f50ebf"
+    },
+    {
+      "path": "docs/documenter/coverage.md",
+      "state": "committed",
+      "beforeSha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
+      "afterSha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd"
+    },
+    {
+      "path": "docs/documenter/evidence.md",
+      "state": "committed",
+      "beforeSha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84",
+      "afterSha256": "4f7bbb128dff428b67f4b971f496490d56c550f39e0c1dbcd75ccfc6bfd5ea84"
+    },
+    {
+      "path": "docs/documenter/unknowns.md",
+      "state": "committed",
+      "beforeSha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
+      "afterSha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f"
+    }
+  ],
+  "conflicts": [],
+  "nextAction": "promote",
+  "manifestHash": "fe1e18f2a737bb799c7ab88f38251e390642aff5b90e85755395c7a626053122",
+  "archiveId": "936914af-451b-4f89-9756-494bb2d8acad",
+  "candidateGenerationId": "0a3e0c2a-cb23-4042-80e1-67a61c15bd3b"
+}

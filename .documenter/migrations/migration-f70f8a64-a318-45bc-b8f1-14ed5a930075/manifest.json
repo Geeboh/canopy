@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "migrationId": "migration-f70f8a64-a318-45bc-b8f1-14ed5a930075",
+  "from": 1,
+  "to": 2,
+  "original": {
+    "config.json": {
+      "sha256": "4596a849370d72986fd5f1fc81825aaec2a10f1fa896e99e05cc3ebd000b622c",
+      "bytes": 235
+    },
+    "inventory.json": {
+      "sha256": "3286dc9d21f1ba264caabf63712fee5f0176553c4eeb3d76252f382ffff7813f",
+      "bytes": 33208
+    }
+  },
+  "status": "committed",
+  "createdAt": "2026-11-30T02:32:19.666Z"
+}

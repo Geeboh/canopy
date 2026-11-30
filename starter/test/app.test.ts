@@ -29,6 +29,21 @@ test('unobserved imports remain unknown across snapshots and commands', async t 
   assert.equal(wbs.projects[0].progress, null);
 });
 
+test('live workers reach the workers command output', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'canopy-live-workers-'));
+  const journal = new EventJournal();
+  t.after(async () => { journal.close(); await rm(root, { recursive: true, force: true }); });
+  const app = new CanopyApp(journal, { mode: 'live' });
+  await mkdir(path.join(root, 'project'));
+  const base = await app.imports.addRoot(root, 'Local');
+  const preview = await app.imports.preview(base.id, 'project');
+  const imported = await app.imports.register(preview.previewId);
+  const project = app.imports.registered.find(candidate => candidate.id === imported.id)!;
+  project.workers = [{ id: 'worker-1', projectId: project.id, name: 'Observed worker', state: 'running', itemId: null, source: 'observed', fixture: false, reportedUsage: null }];
+  const result = app.command('workers', { projectId: project.id }).result as { workers: { id: string }[] };
+  assert.deepEqual(result.workers.map(worker => worker.id), ['worker-1']);
+});
+
 test('project restores and ordinary global preference restores do not restart onboarding', async t => {
   const folder = await mkdtemp(path.join(os.tmpdir(), 'canopy-setup-'));
   const journal = new EventJournal();

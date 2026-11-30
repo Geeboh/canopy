@@ -5,15 +5,15 @@
 
 ## Current implementation verification
 
-- `npm test` passes 86 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage and metadata baselines.
+- `npm test` passes 87 tests, including bounded source normalization, acceptance, source ordering/restart staleness, lifecycle attestation, durable restart health, rollback/purge, worker usage and metadata baselines.
 - `npm run check` passes strict TypeScript compilation.
 - `npm run build` compiles package, native helper and relocated dashboard assets.
 - `npm run test:integration` passes standard OMP package linking, direct/systemd installation, project-scoped live Pi Tasks persistence and direct/systemd lifecycle update plus rollback in 6 tests.
 - `npm run smoke` passes relocated package manifest, authentication, reference and state-retention checks.
-- `npm run test:e2e` passes Chromium, Firefox and WebKit onboarding/import/reload, project tabs, owner editing, 320px lifecycle status, keyboard activation and light-theme checks.
+- `npm run test:e2e` passes Chromium, Firefox and WebKit onboarding/import/reload, project tabs, owner editing, readiness review, command-palette no-item handling, 320px lifecycle status, keyboard activation and light-theme checks.
 
 The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Workers, Usage and History views. Live lifecycle actions verify owner-staged Ed25519 attestations, exact restarted service identity/version/origin, durable pending and final receipts, rollback on failed startup, retained state by default, bounded application-asset purge and active-session deferral. Project footprint metadata records real baselines and policy-aware refresh deltas. External signed feeds, long-term daemon health, worker/usage providers and remote transport remain unqualified.
-- Published stable [`v0.5.11`](https://github.com/Geeboh/canopy/releases/tag/v0.5.11) npm-compatible OMP archive `starter/geeboh-canopy-0.5.11.tgz` SHA-256 `adb41c383ba3f1cfe309fe61f7119804c261e8363ed60eca482bcbea381f08a8`; package metadata declares `omp.extensions` and the artifact contains 36 files.
+- Published stable [`v0.5.11`](https://github.com/Geeboh/canopy/releases/tag/v0.5.11) npm-compatible OMP archive `starter/geeboh-canopy-0.5.11.tgz` SHA-256 `7e64580ad04ca7dab2e3be9a687f90dc67e7d9b608219a050f37c85545fb1b4d`; package metadata declares `omp.extensions`, the artifact contains 36 files, and the local/GitHub asset digests match.
 - Startup recovery resumes a matching activated lifecycle operation after a service restart without terminating the recovered target service.
 - Lifecycle runner dispatch uses an owner-state flock lock to avoid duplicate recovery runners during restart races.
 - Stale lifecycle runners now reject newer operation ownership before writing receipts; integration covers startup recovery before update and rollback.
@@ -21,6 +21,7 @@ The dashboard exposes project Overview, WBS, Inspector, Work map, Readiness, Wor
 - Cross-browser browser projects are directly configured and passing for Chromium, Firefox and WebKit; screen-reader qualification remains.
 - Playwright ARIA snapshots cover Dashboard navigation names across Chromium, Firefox and WebKit; this is not a real screen-reader run.
 - Reduced-motion media emulation and scroll-behavior assertions pass across Chromium, Firefox and WebKit; this remains separate from full screen-reader qualification.
+- Readiness review, command-palette item guards, and live worker command output are covered by current source and focused tests.
 
 
 ## Phase 1 implementation verification

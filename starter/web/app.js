@@ -137,9 +137,13 @@ function projectMap(current) {
   return el('section', { class: 'panel' }, el('h2', {}, 'Work map'), rows.length ? el('div', { class: 'map-list' }, ...rows.map(item => el('article', { class: 'map-node' }, el('strong', {}, item.displayId), el('span', {}, item.title), el('small', {}, `Depends on ${item.dependsOn?.join(', ') || 'parent scope'}`)))) : el('p', {}, 'No hierarchy or dependency edges are observed.'));
 }
 function projectReadiness(current) {
+  const progress = current.progress;
+  const details = progress
+    ? { projectId: current.id, sourceMode: current.sourceMode, progress }
+    : { projectId: current.id, sourceMode: current.sourceMode, progress: null, reason: 'No current authoritative source progress is available.' };
   return el('section', { class: 'panel' }, el('h2', {}, 'Readiness'), el('p', {}, 'Next-work recommendations require a current authoritative source and verified prerequisites.'),
-    el('p', { class: 'muted' }, current.progress?.acceptedComplete === true ? 'Accepted completion is verified.' : 'Accepted completion is not established.'),
-    button('Explain next work', () => command('next')), button('Explain readiness', () => command('readiness')));
+    el('p', { class: 'muted' }, progress?.acceptedComplete === true ? 'Accepted completion is verified.' : 'Accepted completion is not established.'),
+    button('Explain next work', () => command('next')), button('Explain readiness', () => review('Readiness · current project', details, 'Close', async () => {})));
 }
 function projectWorkers(current) {
   const workers = snapshot.workers.filter(worker => worker.projectId === current.id);
@@ -287,7 +291,17 @@ async function doctor() {
     button('Show proposed fix dry-run', () => command('fix', { dryRun: true })), el('details', { class: 'panel' }, el('summary', {}, 'Diagnostic response'), el('pre', {}, JSON.stringify(data, null, 2))));
 }
 function commandPalette() {
-  dialog.replaceChildren(el('h2', { id: 'review-title' }, 'Command palette'), el('p', {}, 'These actions use the same command registry as the service API.'), el('div', { class: 'stack' }, ...commandCatalog.map(entry => button('/wbs ' + entry.name, async () => { dialog.close(); await command(entry.name); }))));
+  const current = projectId ? snapshot.projects.find(project => project.id === projectId) : null;
+  const selectedItemId = current ? selectedItems.get(current.id) ?? current.items[0]?.id : undefined;
+  dialog.replaceChildren(el('h2', { id: 'review-title' }, 'Command palette'), el('p', {}, 'These actions use the same command registry as the service API.'), el('div', { class: 'stack' }, ...commandCatalog.map(entry => button('/wbs ' + entry.name, async () => {
+    if ((entry.name === 'tree' || entry.name === 'why') && !selectedItemId) {
+      dialog.close();
+      notify('Select a work item before using tree or why.');
+      return;
+    }
+    dialog.close();
+    await command(entry.name, selectedItemId && (entry.name === 'tree' || entry.name === 'why') ? { itemId: selectedItemId } : {});
+  }))));
   dialog.showModal();
 }
 async function lifecycle() {

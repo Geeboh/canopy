@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "profileId": "human-centred-v1",
+  "profileVersion": 1,
+  "profileHash": "4fb14e5490a13f5eeef439f2a098b9e67ad9d45eff8ed55e5e73e8c12fd735b2",
+  "qualityStandardVersion": "human-centred-v1",
+  "createdAt": "2026-11-30T02:32:21.304Z",
+  "updatedAt": "2026-11-30T02:32:21.304Z",
+  "origin": "fresh",
+  "selection": "explicit",
+  "selectionReason": "Fresh style was explicitly selected.",
+  "provenance": [],
+  "rules": {
+    "audience": [
+      "A reader who knows the goal but is new to this project."
+    ],
+    "voice": [
+      "Use a direct, respectful and technically precise voice.",
+      "Prefer active voice and explain unfamiliar terms before relying on them."
+    ],
+    "spelling": "Use one consistent project spelling and preserve exact technical identifiers.",
+    "terminology": {},
+    "headings": [
+      "Use descriptive sentence-case headings with a shallow hierarchy."
+    ],
+    "links": [
+      "Use descriptive link text and stable local routes.",
+      "Keep task, component and reference paths connected."
+    ],
+    "codeExamples": [
+      "State prerequisites, runtime, working directory and inputs.",
+      "Label examples as observed, checked or illustrative; do not imply execution."
+    ],
+    "evidencePresentation": [
+      "Support product claims with current evidence.",
+      "State uncertainty, limits and recovery guidance without inventing facts."
+    ],
+    "accessibility": [
+      "Keep essential actions and explanations available as searchable text.",
+      "Provide text alternatives for essential visual or timed content."
+    ]
+  },
+  "pagePatterns": {
+    "frontpage": [
+      "State purpose, intended reader, supported capability, first useful action and next links."
+    ],
+    "tutorial": [
+      "State prerequisites, guide one small first-use journey, check intermediate results and name the next task."
+    ],
+    "howto": [
+      "Start from a clear state, order the actions, show expected results and include relevant recovery."
+    ],
+    "reference": [
+      "Define exact inputs, defaults, outputs, errors, side effects and concise examples."
+    ],
+    "explanation": [
+      "Explain responsibilities, relationships, tradeoffs and established limitations."
+    ],
+    "troubleshooting": [
+      "Name the symptom, inspect evidence-supported causes, apply bounded correction and confirm recovery."
+    ]
+  },
+  "decisions": [],
+  "extractionLimits": {
+    "maxPages": 20,
+    "maxBytes": 2097152,
+    "sampledPages": 0,
+    "omissions": []
+  },
+  "examples": []
+}
