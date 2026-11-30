@@ -30,3 +30,7 @@ Supported sources should include, but not be limited to:
 The panel must keep source-specific observations separate, deduplicate shared receipts, and show whether a value is measured, imported, or estimated. It must not claim monetary savings without an explicit rate and period basis. Source adapters must use the same authenticated application services as the rest of Canopy.
 
 This item is intentionally outside the first complete release acceptance gate.
+
+### Optional companion integrations
+
+Use the [shared companion design](integrations/COMPANION-INTEGRATION-DESIGN.md) and [ROOTWEAVE handoff](integrations/ROOTWEAVE-HANDOFF.md) for the proposed first integration. CANOPY remains standalone; start with an isolated mock and read-only acceptance.
