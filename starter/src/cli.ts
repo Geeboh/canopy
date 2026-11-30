@@ -2,7 +2,8 @@
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { install, installLocked, stageRelease } from './installation.ts';
+import { setTimeout as delay } from 'node:timers/promises';
+import { install, installLocked, createLifecycleProvider, readLifecycleOperation, stageRelease } from './installation.ts';
 import { ensureService, controlRequest } from './control-client.ts';
 import { readInstallation, type InstallationRecord } from './installation-paths.ts';
 import { spawnLifecycleRunner } from './lifecycle-dispatch.ts';
@@ -83,8 +84,16 @@ try {
       break;
     }
     case 'stage-release':
-      if (typeof option !== 'string' || extra.length) throw new Error('Use canopy stage-release /absolute/path/to/compiled-release.');
-      console.log(JSON.stringify(await stageRelease(option)));
+      if (args.length !== 1 || !path.isAbsolute(args[0])) throw new Error('Use canopy stage-release /absolute/path/to/compiled-release.');
+      console.log(JSON.stringify(await stageRelease(args[0])));
+      break;
+    case 'update':
+      if (args.length !== 2 || args[0] !== '--release' || !path.isAbsolute(args[1])) throw new Error('Use canopy update --release /absolute/path/to/compiled-release.');
+      await update(args[1]);
+      break;
+    case 'uninstall':
+      if (args.length) throw new Error('Use canopy uninstall without arguments. Application data and project history are retained.');
+      await uninstall();
       break;
     case 'status':
       if (args.length) throw new Error('Use canopy status without arguments.');

@@ -2,7 +2,6 @@ import { createServer } from 'node:http';
 import { chmod, lstat, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { spawn } from 'node:child_process';
 import { OwnerAuth } from './auth.ts';
 import { EventJournal } from './journal.ts';
 import { createMutationScheduler, startServer } from './server.ts';
@@ -40,16 +39,7 @@ const journal = new EventJournal(path.join(installation.paths.state, 'canopy.sql
 const scheduler = createMutationScheduler();
 const activeSessions = new Set<string>();
 async function spawnLifecycleRunner(operationId: string) {
-  const child = spawn('/usr/bin/flock', ['--no-fork', '--nonblock', '--conflict-exit-code', '74', path.join(installation.paths.state, 'lifecycle-runner.lock'), installation.node, path.join(installation.release, 'starter/src/lifecycle-runner.js'), operationId], {
-    detached: true,
-    stdio: 'ignore',
-    env: { ...process.env, CANOPY_STATE_DIR: installation.paths.state },
-  });
-  const started = Promise.withResolvers<void>();
-  child.once('spawn', started.resolve);
-  child.once('error', started.reject);
-  await started.promise;
-  child.unref();
+  await spawnLifecycleRunnerProcess(installation, operationId);
 }
 async function dispatchRestart(operationId: string | null) {
   if (operationId) {
