@@ -3,13 +3,39 @@ import { access, cp, lstat, mkdir, open, readFile, readdir, realpath, rename, rm
 import { execFile } from 'node:child_process';
 import { generateKeyPairSync, randomUUID, sign, verify, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
+import { setTimeout as delay } from 'node:timers/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { invariant, objectInput } from './contracts.ts';
 import { ensureService, controlRequest } from './control-client.ts';
 import { installationPaths, readInstallation, PACKAGE_NAME, type InstallationRecord } from './installation-paths.ts';
+import { loopbackNetwork, networkEqual, validateLanBindAddress, validateTlsIdentity, type DashboardNetwork } from './network.ts';
 import type { LifecycleAction } from './lifecycle.ts';
 const execute = promisify(execFile);
+export interface InstallationNetworkOptions {
+  mode: 'loopback' | 'lan-fixed';
+  bindAddress?: string;
+  tlsCert?: string;
+  tlsKey?: string;
+}
+async function requestedNetwork(existing: DashboardNetwork | undefined, options: InstallationNetworkOptions | undefined): Promise<DashboardNetwork | undefined> {
+  if (!options) return undefined;
+  if (options.mode === 'loopback') return loopbackNetwork(existing?.port ?? 0);
+  invariant(typeof options.bindAddress === 'string' && typeof options.tlsCert === 'string' && typeof options.tlsKey === 'string', 'lan_configuration_required', 'LAN mode requires --bind-address, --tls-cert, and --tls-key.');
+  await validateLanBindAddress(options.bindAddress);
+  const tls = await validateTlsIdentity(options.tlsCert, options.tlsKey, options.bindAddress);
+  return { mode: 'lan-fixed', bindAddress: options.bindAddress, port: existing?.port ?? 0, tls };
+}
+async function stopForNetworkChange(record: InstallationRecord) {
+  try { await controlRequest(record.paths.socket, 'shutdown'); } catch { /* The service may already be stopped. */ }
+  const deadline = Date.now() + 10_000;
+  while (Date.now() < deadline) {
+    try { await controlRequest(record.paths.socket, 'status'); }
+    catch { return; }
+    await delay(50);
+  }
+  throw new Error('The existing Canopy service did not stop before its network configuration changed.');
+}
 const SUPPORTED_OMP_VERSIONS: Record<string, true> = { 'omp/19.2.1': true, 'omp/19.3.0': true };
 export async function privateDirectory(directory: string) {
   await mkdir(directory, { recursive: true, mode: 0o700 });
@@ -74,7 +100,7 @@ export async function writeServiceUnit(record: InstallationRecord) {
   await writeFile(record.paths.unit, `${marker}\n[Unit]\nDescription=Canopy project dashboard\n\n[Service]\nType=simple\nKillMode=process\nExecStart=${command}\nEnvironment=${quoteUnit('CANOPY_STATE_DIR=' + record.paths.state)}\nRestart=on-failure\nRestartPreventExitStatus=73\nRestartSec=2\nUMask=0077\n\n[Install]\nWantedBy=default.target\n`, { mode: 0o600 });
   await execute('/usr/bin/systemctl', ['--user', 'daemon-reload'], { timeout: 10_000, maxBuffer: 65_536 });
 }
-const BRIDGE_FILES = ['extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js'];
+const BRIDGE_FILES = ['extension.js', 'control-client.js', 'installation-paths.js', 'network.js', 'contracts.js'];
 export async function copyReleaseBridge(release: string, bridge: string) {
   await mkdir(path.join(bridge, 'src'), { recursive: true, mode: 0o700 });
   for (const filename of BRIDGE_FILES) await cp(path.join(release, 'starter/src', filename), path.join(bridge, 'src', filename));
@@ -87,7 +113,7 @@ async function registerService(record: InstallationRecord) {
   await execute('/usr/bin/systemctl', ['--user', 'link', record.paths.unit], { timeout: 10_000, maxBuffer: 65_536 });
   await execute('/usr/bin/systemctl', ['--user', 'enable', '--now', path.basename(record.paths.unit)], { timeout: 15_000, maxBuffer: 65_536 });
 }
-export async function installLocked(supervision: 'systemd' | 'direct') {
+export async function installLocked(supervision: 'systemd' | 'direct', networkOptions?: InstallationNetworkOptions) {
   invariant(Number(process.versions.node.split('.')[0]) >= 24, 'unsupported_runtime', 'Canopy requires Node 24 or newer.', 501);
   invariant(process.platform === 'linux' && process.arch === 'x64', 'unsupported_platform', 'This Canopy build supports Linux x64 only.', 501);
   const paths = installationPaths();
@@ -95,6 +121,7 @@ export async function installLocked(supervision: 'systemd' | 'direct') {
   await privateDirectory(paths.assets);
   let record: InstallationRecord | undefined;
   try { record = await readInstallation(paths); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  const requested = await requestedNetwork(record?.network, networkOptions);
   if (!record) {
     const marker = path.join(paths.assets, '.canopy-owned');
     try { invariant((await readFile(marker, 'utf8')).trim() === PACKAGE_NAME, 'installation_conflict', 'The application directory belongs to another installation.', 409); }
@@ -116,25 +143,52 @@ export async function installLocked(supervision: 'systemd' | 'direct') {
     await cp(source, release, { recursive: true, force: false, errorOnExist: false });
     const bridge = path.join(paths.assets, 'bridge');
     await mkdir(path.join(bridge, 'src'), { recursive: true, mode: 0o700 });
-    for (const filename of ['extension.js', 'control-client.js', 'installation-paths.js', 'contracts.js']) await cp(path.join(release, 'starter/src', filename), path.join(bridge, 'src', filename));
+    for (const filename of ['extension.js', 'control-client.js', 'installation-paths.js', 'network.js', 'contracts.js']) await cp(path.join(release, 'starter/src', filename), path.join(bridge, 'src', filename));
     await writeFile(path.join(bridge, 'package.json'), JSON.stringify({ name: PACKAGE_NAME, version: manifest.version, type: 'module', private: true, omp: { extensions: ['./src/extension.js'] } }, null, 2) + '\n', { mode: 0o600 });
     await writeFile(path.join(bridge, 'binding.json'), JSON.stringify({ state: paths.state }) + '\n', { mode: 0o600 });
-    record = { schemaVersion: 1, id: randomUUID(), version: manifest.version, revision: 1, port: 0, paths, node: process.execPath, omp, ompEnvironment: environment, release, bridge, supervision, installedAt: new Date().toISOString() };
+    record = { schemaVersion: 2, id: randomUUID(), version: manifest.version, revision: 1, network: requested ?? loopbackNetwork(0), paths, node: process.execPath, omp, ompEnvironment: environment, release, bridge, supervision, installedAt: new Date().toISOString() };
     await writeInstallation(record);
   }
-  await registerBridge(record);
-  await registerService(record);
-  await ensureService(record);
+  let previousNetwork: DashboardNetwork | undefined;
+  if (requested && !networkEqual(record.network, requested)) {
+    previousNetwork = record.network;
+    await stopForNetworkChange(record);
+    record.network = requested;
+    record.revision++;
+    try { await writeInstallation(record); }
+    catch (error) {
+      record.network = previousNetwork;
+      await registerService(record);
+      await ensureService(record);
+      throw error;
+    }
+  }
+  try {
+    await registerBridge(record);
+    await registerService(record);
+    await ensureService(record);
+  } catch (error) {
+    if (previousNetwork) {
+      record.network = previousNetwork;
+      record.revision++;
+      await writeInstallation(record);
+      await registerService(record);
+      await ensureService(record);
+    }
+    throw error;
+  }
   return controlRequest(record.paths.socket, 'owner-link');
 }
-export async function install(supervision: 'systemd' | 'direct') {
+export async function install(supervision: 'systemd' | 'direct', networkOptions?: InstallationNetworkOptions) {
   const paths = installationPaths();
   await privateDirectory(paths.state);
   const entry = fileURLToPath(new URL('./cli.js', import.meta.url));
-  const result = await execute('/usr/bin/flock', ['--exclusive', '--wait', '30', path.join(paths.state, 'installation.lock'), process.execPath, entry, 'install-locked', supervision], { timeout: 60_000, maxBuffer: 262_144, env: process.env });
+  const args = ['--exclusive', '--wait', '30', path.join(paths.state, 'installation.lock'), process.execPath, entry, 'install-locked', supervision];
+  if (networkOptions) args.push(JSON.stringify(networkOptions));
+  const result = await execute('/usr/bin/flock', args, { timeout: 60_000, maxBuffer: 262_144, env: process.env });
   return objectInput(JSON.parse(result.stdout));
 }
-const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/lifecycle-runner.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js'];
+const ATTESTATION_FILES = ['starter/src/service-main.js', 'starter/src/lifecycle-runner.js', 'starter/src/network.js', 'starter/src/extension.js', 'starter/src/control-client.js', 'starter/src/installation-paths.js', 'starter/src/contracts.js'];
 async function releaseKeys(record: InstallationRecord) {
   const privatePath = path.join(record.paths.state, 'release-signing-key.pem');
   const publicPath = path.join(record.paths.state, 'release-signing-public.pem');

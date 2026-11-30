@@ -6,8 +6,9 @@ REPOSITORY="Geeboh/canopy"
 ACTION="${1:-install}"
 case "$ACTION" in
   install|update|uninstall|open|status) ;;
-  *) printf '%s\n' "Usage: install.sh [install|update|uninstall|open|status]" >&2; exit 2 ;;
+  *) printf '%s\n' "Usage: install.sh [install|update|uninstall|open|status] [install options]" >&2; exit 2 ;;
 esac
+if [ "$#" -gt 0 ]; then shift; fi
 
 command -v tar >/dev/null 2>&1 || { printf '%s\n' 'Canopy requires tar.' >&2; exit 1; }
 command -v sha256sum >/dev/null 2>&1 || { printf '%s\n' 'Canopy requires sha256sum.' >&2; exit 1; }
@@ -33,7 +34,7 @@ printf '%s  %s\n' "$expected" "$temporary/$archive" | sha256sum --check --status
 tar -xzf "$temporary/$archive" -C "$temporary"
 release="$temporary/package/dist"
 case "$ACTION" in
-  install) node "$release/starter/src/cli.js" install ;;
+  install) node "$release/starter/src/cli.js" install "$@" ;;
   update) node "$release/starter/src/cli.js" update --release "$release" ;;
   uninstall|open|status) node "$release/starter/src/cli.js" "$ACTION" ;;
 esac

@@ -1,8 +1,8 @@
 # Canopy installation, onboarding, updates, and removal
 
-Status: lifecycle implementation specification. Official OMP documentation checked on 2026-11-28. No Canopy package name, release feed, signing key, or production installer is asserted to exist by this document.
+Status: lifecycle implementation specification with a verified local installer and explicit fixed-private-IPv4 LAN profile. Official OMP documentation checked on 2026-11-28.
 
-The supplied starter demonstrates a local fixture service. It is not a completed global OMP installation, authenticated remote host manager, or self-updater. Read the starter's README for its actual run commands. All `canopy ...` commands and lifecycle API operations below are proposed interfaces to implement unless the starter explicitly supplies them. A demo update is a labeled simulation.
+The starter includes a global OMP installation path, loopback default, optional HTTPS LAN binding, authenticated pairing, and lifecycle update receipts. Remote host management and external signed feeds remain unsupported. Read the starter README for commands. A demo update remains a labeled simulation.
 
 ## 1. Product promise
 
@@ -60,9 +60,11 @@ Keep application binaries separate from persistent state. The installation recor
 
 The installer must not silently change OMP models, disable policies, replace another todo backend, or expose the service on the LAN. Source adapters advertise optional integration changes and apply only the configured supported behavior.
 
+Network exposure is explicit. Default and migrated installations use loopback HTTP. `canopy install --lan --bind-address PRIVATE_IPV4 --tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY` validates a current RFC1918 interface, owner-readable regular files, and an IP SAN before writing the network record. The service binds only that address over HTTPS. It records certificate digest and absolute paths, never private-key contents or pairing tokens. `canopy install --loopback` restores loopback without rotating owner authentication or deleting retained data.
+
 ## 4. One-time installation experience
 
-The release should supply one platform-appropriate bootstrap entry point. A future `canopy install` is a proposed convenience interface, not a claim that this starter includes it.
+The release supplies a platform-appropriate bootstrap entry point.
 
 The bootstrap performs:
 

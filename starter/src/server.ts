@@ -1,4 +1,5 @@
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createServer as createHttpsServer, type ServerOptions } from 'node:https';
 import { readFile } from 'node:fs/promises';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,7 @@ import { COMMANDS, type CommandName } from './commands.ts';
 import type { ScopeId, ResetTarget } from './settings.ts';
 import type { LifecycleAction } from './lifecycle.ts';
 import type { OwnerAuth } from './auth.ts';
-
+import { isPrivateIPv4, loopbackNetwork, networkHost, networkOrigin, validateLanBindAddress, validateTlsIdentity, type DashboardNetwork } from './network.ts';
 const webRoot = fileURLToPath(new URL('../web/', import.meta.url));
 const equalSecret = (a: string, b: string) => {
   const left = Buffer.from(a), right = Buffer.from(b);
@@ -71,8 +72,15 @@ export function createMutationScheduler(): MutationScheduler {
   };
 }
 
-/** Loopback owner service. Remote access requires a separate authenticated transport. */
-export async function startServer(options: { journal: EventJournal; port?: number; auth?: OwnerAuth; scheduler?: MutationScheduler; lifecycle?: LifecycleProvider } & AppOptions) {
+/** Owner dashboard service. Loopback uses HTTP; fixed LAN uses HTTPS. */
+export async function startServer(options: { journal: EventJournal; port?: number; network?: DashboardNetwork; auth?: OwnerAuth; scheduler?: MutationScheduler; lifecycle?: LifecycleProvider } & AppOptions) {
+  const configuredNetwork = options.network ?? loopbackNetwork(options.port ?? 0);
+  if (configuredNetwork.mode === 'lan-fixed') await validateLanBindAddress(configuredNetwork.bindAddress);
+  let tlsOptions: ServerOptions | undefined;
+  if (configuredNetwork.mode === 'lan-fixed') {
+    const tls = await validateTlsIdentity(configuredNetwork.tls.certPath, configuredNetwork.tls.keyPath, configuredNetwork.bindAddress, configuredNetwork.tls.certSha256);
+    tlsOptions = { cert: await readFile(tls.certPath), key: await readFile(tls.keyPath) };
+  }
   const journal = options.journal;
   invariant(options.mode !== 'live' || options.auth, 'authentication_required', 'The live service requires persistent owner authentication.', 500);
   let app = new CanopyApp(journal, options);
@@ -100,14 +108,25 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
   const rootStep = () => {
     if (app.setup.state !== 'ready') app.setup = { state: 'not-configured', step: 'import', revision: app.setup.revision + 1 };
   };
-  const server = createServer(async (req, res) => {
+  const handler = async (req: IncomingMessage, res: ServerResponse) => {
     headers(res);
     try {
-      invariant(req.socket.remoteAddress === '127.0.0.1' || req.socket.remoteAddress === '::ffff:127.0.0.1', 'loopback_only', 'Only the local owner can use this demo.', 403);
-      const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
+      const remoteAddress = req.socket.remoteAddress?.replace(/^::ffff:/, '');
+      const localAddress = req.socket.localAddress?.replace(/^::ffff:/, '');
+      if (configuredNetwork.mode === 'lan-fixed') {
+        invariant(isPrivateIPv4(remoteAddress), 'private_peer_required', 'LAN requests require a private IPv4 peer.', 403);
+        invariant(localAddress === configuredNetwork.bindAddress, 'invalid_destination', 'LAN requests must target the configured private interface.', 403);
+      } else {
+        invariant(remoteAddress === '127.0.0.1', 'loopback_only', 'Only the local owner can use this service.', 403);
+      }
+      const allowedHosts = configuredNetwork.mode === 'lan-fixed'
+        ? new Set([networkHost(configuredNetwork, port)])
+        : new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
       invariant(typeof req.headers.host === 'string' && allowedHosts.has(req.headers.host), 'invalid_host', 'Unexpected Host header.', 403);
-      const origin = `http://${req.headers.host}`;
+      const origin = `${configuredNetwork.mode === 'lan-fixed' ? 'https' : 'http'}://${req.headers.host}`;
+      const mutating = !['GET', 'HEAD'].includes(req.method ?? '');
       invariant(req.headers.origin === undefined || req.headers.origin === origin, 'invalid_origin', 'Requests must come from this dashboard origin.', 403);
+      invariant(configuredNetwork.mode !== 'lan-fixed' || !mutating || req.headers.origin === origin, 'origin_required', 'Mutating LAN requests require the exact dashboard origin.', 403);
       invariant(req.headers['sec-fetch-site'] !== 'cross-site', 'cross_site', 'Cross-site requests are not allowed.', 403);
       invariant(req.url?.startsWith('/') && !req.url.startsWith('//'), 'invalid_url', 'Use a local request path.');
       const url = new URL(req.url!, origin);
@@ -122,7 +141,7 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
           bootstrapSecret = null;
           sessionToken = ownerSecret;
         }
-        res.setHeader('Set-Cookie', `${options.auth?.cookieName ?? `canopy_owner_${port}`}=${sessionToken}; HttpOnly; SameSite=Strict; Path=/`);
+        res.setHeader('Set-Cookie', `${options.auth?.cookieName ?? `canopy_owner_${port}`}=${sessionToken}; HttpOnly; SameSite=Strict; Path=/${configuredNetwork.mode === 'lan-fixed' ? '; Secure' : ''}`);
         res.writeHead(303, { Location: destination });
         res.end();
         return;
@@ -131,7 +150,6 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
       const cookie = (req.headers.cookie ?? '').split(';').map(s => s.trim()).find(s => s.startsWith(cookieName))?.slice(cookieName.length) ?? '';
       const authorized = () => options.auth ? options.auth.authorize(cookie) : equalSecret(cookie, ownerSecret);
       invariant(authorized(), 'owner_session_required', 'Open an owner link from the Canopy launcher.', 401);
-      const mutating = !['GET', 'HEAD'].includes(req.method ?? '');
       if (mutating) {
         invariant(req.headers['x-canopy-client'] === 'dashboard', 'client_header_required', 'Dashboard requests require X-Canopy-Client: dashboard.', 403);
         invariant(req.method === 'POST' || req.method === 'PATCH', 'method_not_allowed', 'Method not available.', 405);
@@ -276,21 +294,34 @@ export async function startServer(options: { journal: EventJournal; port?: numbe
       const domain = error instanceof DomainError ? error : new DomainError('internal_error', 'The demo could not complete this request.', 500);
       json(res, { schemaVersion: 1, mode: app.mode, error: { code: domain.code, message: domain.message } }, domain.status);
     }
-  });
+  };
+  const server = configuredNetwork.mode === 'lan-fixed'
+    ? createHttpsServer(tlsOptions!, handler)
+    : createHttpServer(handler);
   server.requestTimeout = 15_000;
   server.headersTimeout = 10_000;
   server.maxRequestsPerSocket = 1000;
-  await new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(options.port ?? 0, '127.0.0.1', () => { server.off('error', reject); resolve(); }); });
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(configuredNetwork.port, configuredNetwork.bindAddress, () => { server.off('error', reject); resolve(); });
+  });
   const address = server.address();
-  invariant(address && typeof address !== 'string', 'listen_failed', 'Unable to bind the loopback service.', 500);
+  invariant(address && typeof address !== 'string', 'listen_failed', 'Unable to bind the configured dashboard service.', 500);
   port = address.port;
-  const origin = `http://127.0.0.1:${port}`;
-  return { origin, get app() { return app; },
-    async ownerLink(destination = '/') {
-      invariant(destination === '/' || /^\/project\/[a-zA-Z0-9._-]+$/.test(destination), 'invalid_destination', 'Choose a Canopy project page.');
-      if (options.auth) return `${origin}/?bootstrap=${await options.auth.issuePairing()}&target=${encodeURIComponent(destination)}`;
-      bootstrapSecret = randomBytes(32).toString('hex');
-      return `${origin}/?bootstrap=${bootstrapSecret}&target=${encodeURIComponent(destination)}`;
+  const network: DashboardNetwork = configuredNetwork.mode === 'lan-fixed'
+    ? { ...configuredNetwork, port }
+    : loopbackNetwork(port);
+  const origin = networkOrigin(network);
+  const ownerLink = async (destination = '/') => {
+    invariant(destination === '/' || /^\/project\/[a-zA-Z0-9._-]+$/.test(destination), 'invalid_destination', 'Choose a Canopy project page.');
+    if (options.auth) return `${origin}/?bootstrap=${await options.auth.issuePairing()}&target=${encodeURIComponent(destination)}`;
+    bootstrapSecret = randomBytes(32).toString('hex');
+    return `${origin}/?bootstrap=${bootstrapSecret}&target=${encodeURIComponent(destination)}`;
+  };
+  return { origin, network, get app() { return app; }, ownerLink,
+    async ownerLinks(destination = '/') {
+      const url = await ownerLink(destination);
+      return { url, links: [{ url, scope: network.mode === 'lan-fixed' ? 'lan' as const : 'loopback' as const, host: networkHost(network) }] };
     },
     async close() {
       for (const stream of streams) stream.end();

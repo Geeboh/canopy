@@ -33,7 +33,7 @@ node starter/src/cli.js install
 
 The installer validates the host, registers one OMP bridge, starts the user service, and prints or opens a one-use owner link. Use `install --direct` only for isolated development. Re-running installation is intended to reuse the global service and repair a disabled bridge.
 
-The v0.5.12 package is not published to npm. Use the GitHub release archive or the local development link while the npm registry remains intentionally unused.
+The v0.5.13 package is not published to npm. Use the GitHub release archive or the local development link while the npm registry remains intentionally unused.
 
 For a local build, the verified development form is:
 

@@ -2,7 +2,7 @@
 
 A work breakdown dashboard for Oh My Pi. One user-global installation serves every registered project.
 
-The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.12](https://github.com/Geeboh/canopy/releases/tag/v0.5.12) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
+The complete product is implemented through `docs/07-IMPLEMENTATION-PLAN.md`. **Stable local-first release.** [Phase 0](https://github.com/Geeboh/canopy/releases/tag/v0.1.0-phase.0), [phase 1](https://github.com/Geeboh/canopy/releases/tag/v0.2.0-phase.1) and stable [v0.5.13](https://github.com/Geeboh/canopy/releases/tag/v0.5.13) are published milestones. Optional external feeds, remote transport, worker/usage sources and real screen-reader qualification remain explicitly unsupported.
 
 ## Verified behavior
 
@@ -53,6 +53,17 @@ node starter/src/cli.js install
 ```
 
 It registers Canopy in the selected OMP profile and installs a user service. `/wbs` opens the shared dashboard. Headless hosts receive a short-lived, one-use owner link.
+LAN access is opt-in and uses one fixed private IPv4 interface with operator-supplied HTTPS certificate files. The certificate SAN must contain the bind address:
+
+```sh
+node starter/src/cli.js install --lan \
+  --bind-address 192.168.1.20 \
+  --tls-cert /absolute/path/canopy.crt \
+  --tls-key /absolute/path/canopy.key
+```
+
+The installer prints one-use `https://` owner link for that address. Certificate and key files must be owner-readable regular files. Canopy never enables direct LAN HTTP, wildcard binding, mDNS, forwarded-header trust, or automatic certificate generation. Revert explicitly with `node starter/src/cli.js install --loopback`; migration of an older installation is loopback-only.
+
 
 Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exist for isolated development, not per-project installation. Stage a verified local candidate with:
 
@@ -60,7 +71,7 @@ Normal installation uses user-systemd. `install --direct` and `CANOPY_HOME` exis
 node starter/src/cli.js stage-release /absolute/path/to/compiled-release
 ```
 
-The dashboard reviews and applies a candidate. Update receipts remain pending until the restarted service reports the expected installation identity, release version, loopback origin and new process identity.
+The dashboard reviews and applies a candidate. Update receipts remain pending until the restarted service reports the expected installation identity, release version, configured dashboard origin and new process identity.
 
 ## State and assets
 

@@ -1,6 +1,6 @@
 {
   "name": "@geeboh/canopy",
-  "version": "0.5.12",
+  "version": "0.5.13",
   "description": "Global work breakdown dashboard for Oh My Pi.",
   "type": "module",
   "files": ["dist", "README.md"],

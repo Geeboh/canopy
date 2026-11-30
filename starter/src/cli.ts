@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
-import { install, installLocked, createLifecycleProvider, readLifecycleOperation, stageRelease } from './installation.ts';
+import { install, installLocked, createLifecycleProvider, readLifecycleOperation, stageRelease, type InstallationNetworkOptions } from './installation.ts';
 import { ensureService, controlRequest } from './control-client.ts';
 import { readInstallation, type InstallationRecord } from './installation-paths.ts';
 import { spawnLifecycleRunner } from './lifecycle-dispatch.ts';
@@ -15,7 +15,33 @@ async function launch(result: Record<string, unknown>) {
   if (process.env.DISPLAY || process.env.WAYLAND_DISPLAY) {
     try { await execute('xdg-open', [result.url], { timeout: 5000, maxBuffer: 4096 }); } catch { /* Headless hosts use the one-use link printed below. */ }
   }
-  console.log(`Open this one-use Canopy owner link: ${result.url}`);
+  const links = Array.isArray(result.links) ? result.links.filter(value => value && typeof value === 'object') as Array<Record<string, unknown>> : [];
+  const lan = links.find(link => link.scope === 'lan' && typeof link.url === 'string');
+  if (lan) console.log(`LAN owner link. Copy this one-use link to a device on the configured private network: ${lan.url}`);
+  else console.log(`Open this one-use Canopy owner link: ${result.url}`);
+}
+function parseInstallArgs(args: string[]): { supervision: 'systemd' | 'direct'; network?: InstallationNetworkOptions } {
+  let supervision: 'systemd' | 'direct' = 'systemd';
+  let mode: 'loopback' | 'lan-fixed' | undefined;
+  let bindAddress: string | undefined;
+  let tlsCert: string | undefined;
+  let tlsKey: string | undefined;
+  for (let index = 0; index < args.length; index++) {
+    const argument = args[index];
+    if (argument === '--direct') { if (supervision === 'direct') throw new Error('Use --direct only once.'); supervision = 'direct'; continue; }
+    if (argument === '--loopback') { if (mode) throw new Error('Choose either --lan or --loopback.'); mode = 'loopback'; continue; }
+    if (argument === '--lan') { if (mode) throw new Error('Choose either --lan or --loopback.'); mode = 'lan-fixed'; continue; }
+    const value = args[++index];
+    if (!value || value.startsWith('--')) throw new Error(`${argument} requires a value.`);
+    if (argument === '--bind-address') bindAddress = value;
+    else if (argument === '--tls-cert') tlsCert = value;
+    else if (argument === '--tls-key') tlsKey = value;
+    else throw new Error('Use canopy install [--direct] [--loopback] or canopy install --lan --bind-address PRIVATE_IPV4 --tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY.');
+  }
+  if (mode !== 'lan-fixed' && (bindAddress || tlsCert || tlsKey)) throw new Error('TLS and bind options require --lan.');
+  if (mode === 'lan-fixed' && (!bindAddress || !tlsCert || !tlsKey)) throw new Error('LAN mode requires --bind-address, --tls-cert, and --tls-key.');
+  if (mode === 'lan-fixed' && (!path.isAbsolute(tlsCert!) || !path.isAbsolute(tlsKey!))) throw new Error('LAN TLS paths must be absolute.');
+  return { supervision, network: mode ? { mode, bindAddress, tlsCert, tlsKey } : undefined };
 }
 
 async function lifecycleContext() {
@@ -68,14 +94,17 @@ async function uninstall() {
 try {
   const [action = 'open', ...args] = process.argv.slice(2);
   switch (action) {
-    case 'install-locked':
-      if (args.length !== 1 || (args[0] !== 'systemd' && args[0] !== 'direct')) throw new Error('Invalid installation supervision.');
-      console.log(JSON.stringify(await installLocked(args[0])));
-      break;
-    case 'install':
-      if (args.length > 1 || (args.length === 1 && args[0] !== '--direct')) throw new Error('Use canopy install. --direct is for isolated development only.');
-      await launch(await install(args[0] === '--direct' ? 'direct' : 'systemd'));
-      break;
+  case 'install-locked': {
+    if (args.length < 1 || args.length > 2 || (args[0] !== 'systemd' && args[0] !== 'direct')) throw new Error('Invalid installation supervision.');
+    const network = args[1] ? JSON.parse(args[1]) as InstallationNetworkOptions : undefined;
+    console.log(JSON.stringify(await installLocked(args[0], network)));
+    break;
+  }
+  case 'install': {
+    const parsed = parseInstallArgs(args);
+    await launch(await install(parsed.supervision, parsed.network));
+    break;
+  }
     case 'open': {
       if (args.length) throw new Error('Use canopy open without project-local configuration.');
       const record = await readInstallation();

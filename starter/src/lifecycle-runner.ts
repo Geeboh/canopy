@@ -7,6 +7,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { controlRequest, ensureService } from './control-client.ts';
 import { installationPaths, readInstallation, type InstallationRecord } from './installation-paths.ts';
 import { readLifecycleOperation, writeLifecycleOperation, writeInstallation, writeServiceUnit, type LifecycleOperation, type LifecycleReceipt } from './installation.ts';
+import { validateServiceOrigin } from './network.ts';
 import { invariant, objectInput } from './contracts.ts';
 
 const execute = promisify(execFile);
@@ -30,7 +31,8 @@ function statusMatches(status: ServiceStatus, record: InstallationRecord, versio
   invariant(status.version === version, 'health_version_mismatch', 'The service reported an unexpected release version.', 409);
   invariant(typeof status.instanceId === 'string' && status.instanceId.length > 0, 'health_instance_missing', 'The service did not report an instance identity.', 409);
   invariant(typeof status.pid === 'number' && Number.isInteger(status.pid) && status.pid > 0, 'health_pid_missing', 'The service did not report a valid process identity.', 409);
-  invariant(typeof status.origin === 'string' && /^https?:\/\/(?:127\.0\.0\.1|localhost):\d+$/.test(status.origin), 'health_origin_invalid', 'The service did not report a loopback dashboard origin.', 409);
+  invariant(typeof status.origin === 'string' && validateServiceOrigin(status.origin, record.network), 'health_origin_invalid', 'The service did not report the configured dashboard origin.', 409);
+  if (record.network.port !== 0) invariant(Number(new URL(status.origin).port) === record.network.port, 'health_port_invalid', 'The service did not report the configured dashboard port.', 409);
   invariant(previousInstanceId === null || status.instanceId !== previousInstanceId, 'health_old_instance', 'The old service instance is still answering.', 409);
   invariant(previousPid === null || status.pid !== previousPid, 'health_old_pid', 'The old service process is still answering.', 409);
   return { instanceId: status.instanceId, pid: status.pid };
@@ -107,7 +109,7 @@ async function stopCandidate(record: InstallationRecord, expectedVersion: string
 
 async function restore(record: InstallationRecord, operation: LifecycleOperation) {
   const raw = objectInput(JSON.parse(await readFile(path.join(operation.backup, 'installation.json'), 'utf8')));
-  invariant(raw.schemaVersion === 1, 'invalid_backup', 'The lifecycle backup installation record is invalid.', 409);
+  invariant(raw.schemaVersion === 2, 'invalid_backup', 'The lifecycle backup installation record is invalid.', 409);
   const previous = raw as unknown as InstallationRecord;
   await cp(path.join(operation.backup, 'bridge'), previous.bridge, { recursive: true, force: true });
   previous.release = operation.previous.release;

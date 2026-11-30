@@ -42,6 +42,17 @@ curl -fsSL https://github.com/Geeboh/canopy/releases/latest/download/install.sh 
 ```
 
 Update stages and health-verifies the compiled release. Uninstall disables the OMP bridge and service while retaining application data and project history.
+LAN access is explicit. Keep default installs on loopback HTTP. To enable one fixed private IPv4 address, supply an owner-readable certificate and private key whose certificate SAN contains that address:
+
+```sh
+curl -fsSL https://github.com/Geeboh/canopy/releases/latest/download/install.sh | sh -s -- install \
+  --lan --bind-address 192.168.1.20 \
+  --tls-cert /absolute/path/canopy.crt \
+  --tls-key /absolute/path/canopy.key
+```
+
+The installer prints one-use HTTPS owner link. Copy it to a device on the configured private network. Canopy rejects wildcard and public addresses, does not trust forwarded headers, and never starts direct LAN HTTP or automatic certificate generation. Revert with `canopy install --loopback` or the equivalent release-script `install --loopback` command. Schema v1 installations migrate to loopback without rotating owner authentication or deleting retained data.
+
 
 ## Repository build
 
@@ -65,7 +76,7 @@ One service owns all projects. Import never installs packages or writes project 
 
 ## OMP package management
 
-The v0.5.12 package is not published to npm. Local development uses:
+The v0.5.13 package is not published to npm. Local development uses:
 
 ```sh
 omp plugin link /absolute/path/to/starter/dist
@@ -75,7 +86,7 @@ The link is development-only. The release bootstrap above is the supported zero-
 
 ## Authentication and filesystem boundaries
 
-The live server binds loopback. It uses persistent hashed sessions, expiring single-use pairing, exact Host/Origin checks, HttpOnly SameSite cookies and a mutation header. SSE delivery rechecks expiry and revocation.
+The live server binds loopback HTTP by default. Explicit LAN mode binds one current private IPv4 address over HTTPS only, with the configured certificate SAN and exact Host/Origin policy. It uses persistent hashed sessions, expiring single-use pairing, HttpOnly SameSite cookies and a mutation header. SSE delivery rechecks expiry and revocation.
 
 Approved roots are global boundaries. The Linux helper uses `openat2`, pinned identity and bounded reads. It rejects escapes, special files and unsupported confinement. Listings examine at most 500 raw entries. Reads are capped at 1 MiB. The client limits concurrency to eight helpers and each operation to five seconds.
 

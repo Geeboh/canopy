@@ -50,9 +50,9 @@ async function dispatchRestart(operationId: string | null) {
   setImmediate(() => { void stop().then(() => process.exit(0)).catch(error => { console.error(String(error)); process.exit(1); }); });
 }
 const lifecycle = createLifecycleProvider(installation, dispatchRestart, { activeSessions: () => activeSessions.size, serviceIdentity: () => ({ instanceId, pid: process.pid }) });
-const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, port: installation.port });
-if (installation.port === 0) {
-  installation.port = Number(new URL(web.origin).port);
+const web = await startServer({ journal, auth, lifecycle, scheduler, mode: 'live', version: installation.version, ompCommandsInstalled: true, network: installation.network });
+if (installation.network.port === 0) {
+  installation.network = { ...installation.network, port: Number(new URL(web.origin).port) };
   installation.revision++;
   await writeInstallation(installation);
 }
@@ -100,8 +100,8 @@ const control = createServer(async (req, res) => {
     const input = objectInput(JSON.parse(Buffer.concat(chunks).toString('utf8')));
     let result: unknown;
     switch (req.url) {
-      case '/status': result = { installationId: installation.id, instanceId, version: installation.version, origin: web.origin, pid: process.pid, activeSessions: activeSessions.size, cursor: journal.cursor() }; break;
-      case '/owner-link': result = { url: await web.ownerLink(typeof input.target === 'string' ? input.target : '/') }; break;
+      case '/status': result = { installationId: installation.id, instanceId, version: installation.version, origin: web.origin, networkMode: web.network.mode, bindAddress: web.network.bindAddress, port: web.network.port, certSha256: web.network.mode === 'lan-fixed' ? web.network.tls.certSha256 : null, pid: process.pid, activeSessions: activeSessions.size, cursor: journal.cursor() }; break;
+      case '/owner-link': result = await web.ownerLinks(typeof input.target === 'string' ? input.target : '/'); break;
       case '/observe': {
         const cwd = input.cwd;
         const sessionId = input.sessionId;

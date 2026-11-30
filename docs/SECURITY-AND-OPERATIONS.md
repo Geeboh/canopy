@@ -1,8 +1,8 @@
 # Canopy security and operations
 
-Status: production implementation requirements, with explicit starter limits. Design date: 2026-11-28.
+Status: production implementation requirements with explicit starter support for authenticated loopback and fixed-private-IPv4 HTTPS LAN operation. Design date: 2026-11-28.
 
-The supplied starter is for local fixture evaluation. A loopback binding, Host/Origin checks, and sample read-only data are useful development constraints; they do not constitute authenticated multi-user, LAN, remote-filesystem, or privileged lifecycle support. Keep unsupported production capabilities unavailable until their adapters and acceptance checks exist.
+The starter provides a local-first global service. LAN access remains opt-in and limited to the fixed private IPv4 profile documented below. Remote host management, wildcard binding, mDNS, direct LAN HTTP, and automatic certificate generation remain unavailable.
 
 ## 1. Deployment and authority
 
@@ -24,8 +24,9 @@ Keep these boundaries distinct:
 Permissions must be checked on every command, settings save, browse, import, reset, repair, and lifecycle request. A hidden button is not authorization. A user with project-level control cannot add filesystem roots, change an update trust key, or authorize a different host.
 
 ## 2. Local, LAN, and remote operation
+Local development and default installations bind `127.0.0.1` over HTTP. LAN operation requires an explicit `canopy install --lan --bind-address PRIVATE_IPV4 --tls-cert ABSOLUTE_CERT --tls-key ABSOLUTE_KEY` configuration. The address must be a current non-loopback RFC1918 IPv4 interface, and the certificate SAN must contain that address.
 
-Local development binds loopback. Production LAN operation is an explicit configured profile with authentication, allowed hosts/origins, appropriate encrypted transport, and documented reverse-proxy handling. Do not automatically bind all interfaces when configuration is missing or malformed.
+LAN binds only the selected private IPv4 address with Node's built-in HTTPS/TLS stack. It never binds `0.0.0.0`, enables direct LAN HTTP, uses mDNS, trusts forwarded headers, or accepts wildcard Host/Origin values. The service rejects non-private peers, requires the exact configured Host and matching Origin, and requires Origin on mutating requests. Revert with `canopy install --loopback`.
 
 Use one same-origin dashboard/API deployment where practical. Browser sessions use appropriately protected cookies and state-changing request protection. Validate Host and Origin rather than assuming loopback is sufficient protection against another website. Never enable unrestricted credentialed CORS. Remote agents use their own scoped credentials; do not reuse a browser cookie as host-adapter authority.
 
