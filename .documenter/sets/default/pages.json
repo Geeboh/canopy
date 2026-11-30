@@ -160,8 +160,8 @@
     {
       "path": "docs/documenter/coverage.md",
       "policy": "generated",
-      "acceptedSha256": "db2f8c0caf54561f55b3cd299f6b6e7da5a1bfee79bbdc49fd9f03277ddb22dd",
-      "updatedAt": "2026-11-30T02:54:45.357Z"
+      "acceptedSha256": "481fb0bff7cb635eae008f07c14a06ce8ed7a6ff331bce0903532e5e225ad8b5",
+      "updatedAt": "2026-11-30T03:11:30.297Z"
     },
     {
       "path": "docs/documenter/evidence.md",
