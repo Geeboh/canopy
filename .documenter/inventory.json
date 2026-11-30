@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T03:10:14.677Z",
-  "snapshot": "323210696e1b8d18930887e50dfc39887a0efc73461130b9e9c868623c3ae5ab",
-  "observationSnapshot": "02b265bf2165031c47b2f2bd52dc3ba786ca7fcd16b8724f4c69f93b1cccae95",
-  "documentSnapshot": "eb5927bbc0b22ec949a7b66fbd6442e5b81b6751b0fd9066d1e417890cab0ff9",
+  "generatedAt": "2026-11-30T06:22:38.394Z",
+  "snapshot": "8ceb4c54d47362b8d91f35bc5c4932ce54a7e47a44a58a65040ece341ba0ba92",
+  "observationSnapshot": "802c858312878aca12a706dc6c9c6ef31d3cf65964a8c48d2f3abb6c824017ad",
+  "documentSnapshot": "0140b30d42418b92b8546e8637e7128266a07c414847df3d1accf1f194770f2d",
   "git": {
     "available": true,
-    "head": "761929a348c70ebf330c235eea34fb814081e461",
+    "head": "31cf70a2901ff0b59c742a158b3cc76b8c651126",
     "branch": "main"
   },
   "files": [
@@ -177,9 +177,9 @@
     {
       "path": "README.md",
       "eligible": true,
-      "sha256": "5083b1e36da6a36e843fa464d4a45af420d947f7550598dd3fe1b12f7de90e0f",
-      "bytes": 5157,
-      "lines": 84,
+      "sha256": "fa11b289f2c54e1489b55a174b9df2febeae8765ecb50540a752cdecba2d9c95",
+      "bytes": 5873,
+      "lines": 95,
       "kind": "documentation"
     },
     {
@@ -223,6 +223,22 @@
       "kind": "documentation"
     },
     {
+      "path": "starter/geeboh-canopy-0.5.12.tgz.sha256",
+      "eligible": true,
+      "sha256": "d882bc6ada18e448c59fb3c4cbdd8ca147398806156dbe8364b45332a1874498",
+      "bytes": 91,
+      "lines": 1,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.13.tgz.sha256",
+      "eligible": true,
+      "sha256": "9e25f41d68c48c07cf6e265070164863fbdd8868aef99e4e8f3f83d7dd34bd88",
+      "bytes": 91,
+      "lines": 1,
+      "kind": "source-or-configuration"
+    },
+    {
       "path": "starter/integration/global.test.mjs",
       "eligible": true,
       "sha256": "75501fd1ddf8c127366e9d64baf5163c55539cef7e91bf3c687c82220d549f59",
@@ -257,15 +273,15 @@
     {
       "path": "starter/package-lock.json",
       "eligible": true,
-      "sha256": "c2cb5a20d6829f7fd4b82abf7c88ffa95de8eed3c93a1eed6a030ac0d88117e2",
-      "bytes": 2920,
+      "sha256": "88c0cd0a87f9c29d393e91639f0ecf0011887b1a0c104fa59c7de7c9a255bf06",
+      "bytes": 2926,
       "lines": 95,
       "kind": "source-or-configuration"
     },
     {
       "path": "starter/package.json",
       "eligible": true,
-      "sha256": "6f6a0b07d72d992fda4c55ddd2d31236764af9eed90174652c3a834585b79e6d",
+      "sha256": "47c5899e7a0c296f9f8f6e7bd3517972c1b020f87b437230153a9ac624c5895c",
       "bytes": 968,
       "lines": 30,
       "kind": "source-or-configuration"
@@ -281,9 +297,9 @@
     {
       "path": "starter/README.md",
       "eligible": true,
-      "sha256": "dcce3f58667355d9038d282bb9c9955a79749fe9d2368cd7f8a87cc8e825a228",
-      "bytes": 5014,
-      "lines": 104,
+      "sha256": "f05f94c8299d87eea1a1470e5cd094df377ce853209a549f834e858a6a274151",
+      "bytes": 6529,
+      "lines": 125,
       "kind": "documentation"
     },
     {
@@ -297,17 +313,25 @@
     {
       "path": "starter/scripts/build.mjs",
       "eligible": true,
-      "sha256": "359b0e4319f81e7b2d01b7e10faa90fff922696a1608b1bcb1232713f3e401f9",
-      "bytes": 2845,
-      "lines": 57,
+      "sha256": "d2fb68425fe5473e072595167a3eb126221a6446a900c992e8475fe32267b4fb",
+      "bytes": 3063,
+      "lines": 59,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/scripts/release-installer.sh",
+      "eligible": true,
+      "sha256": "6f004e642f62677e9f39c0662bf4aae3ca6c9d9a1764fb8b8638bf9698f83754",
+      "bytes": 1807,
+      "lines": 40,
       "kind": "source-or-configuration"
     },
     {
       "path": "starter/scripts/smoke.mjs",
       "eligible": true,
-      "sha256": "dd5a866760b67c166bc5506ff8369874903f0fc4ba650ae2ce2a74a0c8a1c632",
-      "bytes": 4708,
-      "lines": 92,
+      "sha256": "64265036b2ade79332ebfa7f60bf006b678c85eec7c387746249d4d19005180f",
+      "bytes": 4833,
+      "lines": 94,
       "kind": "source-or-configuration"
     },
     {
@@ -361,9 +385,9 @@
     {
       "path": "starter/src/cli.ts",
       "eligible": true,
-      "sha256": "c35ee6dbd7e5c19ff828a99b36deaf47ee24323e6070c7edc5f720eff8a5dbcf",
-      "bytes": 2400,
-      "lines": 48,
+      "sha256": "35ae9841bc2d4d9ebb21fd19427c7dd5356a97b0722419279920951afcf331c4",
+      "bytes": 7579,
+      "lines": 136,
       "kind": "source-or-configuration"
     },
     {
@@ -409,17 +433,17 @@
     {
       "path": "starter/src/installation-paths.ts",
       "eligible": true,
-      "sha256": "e8ec96ed6d0bcd58d3f3f5cbba06d26b3cbd28e2118a9bdc99b583da03981cfb",
-      "bytes": 4082,
-      "lines": 49,
+      "sha256": "8085f838355c5273c690c415d16fc38f27e4272db4f5ffb5b267bdf2b7629fd1",
+      "bytes": 6696,
+      "lines": 105,
       "kind": "source-or-configuration"
     },
     {
       "path": "starter/src/installation.ts",
       "eligible": true,
-      "sha256": "c01c9f872297702c321e7ccca3ebf0c8dea5ba5e4e02d1d952c122a46933590d",
-      "bytes": 28798,
-      "lines": 386,
+      "sha256": "ace034fc7dc8ccf9b52f50b1919fcbec30f357b37d7a48955adcf1703561ebe5",
+      "bytes": 31417,
+      "lines": 440,
       "kind": "source-or-configuration"
     },
     {
@@ -431,11 +455,19 @@
       "kind": "source-or-configuration"
     },
     {
+      "path": "starter/src/lifecycle-dispatch.ts",
+      "eligible": true,
+      "sha256": "9f47b6147d05f9dfe3a9050bce3f1d590f4d52264d4d3e9208b4c2d8d52a7206",
+      "bytes": 767,
+      "lines": 16,
+      "kind": "source-or-configuration"
+    },
+    {
       "path": "starter/src/lifecycle-runner.ts",
       "eligible": true,
-      "sha256": "76589d8200b93690599a52f451c41e30ee444b5f4f117cc2a5dc3025e7381b73",
-      "bytes": 10500,
-      "lines": 171,
+      "sha256": "55c6bb5afa0b9798b24cb2fe37e667c1df28103a0750fef088e1403303eac9cb",
+      "bytes": 10739,
+      "lines": 173,
       "kind": "source-or-configuration"
     },
     {
@@ -452,6 +484,14 @@
       "sha256": "d447d343ceb90f24177571ca88c4634d1a04041d58e044d771323d4b7fed29fe",
       "bytes": 2518,
       "lines": 48,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/src/network.ts",
+      "eligible": true,
+      "sha256": "a65de69e7bcd958c8426662d8a3f36997c970ff56624c061aa170b563db3e51d",
+      "bytes": 7243,
+      "lines": 138,
       "kind": "source-or-configuration"
     },
     {
@@ -473,17 +513,17 @@
     {
       "path": "starter/src/server.ts",
       "eligible": true,
-      "sha256": "3be4e2b5579a39e769bff93b965ffc5493054593c77e5c0e77b2f5d1770a65f2",
-      "bytes": 20725,
-      "lines": 300,
+      "sha256": "0e6f83018d6d4cc748a46f488b2b5929edd5b6aae0a51d5d8a292f2768a3125a",
+      "bytes": 23011,
+      "lines": 331,
       "kind": "source-or-configuration"
     },
     {
       "path": "starter/src/service-main.ts",
       "eligible": true,
-      "sha256": "9a7e263e043e3ebf89cf626e6bc87fc06586cdf1bbbe80065f13f67c2274bff6",
-      "bytes": 10846,
-      "lines": 190,
+      "sha256": "015d3a8b4f82f0b306cba35ad239438ad4f1a6b4c3f7927b8261ad4afe03b3fa",
+      "bytes": 10664,
+      "lines": 181,
       "kind": "source-or-configuration"
     },
     {
@@ -545,8 +585,8 @@
     {
       "path": "starter/test/installation.test.ts",
       "eligible": true,
-      "sha256": "00d045814beee753ebe52d4061fe82bdfca9dae2e42776bb8af44b7c9b8cec03",
-      "bytes": 6514,
+      "sha256": "0ea6c0463df3b0d85db2170dad88e55b436bbb98f24bdc039ae87d7b18d63a38",
+      "bytes": 6626,
       "lines": 82,
       "kind": "source-or-configuration"
     },
@@ -572,6 +612,14 @@
       "sha256": "3d65fb1cc21eee163264784489501caa878223a37581bba5774f912fc3813eba",
       "bytes": 4058,
       "lines": 78,
+      "kind": "source-or-configuration"
+    },
+    {
+      "path": "starter/test/network.test.ts",
+      "eligible": true,
+      "sha256": "a92d2a18942fa0a63c1404b57ef03fbf09f5336664dcad5c5a636cb0c36eb999",
+      "bytes": 6586,
+      "lines": 95,
       "kind": "source-or-configuration"
     },
     {
@@ -779,7 +827,7 @@
     {
       "path": "docs/documenter/00-index.md",
       "eligible": true,
-      "sha256": "c0e0d1f1f5552f47b3e5ee813c2cc24ad37d4816257237ef9e787f875e4ca8ef",
+      "sha256": "6efb1e95a3266b7c0c0f03c5165d7df4db258f4e69b91d05232f45df8337dac0",
       "bytes": 1505,
       "lines": 20,
       "kind": "documentation"
@@ -795,7 +843,7 @@
     {
       "path": "docs/documenter/02-setup.md",
       "eligible": true,
-      "sha256": "34541eeff224365e139e8c22e2a34d30446aa8a7117e92116ea4b7976fb0ec18",
+      "sha256": "cb85255a01bf822b6fb185e23211a72bca03ff34907574f3dcd4bb5c9130240b",
       "bytes": 2148,
       "lines": 60,
       "kind": "documentation"
@@ -819,8 +867,8 @@
     {
       "path": "docs/documenter/06-reference/packaging.md",
       "eligible": true,
-      "sha256": "ddc2526aed9cb7073cd32e0f9abdbd447eb6b5c60049ef15f29cfe8fc6134d38",
-      "bytes": 1909,
+      "sha256": "04541b32780c9d2b16ac3528e88d8b27383e7e75b39e754713a3b6c9e9b26223",
+      "bytes": 2023,
       "lines": 34,
       "kind": "documentation"
     },
@@ -851,7 +899,7 @@
     {
       "path": "docs/documenter/10-testing.md",
       "eligible": true,
-      "sha256": "c847e580239968795088ca52ace7b2761a9e1133aef1a927e5e028c4c3c3b220",
+      "sha256": "3c241e1d89e0034624b29be759a2ba9eb05af54f76815841bd3c8af8efd046be",
       "bytes": 2080,
       "lines": 32,
       "kind": "documentation"
@@ -891,8 +939,8 @@
     {
       "path": "docs/documenter/unknowns.md",
       "eligible": true,
-      "sha256": "e31c06bdf9054853761c7d75c0a2d47f0cd5f21b243aea161ff7cc91c833841f",
-      "bytes": 2493,
+      "sha256": "618c781356312c38e8da2bbc0d1963032941612656efbfc8fc164d113cc6fbef",
+      "bytes": 2490,
       "lines": 23,
       "kind": "documentation"
     },
@@ -907,9 +955,9 @@
     {
       "path": "docs/LIFECYCLE.md",
       "eligible": true,
-      "sha256": "66fb67ca6f0df3638214f9c679ec6480f6830deb518f841f9d7381230214c384",
-      "bytes": 21938,
-      "lines": 255,
+      "sha256": "402342a3eaad4b3e346b36b290872f5807ef912998cafd34f5d26d6c828a6334",
+      "bytes": 22253,
+      "lines": 257,
       "kind": "documentation"
     },
     {
@@ -971,9 +1019,9 @@
     {
       "path": "docs/SECURITY-AND-OPERATIONS.md",
       "eligible": true,
-      "sha256": "18698154ed95bfc36f4c2a5a7b102bac5d0edf472818663927ca40c26f62c146",
-      "bytes": 16371,
-      "lines": 147,
+      "sha256": "afb88c761d86aa57e4e5d3db5a8df0cfe8c193641d500e100f24e692f544d2d8",
+      "bytes": 16777,
+      "lines": 148,
       "kind": "documentation"
     },
     {
@@ -987,8 +1035,8 @@
     {
       "path": "docs/VERIFICATION.md",
       "eligible": true,
-      "sha256": "21394dab58d69dbb61de8a0a44ad94aa550ebfab48e6521a65982322d9d51520",
-      "bytes": 9191,
+      "sha256": "314fdc8ff59d009267877a805621035ee6ecd203380c8564d0c4d0705ebbd12f",
+      "bytes": 9213,
       "lines": 98,
       "kind": "documentation"
     }
@@ -1006,6 +1054,11 @@
     },
     {
       "path": ".codegraph/codegraph.db-wal",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": ".codegraph/codegraph.lock",
       "reason": "git-ignored",
       "acknowledged": true
     },
@@ -1056,6 +1109,16 @@
     },
     {
       "path": "starter/geeboh-canopy-0.5.11.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.12.tgz",
+      "reason": "git-ignored",
+      "acknowledged": true
+    },
+    {
+      "path": "starter/geeboh-canopy-0.5.13.tgz",
       "reason": "git-ignored",
       "acknowledged": true
     },
